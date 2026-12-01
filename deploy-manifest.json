@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-01T16:36:14.111Z",
-  "commit": "9578c67ad6186b1d998b97a4ad02501899c62272",
-  "fileCount": 2596,
+  "generatedAt": "2026-12-01T21:44:09.596Z",
+  "commit": "7973f1ba253f28647e1b7e63e98d165187755e18",
+  "fileCount": 2610,
   "files": [
     {
       "path": ".githooks/pre-commit",
@@ -29,7 +29,7 @@
     },
     {
       "path": "academy/catalog.json",
-      "size": 7545
+      "size": 8820
     },
     {
       "path": "academy/certificate.html",
@@ -122,6 +122,58 @@
     {
       "path": "academy/courses/agy-beginner/units/16-next.md",
       "size": 8035
+    },
+    {
+      "path": "academy/courses/ai-video-special/course.json",
+      "size": 5014
+    },
+    {
+      "path": "academy/courses/ai-video-special/units/01-code-based-editing.md",
+      "size": 8330
+    },
+    {
+      "path": "academy/courses/ai-video-special/units/02-safe-workspace-setup.md",
+      "size": 7098
+    },
+    {
+      "path": "academy/courses/ai-video-special/units/03-folder-rules-and-prompt.md",
+      "size": 6654
+    },
+    {
+      "path": "academy/courses/ai-video-special/units/04-brand-design-system.md",
+      "size": 7450
+    },
+    {
+      "path": "academy/courses/ai-video-special/units/05-60s-sample-and-qa.md",
+      "size": 7292
+    },
+    {
+      "path": "academy/courses/ai-video-special/units/06-youtube-outlier-research.md",
+      "size": 7329
+    },
+    {
+      "path": "academy/courses/ai-video-special/units/07-structure-to-script.md",
+      "size": 7005
+    },
+    {
+      "path": "academy/courses/ai-video-special/units/08-real-footage-timeline.md",
+      "size": 7061
+    },
+    {
+      "path": "academy/courses/ai-video-special/units/09-audio-and-pinpoint-edit.md",
+      "size": 7295
+    },
+    {
+      "path": "academy/courses/ai-video-special/units/10-custom-editing-skill.md",
+      "size": 7462
+    },
+    {
+      "path": "academy/courses/ai-video-special/units/11-daily-rules-and-troubleshooting.md",
+      "size": 8126
+    },
+    {
+      "path": "academy/courses/ai-video-special/units/12-osmu-and-graduation.md",
+      "size": 7733
     },
     {
       "path": "academy/courses/computer-basics/course.json",
@@ -338,6 +390,10 @@
     {
       "path": "academy/data/intro.json",
       "size": 9642
+    },
+    {
+      "path": "academy/data/quiz-ai-video-special.json",
+      "size": 17813
     },
     {
       "path": "academy/data/quiz-workbox.json",
