@@ -1,0 +1,87 @@
+{
+  "id": "ai-video-special",
+  "title": "편집 프로그램 없이 말로 끝내는 AI 영상편집 — Antigravity × HyperFrames 4단계 실전 특강",
+  "tagline": "프리미어·캡컷 없이 무료 오픈소스(HyperFrames)와 구글 안티그래비티로 브랜드 규칙·60초 샘플·자막 편집·나만의 편집 스킬까지 한 번에 완성하는 독립 특강",
+  "instructor": "유정근 · Ryu JeongKun",
+  "level": "입문~실전 (독립 특강 · 12유닛)",
+  "format": "6모듈 12유닛(온라인 자습 약 120분 · 기관 출강 3시간 압축 가능) · 따라 하기 + 복사용 요청서 + 인터랙티브 실습지 + 판정 퀴즈",
+  "tags": [
+    "AI 영상편집",
+    "Antigravity",
+    "HyperFrames",
+    "스페셜 특강",
+    "업무 자동화",
+    "콘텐츠 제작",
+    "OSMU"
+  ],
+  "about": {
+    "target": "강의 녹화본이나 설명 영상을 찍어 두고도 컷 편집과 자막 작업이 막막해 업로드를 미뤄 온 강사·컨설턴트·1인 사업자·기관 실무자. 유료 편집 프로그램 구독 없이 무료 오픈소스 도구로 일관된 채널 영상을 빠르게 만들고 싶은 분.",
+    "outcomes": [
+      "내 채널의 폰트·색상·자막 안전영역을 고정한 브랜드 디자인 규칙서(brand-design-system.md · tokens.css)",
+      "본편 편집 전에 글꼴·자막·오디오를 검증한 60초 브랜드 샘플 MP4",
+      "내 녹화 원본에 단어별 자막·강조 모션과 구간 지정 부분 수정(V1→V2)을 마친 실전 편집본 MP4",
+      "좋아하는 레퍼런스 리듬을 수치화해 슬래시(/)로 불러 쓰는 나만의 커스텀 편집 스킬(SKILL.md)과 날짜별 학습 규칙"
+    ],
+    "prep": [
+      "Windows 또는 Mac PC (안티그래비티 앱 설치 가능 환경)",
+      "개인 구글 계정 (무료 플랜으로 시작 가능, 사용 한도는 앱 화면에서 확인)",
+      "연습용 1분 내외 화면 녹화 또는 강의 MP4 파일 1개",
+      "실습 영상에는 타인의 얼굴·연락처 등 민감한 개인정보가 드러나지 않는 자료를 사용합니다"
+    ]
+  },
+  "news": [
+    {
+      "date": "2026-12-02",
+      "title": "S1 스페셜 특강 개설 — 6모듈 12유닛(1~3강 무료 바로 열람, 4~12강 무료 회원 개방) 및 인터랙티브 실습지·판정 퀴즈 탑재"
+    }
+  ],
+  "sections": [
+    {
+      "title": "M0. 오리엔테이션 — 왜 코드 기반 영상편집인가",
+      "units": [
+        { "id": "u01", "title": "왜 'AI 영상 생성'이 아니라 '코드 기반 편집'인가", "file": "units/01-code-based-editing.md" }
+      ]
+    },
+    {
+      "title": "M1. 안전한 AI 영상 작업실 세팅",
+      "units": [
+        { "id": "u02", "title": "내 PC에 무료 AI 영상 작업실 안전하게 세팅하기", "file": "units/02-safe-workspace-setup.md" },
+        { "id": "u03", "title": "원본을 절대 날리지 않는 프로의 폴더 규율과 첫 인사", "file": "units/03-folder-rules-and-prompt.md" }
+      ]
+    },
+    {
+      "title": "M2. 1단계: 브랜드 디자인 시스템과 60초 샘플",
+      "units": [
+        { "id": "u04", "title": "클릭형 인터뷰로 내 채널 브랜드 규칙 파일 하나로 고정하기", "file": "units/04-brand-design-system.md" },
+        { "id": "u05", "title": "본편 전에 60초 샘플 MP4로 실패 90% 줄이기", "file": "units/05-60s-sample-and-qa.md" }
+      ]
+    },
+    {
+      "title": "M3. 2단계: 감이 아닌 숫자로 기획하기",
+      "units": [
+        { "id": "u06", "title": "잘된 유튜브 영상의 구조와 아웃라이어 숫자로 분석하기", "file": "units/06-youtube-outlier-research.md" },
+        { "id": "u07", "title": "문장은 베끼지 않고 뼈대만 이식하는 실전 대본 설계", "file": "units/07-structure-to-script.md" }
+      ]
+    },
+    {
+      "title": "M4. 3단계: 내 영상 실전 편집과 핀포인트 수정",
+      "units": [
+        { "id": "u08", "title": "내 녹화 영상에 단어 타이밍 자막과 강조 모션 입히기", "file": "units/08-real-footage-timeline.md" },
+        { "id": "u09", "title": "지직거리는 음성 보정과 '16초 구간만' 핀포인트 수정(V1→V2)", "file": "units/09-audio-and-pinpoint-edit.md" }
+      ]
+    },
+    {
+      "title": "M5. 4단계: 나만의 편집 스킬과 학습 루프",
+      "units": [
+        { "id": "u10", "title": "레퍼런스 3개를 수치화해 슬래시(/) 커스텀 스킬로 저장하기", "file": "units/10-custom-editing-skill.md" },
+        { "id": "u11", "title": "쓸수록 똑똑해지는 '날짜별 규칙'과 8대 오류 한 줄 처방", "file": "units/11-daily-rules-and-troubleshooting.md" }
+      ]
+    },
+    {
+      "title": "M6. 확장과 수료 — 1영상에서 5콘텐츠로",
+      "units": [
+        { "id": "u12", "title": "영상 1편을 블로그·쇼츠·카드뉴스 5종으로 확장하고 수료하기", "file": "units/12-osmu-and-graduation.md" }
+      ]
+    }
+  ]
+}
