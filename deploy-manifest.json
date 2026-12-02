@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-01T21:54:12.796Z",
-  "commit": "179fe6694876821234b116a4fa99e32a57b7c8a5",
-  "fileCount": 2610,
+  "generatedAt": "2026-12-02T16:22:46.343Z",
+  "commit": "b79820646e73ecdcb9e8e257fcc24aaf7119f38d",
+  "fileCount": 2626,
   "files": [
     {
       "path": ".githooks/pre-commit",
@@ -29,7 +29,7 @@
     },
     {
       "path": "academy/catalog.json",
-      "size": 8820
+      "size": 8852
     },
     {
       "path": "academy/certificate.html",
@@ -349,7 +349,7 @@
     },
     {
       "path": "academy/courses/workbox/course.json",
-      "size": 7625
+      "size": 8088
     },
     {
       "path": "academy/courses/workbox/units/00-review.md",
@@ -370,6 +370,10 @@
     {
       "path": "academy/courses/workbox/units/00e-review-1127.md",
       "size": 97589
+    },
+    {
+      "path": "academy/courses/workbox/units/00f-review-1202.md",
+      "size": 112808
     },
     {
       "path": "academy/courses/workbox/units/01-lesson.md",
@@ -10228,6 +10232,66 @@
       "size": 93555
     },
     {
+      "path": "workbox-class/1202/kits/all_starter_kits.zip",
+      "size": 134009
+    },
+    {
+      "path": "workbox-class/1202/kits/kit01_editorial_schedule.html",
+      "size": 21773
+    },
+    {
+      "path": "workbox-class/1202/kits/kit01_editorial_schedule.md",
+      "size": 2990
+    },
+    {
+      "path": "workbox-class/1202/kits/kit02_project_handoff.html",
+      "size": 21495
+    },
+    {
+      "path": "workbox-class/1202/kits/kit02_project_handoff.md",
+      "size": 2811
+    },
+    {
+      "path": "workbox-class/1202/kits/kit03_lesson_rebuild.html",
+      "size": 21546
+    },
+    {
+      "path": "workbox-class/1202/kits/kit03_lesson_rebuild.md",
+      "size": 2876
+    },
+    {
+      "path": "workbox-class/1202/kits/kit04_inbox_approval.html",
+      "size": 21639
+    },
+    {
+      "path": "workbox-class/1202/kits/kit04_inbox_approval.md",
+      "size": 2940
+    },
+    {
+      "path": "workbox-class/1202/kits/kit05_knowledge_index.html",
+      "size": 21464
+    },
+    {
+      "path": "workbox-class/1202/kits/kit05_knowledge_index.md",
+      "size": 2786
+    },
+    {
+      "path": "workbox-class/1202/kits/kit06_survey_forms.html",
+      "size": 21461
+    },
+    {
+      "path": "workbox-class/1202/kits/kit06_survey_forms.md",
+      "size": 2826
+    },
+    {
+      "path": "workbox-class/1202/review.html",
+      "size": 175509
+    },
+    {
+      "path": "workbox-class/1202/review.md",
+      "size": 110718
+    },
+    {
       "path": "workbox-class/fig/fig1_lifecycle.html",
       "size": 147950
     },
@@ -10313,7 +10377,7 @@
     },
     {
       "path": "workbox-class/index.html",
-      "size": 205766
+      "size": 205856
     },
     {
       "path": "workbox-class/instructor.html",
