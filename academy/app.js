@@ -78,9 +78,9 @@
     const a = await whenAuth();
     if (!a || a.disabled) return { box: lockBox("회원 기능 준비 중입니다", "유료 수업은 회원 기능을 연 뒤 열립니다. 맛보기 수업을 먼저 들어 보세요.", courseURL(c.id), "강의 대시보드로") };
     const user = await a.ready;
-    if (!user || !user.emailVerified) return { box: lockBox("로그인이 필요한 수업입니다", "이 강의는 유료 과목입니다. 로그인한 뒤 유료 회원으로 등록되면 바로 열립니다.", `login.html?next=${here()}`, "로그인") };
+    if (!user || !user.emailVerified) return { box: lockBox("로그인이 필요한 수업입니다", "이 강의는 유료 과목입니다. 로그인한 뒤 유료 회원으로 등록되면 바로 열립니다.", `login.html?next=${here()}`, "로그인") + '<p><a class="btn ghost" href="login.html#membership">유료회원 신청 · 결제 안내</a></p>' };
     const r = await a.api(`/unit/${encodeURIComponent(c.id)}/${encodeURIComponent(u.id)}`);
-    if (r.status === 403) return { box: lockBox("유료 회원 전용 수업입니다", "맛보기 수업은 회원 누구나 볼 수 있습니다. 전체 수업은 유료 회원(수강료 99,000원, 모든 유료 과목) 승인 뒤 열립니다.", "login.html", "등급과 신청 방법 보기") };
+    if (r.status === 403) return { box: lockBox("유료 회원 전용 수업입니다", "맛보기 수업은 회원 누구나 볼 수 있습니다. 전체 수업은 유료 회원(수강료 99,000원, 모든 유료 과목) 승인 뒤 열립니다.", "login.html#membership", "유료회원 신청 · 결제 안내") };
     if (!r.ok) throw new Error(r.status);
     return { md: await r.text() };
   }

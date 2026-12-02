@@ -19,6 +19,7 @@
     ["my", "내 학습", "my.html"],
     ["glossary", "용어 사전", "glossary.html"],
     ["org", "기관 교육", "org.html"],
+    ["membership", "유료회원 신청", "login.html#membership"],
     ["account", "로그인", "login.html"],
   ];
   // 방문 통계: Cloudflare Web Analytics (쿠키 없음). 토큰은 공개값. 로그인·관리 화면엔 넣지 않는다.

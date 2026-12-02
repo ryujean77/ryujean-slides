@@ -12,7 +12,15 @@
 <link rel="stylesheet" href="pages.css">
 <script src="nav.js" defer></script>
 <script type="module" src="auth.js"></script>
-<script type="module" src="login.js?v=20261022b"></script>
+<script type="module" src="login.js?v=20261203membership"></script>
+<style>
+  #membership, #account-access, #m-upgrade { scroll-margin-top: 7rem; }
+  .membership-guide { padding: clamp(16px, 4vw, 28px); margin-bottom: 24px; }
+  .membership-guide .btn { min-height: 44px; }
+  .membership-price { font-variant-numeric: tabular-nums; }
+  .membership-payment summary { cursor: pointer; padding-block: 12px; }
+  .pay-info { overflow-wrap: anywhere; }
+</style>
 </head>
 <body data-page="account">
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -21,6 +29,23 @@
   <div class="wrap auth-wrap">
     <div class="page-hero"><p class="eyebrow">회원</p><h1 id="auth-title">로그인</h1>
       <p class="page-lead">무료 강의는 회원 가입 후 무료로 들을 수 있습니다(컴퓨터 기초의 첫 수업과 로그인 배우기 수업은 가입 없이). 진도와 노트가 계정에 저장되어 다른 기기에서도 이어집니다.</p></div>
+    <section class="auth-box membership-guide" id="membership" aria-labelledby="membership-h">
+      <h2 class="h-side" id="membership-h">유료회원 신청</h2>
+      <p class="membership-price"><strong>국내 99,000원 · 해외 USD 69</strong></p>
+      <p>유료 표시가 붙은 모든 과목의 전체 수업을 이용합니다. 무료 강의와 맛보기 수업으로 먼저 살펴보세요.</p>
+      <ol class="pay-steps">
+        <li>무료 가입 후 내 계정에서 <strong>회원 번호</strong>를 확인합니다.</li>
+        <li>카카오톡으로 회원 번호를 보내 수강·결제 안내를 받습니다.</li>
+        <li>계좌 입금·카카오페이 송금 또는 해외 PayPal로 결제하고, 입금자명과 회원 번호를 보냅니다.</li>
+        <li>관리자가 결제를 확인해 유료회원으로 변경하면 강의가 열립니다.</li>
+      </ol>
+      <p class="auth-row">
+        <a class="btn small" href="https://pf.kakao.com/_cnmmX/chat" target="_blank" rel="noopener noreferrer">카카오톡으로 신청 문의<span class="visually-hidden"> (새 창)</span></a>
+        <a class="btn ghost small" id="membership-account" href="#account-access">로그인 · 무료 가입</a>
+      </p>
+      <p class="muted">결제 후 관리자 확인이 필요합니다. 수강 기간·환불 등 상세 조건은 결제 전에 카카오톡으로 확인해 주세요.</p>
+    </section>
+    <div id="account-access"></div>
     <p id="auth-msg" class="auth-msg" role="status" aria-live="polite"></p>
 
     <section id="v-loading"><p class="loading">불러오는 중…</p></section>
@@ -87,14 +112,17 @@
           <button class="btn small" type="submit">쿠폰 사용</button></p>
       </form>
       <div class="auth-box" id="m-upgrade">
-        <h2 class="h-side">유료 강의 신청</h2>
+        <h2 class="h-side">유료회원 결제</h2>
         <p><b>수강료 99,000원</b> — 유료 표시가 붙은 모든 과목의 전체 수업 (맛보기 수업은 무료)</p>
         <ol class="pay-steps">
           <li>아래 계좌로 입금하거나 카카오페이로 송금합니다. 입금자명은 가입한 이름으로 해 주세요.</li>
           <li>카카오톡 채널로 입금자명과 위 <b>회원 번호</b>를 보내 주세요.</li>
           <li>입금을 확인하면 관리자가 등급을 '유료'로 바꿔 드립니다. 이 화면을 새로 고치면 바로 열립니다.</li>
         </ol>
-        <p class="muted" id="m-howto">입금 안내를 불러오는 중…</p>
+        <details class="membership-payment" id="membership-payment">
+          <summary>신청 안내를 받은 회원의 결제 방법</summary>
+          <div class="pay-info" id="m-howto" aria-live="polite"></div>
+        </details>
       </div>
       <p class="auth-row" id="m-admin" hidden><a class="btn ghost small" href="admin.html">회원 관리(관리자)</a></p>
       <p class="auth-row"><button class="btn ghost small" type="button" id="btn-out">로그아웃</button>

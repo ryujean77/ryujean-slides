@@ -36,12 +36,37 @@ async function applyMkt(a, me) {
 
 // 입금 안내(계좌·카카오페이 QR·카카오톡 채널)는 공개 저장소가 아니라 회원 API 에서 받아 온다
 let payShown = false;
+let payVersion = 0;
+let payUser = null;
+const canPay = () => window.mwAuth?.user?.emailVerified && window.mwAuth.me && window.mwAuth.me.tier !== "paid";
+function clearPay() {
+  payVersion++;
+  payShown = false;
+  $("#membership-payment").open = false;
+  $("#m-howto").replaceChildren();
+}
 async function showPay() {
-  if (payShown) return;
+  if (payShown || !canPay()) return;
   payShown = true;
-  let p;
-  try { const r = await window.mwAuth.api("/pay"); if (!r.ok) throw 0; p = await r.json(); } catch (e) { payShown = false; return; }
+  const version = payVersion;
   const box = $("#m-howto");
+  box.textContent = "결제 안내를 불러오는 중…";
+  let p;
+  try {
+    const r = await window.mwAuth.api("/pay");
+    if (!r.ok) throw new Error("payment unavailable");
+    p = await r.json();
+    if (!p || typeof p !== "object") throw new Error("invalid payment info");
+  } catch (e) {
+    if (version !== payVersion || !canPay()) return;
+    payShown = false;
+    box.textContent = "결제 안내를 불러오지 못했습니다. 다시 시도하거나 위 카카오톡으로 문의해 주세요. ";
+    const retry = document.createElement("button");
+    retry.type = "button"; retry.className = "btn ghost small"; retry.textContent = "다시 불러오기";
+    retry.addEventListener("click", showPay); box.append(retry);
+    return;
+  }
+  if (version !== payVersion || !canPay()) return;
   box.className = "pay-info";
   box.replaceChildren();
   const el = (tag, text, attrs = {}) => { const n = document.createElement(tag); if (text) n.textContent = text; for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v); return n; };
@@ -49,13 +74,17 @@ async function showPay() {
   const copy = el("button", "계좌번호 복사", { type: "button", class: "btn ghost small" });
   copy.addEventListener("click", async () => { try { await navigator.clipboard.writeText(p.account); copy.textContent = "복사했습니다"; } catch (e) { copy.textContent = p.account; } });
   acc.append(copy);
-  const kp = el("p"); kp.append(el("b", "카카오페이 송금 "), el("a", "카카오페이로 보내기 (휴대폰)", { href: p.kakaopay, target: "_blank", rel: "noopener noreferrer", class: "btn small" }));
-  const qr = el("img", "", { src: p.qr, alt: "카카오페이 송금 QR 코드", width: "180", height: "180", class: "pay-qr" });
+  const kp = el("p");
+  if (/^https:\/\/qr\.kakaopay\.com\/[\w/?=&%.-]+$/.test(p.kakaopay || "")) kp.append(el("b", "카카오페이 송금 "), el("a", "카카오페이로 보내기 (휴대폰)", { href: p.kakaopay, target: "_blank", rel: "noopener noreferrer", class: "btn small" }));
   const ch = el("p");
   ch.append(el("b", "신청 연락 "));
-  if (p.channel) ch.append(el("a", "카카오톡 채널로 회원 번호 보내기", { href: p.channel, target: "_blank", rel: "noopener noreferrer", class: "btn small" }));
+  if (/^https:\/\/pf\.kakao\.com\/[\w]+(?:\/chat)?$/.test(p.channel || "")) ch.append(el("a", "카카오톡 채널로 회원 번호 보내기", { href: p.channel, target: "_blank", rel: "noopener noreferrer", class: "btn small" }));
   else ch.append("카카오톡 채널을 준비하고 있습니다. 개설되면 이곳에 연결됩니다.");
-  box.append(acc, kp, qr, el("p", "PC에서는 휴대폰 카메라나 카카오톡 QR 스캔으로 위 코드를 찍으세요.", { class: "muted" }));
+  if (p.bank && p.account && p.holder) box.append(acc);
+  box.append(kp);
+  if (/^data:image\/(?:webp|png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(p.qr || "")) {
+    box.append(el("img", "", { src: p.qr, alt: "카카오페이 송금 QR 코드", width: "180", height: "180", class: "pay-qr" }), el("p", "PC에서는 휴대폰 카메라나 카카오톡 QR 스캔으로 위 코드를 찍으세요.", { class: "muted" }));
+  }
   // 해외 수강생: PayPal (한국 PayPal 계정끼리는 송금이 막혀 있어 해외 전용)
   if (/^https:\/\/(www\.)?paypal\.me\/[\w-]+$/.test(p.paypal || "")) {
     const pp = el("p"); pp.append(el("b", "해외 결제 (PayPal) "), el("a", "Pay with PayPal", { href: p.paypal, target: "_blank", rel: "noopener noreferrer", class: "btn small" }));
@@ -83,6 +112,9 @@ async function showGrants(me) {
 
 let applying = false;
 async function render(user, me) {
+  if (payUser !== user?.uid || !user?.emailVerified || !me || me.tier === "paid") clearPay();
+  payUser = user?.uid || null;
+  $("#membership-account").textContent = user?.emailVerified ? "내 계정 · 결제 방법" : "로그인 · 무료 가입";
   if (!user) { $("#auth-title").textContent = "로그인"; return show("v-guest"); }
   if (!user.emailVerified) { $("#auth-title").textContent = "이메일 인증"; $("#verify-email").textContent = user.email; return show("v-verify"); }
   if (!applying) { applying = true; me = await applyMkt(window.mwAuth, me); applying = false; }
@@ -96,8 +128,7 @@ async function render(user, me) {
   $("#m-mkt").checked = !!(me && me.marketing);
   $("#m-mkt-at").textContent = me && me.marketing_at ? ` (${me.marketing ? "동의" : "철회"} ${me.marketing_at.slice(0, 10)})` : "";
   showGrants(me);
-  $("#m-upgrade").hidden = !!(me && me.tier === "paid");
-  if (me && me.tier !== "paid") showPay();
+  $("#m-upgrade").hidden = !me || me.tier === "paid";
   $("#m-admin").hidden = !(me && me.admin);
   show("v-member");
 }
@@ -108,6 +139,7 @@ async function main() {
   const user = await a.ready;
   render(user, a.me);
   document.addEventListener("mw-auth", (e) => render(e.detail.user, e.detail.me));
+  $("#membership-payment").addEventListener("toggle", (e) => { if (e.currentTarget.open) showPay(); });
 
   $("#btn-google").addEventListener("click", (e) => { rememberMkt($("#mkt-guest").checked); busy(e.currentTarget, () => a.google()); });
   $("#m-mkt").addEventListener("change", (e) => {
