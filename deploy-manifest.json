@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-02T16:22:46.343Z",
-  "commit": "b79820646e73ecdcb9e8e257fcc24aaf7119f38d",
+  "generatedAt": "2026-12-02T19:17:09.957Z",
+  "commit": "1bd7a7acd33d44714dd5e4d8fbed4b0bd59e6f9b",
   "fileCount": 2626,
   "files": [
     {
@@ -21,7 +21,7 @@
     },
     {
       "path": "academy/app.js",
-      "size": 39672
+      "size": 39791
     },
     {
       "path": "academy/auth.js",
@@ -433,7 +433,7 @@
     },
     {
       "path": "academy/index.html",
-      "size": 8096
+      "size": 8180
     },
     {
       "path": "academy/lesson.html",
@@ -441,11 +441,11 @@
     },
     {
       "path": "academy/login.html",
-      "size": 9049
+      "size": 11063
     },
     {
       "path": "academy/login.js",
-      "size": 11153
+      "size": 12726
     },
     {
       "path": "academy/my.html",
@@ -453,7 +453,7 @@
     },
     {
       "path": "academy/nav.js",
-      "size": 5260
+      "size": 5328
     },
     {
       "path": "academy/org.html",
