@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-02T19:17:09.957Z",
-  "commit": "1bd7a7acd33d44714dd5e4d8fbed4b0bd59e6f9b",
-  "fileCount": 2626,
+  "generatedAt": "2026-12-03T08:16:37.844Z",
+  "commit": "830bb300bded1d50c579be86db362f874d6e674d",
+  "fileCount": 2642,
   "files": [
     {
       "path": ".githooks/pre-commit",
@@ -29,7 +29,7 @@
     },
     {
       "path": "academy/catalog.json",
-      "size": 8852
+      "size": 8884
     },
     {
       "path": "academy/certificate.html",
@@ -349,7 +349,7 @@
     },
     {
       "path": "academy/courses/workbox/course.json",
-      "size": 8088
+      "size": 8636
     },
     {
       "path": "academy/courses/workbox/units/00-review.md",
@@ -374,6 +374,10 @@
     {
       "path": "academy/courses/workbox/units/00f-review-1202.md",
       "size": 112808
+    },
+    {
+      "path": "academy/courses/workbox/units/00g-preview-final.md",
+      "size": 71447
     },
     {
       "path": "academy/courses/workbox/units/01-lesson.md",
@@ -10308,6 +10312,66 @@
       "size": 133890
     },
     {
+      "path": "workbox-class/final/kits/all_starter_kits.zip",
+      "size": 111391
+    },
+    {
+      "path": "workbox-class/final/kits/kit01_educator.html",
+      "size": 23560
+    },
+    {
+      "path": "workbox-class/final/kits/kit01_educator.md",
+      "size": 4512
+    },
+    {
+      "path": "workbox-class/final/kits/kit02_workshop.html",
+      "size": 23608
+    },
+    {
+      "path": "workbox-class/final/kits/kit02_workshop.md",
+      "size": 4534
+    },
+    {
+      "path": "workbox-class/final/kits/kit03_coaching.html",
+      "size": 23569
+    },
+    {
+      "path": "workbox-class/final/kits/kit03_coaching.md",
+      "size": 4505
+    },
+    {
+      "path": "workbox-class/final/kits/kit04_career.html",
+      "size": 23525
+    },
+    {
+      "path": "workbox-class/final/kits/kit04_career.md",
+      "size": 4484
+    },
+    {
+      "path": "workbox-class/final/kits/kit05_creator.html",
+      "size": 23458
+    },
+    {
+      "path": "workbox-class/final/kits/kit05_creator.md",
+      "size": 4413
+    },
+    {
+      "path": "workbox-class/final/kits/kit06_community.html",
+      "size": 23538
+    },
+    {
+      "path": "workbox-class/final/kits/kit06_community.md",
+      "size": 4418
+    },
+    {
+      "path": "workbox-class/final/review.html",
+      "size": 118875
+    },
+    {
+      "path": "workbox-class/final/review.md",
+      "size": 68696
+    },
+    {
       "path": "workbox-class/img/fig1_lifecycle.webp",
       "size": 37238
     },
@@ -10377,7 +10441,7 @@
     },
     {
       "path": "workbox-class/index.html",
-      "size": 205856
+      "size": 205945
     },
     {
       "path": "workbox-class/instructor.html",
