@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-03T08:32:27.316Z",
-  "commit": "2a3e8860d301216b72f9f33bbca6c486e51b1d87",
-  "fileCount": 2642,
+  "generatedAt": "2026-12-05T07:38:56.232Z",
+  "commit": "9d33578d1b9147fa7f2cd102254a301aba8ab336",
+  "fileCount": 2658,
   "files": [
     {
       "path": ".githooks/pre-commit",
@@ -29,7 +29,7 @@
     },
     {
       "path": "academy/catalog.json",
-      "size": 8884
+      "size": 8916
     },
     {
       "path": "academy/certificate.html",
@@ -349,7 +349,7 @@
     },
     {
       "path": "academy/courses/workbox/course.json",
-      "size": 8658
+      "size": 9161
     },
     {
       "path": "academy/courses/workbox/units/00-review.md",
@@ -378,6 +378,10 @@
     {
       "path": "academy/courses/workbox/units/00g-preview-final.md",
       "size": 71452
+    },
+    {
+      "path": "academy/courses/workbox/units/00h-review-1204.md",
+      "size": 113887
     },
     {
       "path": "academy/courses/workbox/units/01-lesson.md",
@@ -10296,6 +10300,66 @@
       "size": 110718
     },
     {
+      "path": "workbox-class/1204/kits/all_starter_kits.zip",
+      "size": 134328
+    },
+    {
+      "path": "workbox-class/1204/kits/kit01_teaching_profile.html",
+      "size": 21963
+    },
+    {
+      "path": "workbox-class/1204/kits/kit01_teaching_profile.md",
+      "size": 3262
+    },
+    {
+      "path": "workbox-class/1204/kits/kit02_solo_consulting.html",
+      "size": 22039
+    },
+    {
+      "path": "workbox-class/1204/kits/kit02_solo_consulting.md",
+      "size": 3306
+    },
+    {
+      "path": "workbox-class/1204/kits/kit03_local_business.html",
+      "size": 21923
+    },
+    {
+      "path": "workbox-class/1204/kits/kit03_local_business.md",
+      "size": 3208
+    },
+    {
+      "path": "workbox-class/1204/kits/kit04_farm_local_products.html",
+      "size": 22037
+    },
+    {
+      "path": "workbox-class/1204/kits/kit04_farm_local_products.md",
+      "size": 3273
+    },
+    {
+      "path": "workbox-class/1204/kits/kit05_channel_hub.html",
+      "size": 21918
+    },
+    {
+      "path": "workbox-class/1204/kits/kit05_channel_hub.md",
+      "size": 3245
+    },
+    {
+      "path": "workbox-class/1204/kits/kit06_work_portfolio.html",
+      "size": 21879
+    },
+    {
+      "path": "workbox-class/1204/kits/kit06_work_portfolio.md",
+      "size": 3179
+    },
+    {
+      "path": "workbox-class/1204/review.html",
+      "size": 177397
+    },
+    {
+      "path": "workbox-class/1204/review.md",
+      "size": 111746
+    },
+    {
       "path": "workbox-class/fig/fig1_lifecycle.html",
       "size": 147950
     },
@@ -10441,7 +10505,7 @@
     },
     {
       "path": "workbox-class/index.html",
-      "size": 205951
+      "size": 206045
     },
     {
       "path": "workbox-class/instructor.html",
