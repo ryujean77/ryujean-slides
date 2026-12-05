@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-05T07:38:56.232Z",
-  "commit": "9d33578d1b9147fa7f2cd102254a301aba8ab336",
-  "fileCount": 2658,
+  "generatedAt": "2026-12-05T17:02:23.530Z",
+  "commit": "0c50d39a4f3a7bb22cd419f53f8b78a89b96a3b8",
+  "fileCount": 2659,
   "files": [
     {
       "path": ".githooks/pre-commit",
@@ -7698,6 +7698,10 @@
     {
       "path": "dual-track-polishing/index.html.bak",
       "size": 7107
+    },
+    {
+      "path": "et-decisions-e1e18/index.html",
+      "size": 31945
     },
     {
       "path": "fashion-spec/index.html",
