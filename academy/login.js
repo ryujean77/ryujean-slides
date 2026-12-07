@@ -1,4 +1,6 @@
 /* 로그인 · 회원가입 · 내 계정 화면 */
+import { daysRemaining, isIsoDate } from "./membership-dates.js?v=20261208expiry";
+
 const $ = (s) => document.querySelector(s);
 const views = ["v-loading", "v-off", "v-guest", "v-verify", "v-member"];
 const show = (id) => views.forEach((v) => { $("#" + v).hidden = v !== id; });
@@ -85,29 +87,24 @@ async function showPay() {
   if (/^data:image\/(?:webp|png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(p.qr || "")) {
     box.append(el("img", "", { src: p.qr, alt: "카카오페이 송금 QR 코드", width: "180", height: "180", class: "pay-qr" }), el("p", "PC에서는 휴대폰 카메라나 카카오톡 QR 스캔으로 위 코드를 찍으세요.", { class: "muted" }));
   }
-  // 해외 수강생: PayPal (한국 PayPal 계정끼리는 송금이 막혀 있어 해외 전용)
-  if (/^https:\/\/(www\.)?paypal\.me\/[\w-]+$/.test(p.paypal || "")) {
-    const pp = el("p"); pp.append(el("b", "해외 결제 (PayPal) "), el("a", "Pay with PayPal", { href: p.paypal, target: "_blank", rel: "noopener noreferrer", class: "btn small" }));
-    if (p.paypal_price) pp.append(` ${p.paypal_price}`);
-    box.append(pp);
-  }
   box.append(ch);
 }
 
 // 쿠폰으로 열린 과목과 기한
 let courseNames = null;
-async function showGrants(me) {
+async function showGrants(me, activePaid) {
   const dd = $("#m-grants");
   const list = (me && me.grants) || [];
-  if (!list.length) { dd.textContent = me && me.tier === "paid" ? "모든 유료 과목" : "—"; return; }
+  if (!list.length) { dd.textContent = activePaid ? "모든 유료 과목" : "—"; return; }
   if (!courseNames) {
     try { courseNames = Object.fromEntries((await (await fetch("catalog.json", { cache: "no-cache" })).json()).courses.map((c) => [c.id, c.code])); } catch (e) { courseNames = {}; }
   }
-  dd.replaceChildren(...list.map((g) => {
+  const badges = list.map((g) => {
     const s = document.createElement("span"); s.className = "grant";
     s.textContent = `${courseNames[g.course] || g.course} · ${g.until.slice(0, 10)}까지`;
     return s;
-  }));
+  });
+  dd.replaceChildren(...(activePaid ? ["모든 유료 과목 ", ...badges] : badges));
 }
 
 let applying = false;
@@ -122,12 +119,25 @@ async function render(user, me) {
   $("#auth-title").textContent = "내 계정";
   $("#m-email").textContent = user.email;
   $("#m-name").textContent = (me && me.name) || user.displayName || "—";
-  $("#m-tier").textContent = !me ? "확인하지 못함 (새로고침해 주세요)" : me.tier === "paid" ? "유료 회원 — 모든 강의 이용" : "무료 회원 — 무료 강의·맛보기·실습 자료 이용";
+  const paid = me?.tier === "paid";
+  const paidUntil = me?.paidUntil;
+  const dated = isIsoDate(paidUntil);
+  const expired = paid && dated && daysRemaining(paidUntil) < 0;
+  const activePaid = paid && (paidUntil == null || (dated && !expired));
+  $("#m-tier").textContent = !me ? "확인하지 못함 (새로고침해 주세요)"
+    : activePaid ? "유료 회원 — 모든 강의 이용"
+    : expired ? "유료 회원 — 이용 기간 만료"
+    : paid ? "유료 회원 — 이용 기간 확인 필요"
+    : "무료 회원 — 무료 강의·맛보기·실습 자료 이용";
+  $("#m-period-label").hidden = $("#m-period").hidden = !paid;
+  $("#m-paid-until").textContent = dated ? `${paidUntil}까지${expired ? " (만료)" : ""}`
+    : paidUntil == null ? "만료 없음" : "확인 필요";
+  $("#m-renew").hidden = !expired;
   $("#m-since").textContent = me && me.since ? me.since.slice(0, 10) : "—";
   $("#m-uid").textContent = user.uid;
   $("#m-mkt").checked = !!(me && me.marketing);
   $("#m-mkt-at").textContent = me && me.marketing_at ? ` (${me.marketing ? "동의" : "철회"} ${me.marketing_at.slice(0, 10)})` : "";
-  showGrants(me);
+  showGrants(me, activePaid);
   $("#m-upgrade").hidden = !me || me.tier === "paid";
   $("#m-admin").hidden = !(me && me.admin);
   show("v-member");

@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="pages.css">
 <script src="nav.js" defer></script>
 <script type="module" src="auth.js"></script>
-<script type="module" src="login.js?v=20261203membership"></script>
+<script type="module" src="login.js?v=20261208expiry"></script>
 <style>
   #membership, #account-access, #m-upgrade { scroll-margin-top: 7rem; }
   .membership-guide { padding: clamp(16px, 4vw, 28px); margin-bottom: 24px; }
@@ -31,12 +31,13 @@
       <p class="page-lead">무료 강의는 회원 가입 후 무료로 들을 수 있습니다(컴퓨터 기초의 첫 수업과 로그인 배우기 수업은 가입 없이). 진도와 노트가 계정에 저장되어 다른 기기에서도 이어집니다.</p></div>
     <section class="auth-box membership-guide" id="membership" aria-labelledby="membership-h">
       <h2 class="h-side" id="membership-h">유료회원 신청</h2>
-      <p class="membership-price"><strong>국내 99,000원 · 해외 USD 69</strong></p>
+      <p class="membership-price"><strong>국내 240,000원 / 6개월 이용</strong> · 해외 결제는 카카오톡으로 문의해 주세요.</p>
+      <p>이미 99,000원으로 가입한 회원은 기존 조건 그대로 이용합니다.</p>
       <p>유료 표시가 붙은 모든 과목의 전체 수업을 이용합니다. 무료 강의와 맛보기 수업으로 먼저 살펴보세요.</p>
       <ol class="pay-steps">
         <li>무료 가입 후 내 계정에서 <strong>회원 번호</strong>를 확인합니다.</li>
         <li>카카오톡으로 회원 번호를 보내 수강·결제 안내를 받습니다.</li>
-        <li>계좌 입금·카카오페이 송금 또는 해외 PayPal로 결제하고, 입금자명과 회원 번호를 보냅니다.</li>
+        <li>국내에서는 계좌 입금 또는 카카오페이로 송금한 뒤 입금자명과 회원 번호를 보냅니다.</li>
         <li>관리자가 결제를 확인해 유료회원으로 변경하면 강의가 열립니다.</li>
       </ol>
       <p class="auth-row">
@@ -99,6 +100,9 @@
         <dt>이메일</dt><dd id="m-email"></dd>
         <dt>이름</dt><dd id="m-name"></dd>
         <dt>등급</dt><dd id="m-tier"></dd>
+        <dt id="m-period-label" hidden>유료 이용 기간</dt>
+        <dd id="m-period" hidden><span id="m-paid-until"></span>
+          <a id="m-renew" href="https://pf.kakao.com/_cnmmX/chat" hidden>카카오톡으로 연장 문의</a></dd>
         <dt>가입일</dt><dd id="m-since"></dd>
         <dt>회원 번호</dt><dd><code id="m-uid"></code></dd>
         <dt>소식 받기</dt><dd><label class="auth-agree"><input id="m-mkt" type="checkbox"> 새 강의·무료 특강 소식을 이메일로 받기 (선택)</label><small class="muted" id="m-mkt-at"></small></dd>
@@ -113,7 +117,7 @@
       </form>
       <div class="auth-box" id="m-upgrade">
         <h2 class="h-side">유료회원 결제</h2>
-        <p><b>수강료 99,000원</b> — 유료 표시가 붙은 모든 과목의 전체 수업 (맛보기 수업은 무료)</p>
+        <p><b>국내 240,000원 / 6개월 이용</b> · 모든 유료 과목의 전체 수업을 이용합니다. 해외 결제는 <a href="https://pf.kakao.com/_cnmmX/chat">카카오톡으로 문의</a>해 주세요.</p>
         <ol class="pay-steps">
           <li>아래 계좌로 입금하거나 카카오페이로 송금합니다. 입금자명은 가입한 이름으로 해 주세요.</li>
           <li>카카오톡 채널로 입금자명과 위 <b>회원 번호</b>를 보내 주세요.</li>

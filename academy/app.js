@@ -73,14 +73,20 @@
   const here = () => encodeURIComponent(location.pathname.split("/").pop() + location.search);
   const lockBox = (title, text, href, label) => `<div class="soon-box lock-box" role="status"><strong>🔒 ${esc(title)}</strong>${esc(text)}<p><a class="btn small" href="${href}">${esc(label)}</a></p></div>`;
 
-  // 유료 수업 원고: 로그인 → 회원 API 가 등급 확인 후 내준다
+  // 유료 수업 원고: 로그인 → 회원 API가 유료 이용 기간 또는 과목 열람 권한을 확인한 뒤 내준다
   async function paidMarkdown(c, u) {
     const a = await whenAuth();
     if (!a || a.disabled) return { box: lockBox("회원 기능 준비 중입니다", "유료 수업은 회원 기능을 연 뒤 열립니다. 맛보기 수업을 먼저 들어 보세요.", courseURL(c.id), "강의 대시보드로") };
     const user = await a.ready;
     if (!user || !user.emailVerified) return { box: lockBox("로그인이 필요한 수업입니다", "이 강의는 유료 과목입니다. 로그인한 뒤 유료 회원으로 등록되면 바로 열립니다.", `login.html?next=${here()}`, "로그인") + '<p><a class="btn ghost" href="login.html#membership">유료회원 신청 · 결제 안내</a></p>' };
     const r = await a.api(`/unit/${encodeURIComponent(c.id)}/${encodeURIComponent(u.id)}`);
-    if (r.status === 403) return { box: lockBox("유료 회원 전용 수업입니다", "맛보기 수업은 회원 누구나 볼 수 있습니다. 전체 수업은 유료 회원(수강료 99,000원, 모든 유료 과목) 승인 뒤 열립니다.", "login.html#membership", "유료회원 신청 · 결제 안내") };
+    if (r.status === 403) {
+      const denial = await r.json().catch(() => null);
+      if (denial?.code === "MEMBERSHIP_EXPIRED") {
+        return { box: lockBox("이용 기간이 끝났습니다 — 연장은 카카오톡으로", "연장 문의 시 내 계정의 회원 번호를 알려 주세요.", "https://pf.kakao.com/_cnmmX/chat", "카카오톡으로 연장 문의") };
+      }
+      return { box: lockBox("유료 회원 전용 수업입니다", "맛보기 수업은 회원 누구나 볼 수 있습니다. 국내 유료회원 수강료는 240,000원이며, 승인 후 6개월 동안 모든 유료 과목을 이용합니다. 해외 결제는 카카오톡으로 문의해 주세요.", "login.html#membership", "유료회원 신청 · 결제 안내") };
+    }
     if (!r.ok) throw new Error(r.status);
     return { md: await r.text() };
   }

@@ -11,7 +11,13 @@
 <link rel="stylesheet" href="pages.css">
 <script src="nav.js" defer></script>
 <script type="module" src="auth.js"></script>
-<script type="module" src="admin.js?v=20261022b"></script>
+<script type="module" src="admin.js?v=20261208expiry"></script>
+<style>
+  #adm-expiry-date { min-height: 44px; width: auto; }
+  .adm-expiry-option { display: flex; align-items: center; gap: 8px; min-height: 44px; }
+  .adm-expiry-cell { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .adm-expiry-soon { color: var(--gold-ink); font-weight: 700; }
+</style>
 </head>
 <body data-page="admin">
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -45,8 +51,26 @@
         </table></div>
       </section>
       <h2 class="h-side">회원</h2>
+      <p id="adm-expiry-unavailable" class="muted" hidden>회원 API에 이용 기간 기능을 적용한 뒤 등급을 변경할 수 있습니다.</p>
+      <section id="adm-expiry-editor" class="auth-box" aria-labelledby="adm-expiry-title" hidden>
+        <h3 id="adm-expiry-title">유료 이용 기간</h3>
+        <p id="adm-expiry-member"></p>
+        <form id="adm-expiry-form">
+          <div class="cp-form">
+            <label for="adm-expiry-date">만료일 (한국 시간 기준, 당일까지 이용)
+              <input type="date" id="adm-expiry-date" required>
+            </label>
+          </div>
+          <label class="adm-expiry-option"><input type="checkbox" id="adm-expiry-legacy"> 기존 조건(만료 없음)</label>
+          <div class="auth-row">
+            <button type="submit" class="btn small" id="adm-expiry-save">저장</button>
+            <button type="button" class="btn ghost small" id="adm-expiry-cancel">취소</button>
+          </div>
+          <p id="adm-expiry-msg" class="auth-msg bad" role="status"></p>
+        </form>
+      </section>
       <div class="adm-table-wrap"><table class="adm-table">
-        <thead><tr><th scope="col">이메일</th><th scope="col">이름</th><th scope="col">등급</th><th scope="col">소식 동의</th><th scope="col">완료 수업</th><th scope="col">학습 시간</th><th scope="col">마지막 학습</th><th scope="col">가입일</th><th scope="col">회원 번호</th><th scope="col">변경</th></tr></thead>
+        <thead><tr><th scope="col">이메일</th><th scope="col">이름</th><th scope="col">등급</th><th scope="col">만료일 · 남은 일수</th><th scope="col">소식 동의</th><th scope="col">완료 수업</th><th scope="col">학습 시간</th><th scope="col">마지막 학습</th><th scope="col">가입일</th><th scope="col">회원 번호</th><th scope="col">변경</th></tr></thead>
         <tbody id="adm-rows"></tbody>
       </table></div>
     </div>
