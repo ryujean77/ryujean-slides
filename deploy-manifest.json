@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-07T20:17:09.488Z",
-  "commit": "3276e7d1152c4d6e0063e65235a70659e70148df",
-  "fileCount": 2659,
+  "generatedAt": "2026-12-08T20:23:47.206Z",
+  "commit": "29fa0697965bda7aded3a117fa971fabc3a1f92c",
+  "fileCount": 2662,
   "files": [
     {
       "path": ".githooks/pre-commit",
@@ -465,7 +465,7 @@
     },
     {
       "path": "academy/nav.js",
-      "size": 5328
+      "size": 5428
     },
     {
       "path": "academy/org.html",
@@ -1229,7 +1229,7 @@
     },
     {
       "path": "chejilhub/domestic.html",
-      "size": 20268
+      "size": 20349
     },
     {
       "path": "chejilhub/en/domestic.html",
@@ -1405,19 +1405,19 @@
     },
     {
       "path": "chejilhub/fields.html",
-      "size": 130645
+      "size": 130726
     },
     {
       "path": "chejilhub/global-ip-plan.html",
-      "size": 9342
+      "size": 9423
     },
     {
       "path": "chejilhub/global.html",
-      "size": 20579
+      "size": 20660
     },
     {
       "path": "chejilhub/index.html",
-      "size": 24960
+      "size": 25041
     },
     {
       "path": "chejilhub/items/gm-00071.html",
@@ -6364,8 +6364,20 @@
       "size": 6400
     },
     {
+      "path": "chejilhub/lectures/booking.js",
+      "size": 5207
+    },
+    {
+      "path": "chejilhub/lectures/index.html",
+      "size": 6645
+    },
+    {
+      "path": "chejilhub/lectures/style.css",
+      "size": 4896
+    },
+    {
       "path": "chejilhub/portfolio.html",
-      "size": 1199022
+      "size": 1199103
     },
     {
       "path": "chejilhub/programs/01-원형지식-체질설명.html",
@@ -6517,11 +6529,11 @@
     },
     {
       "path": "chejilhub/sasang.html",
-      "size": 10810
+      "size": 10891
     },
     {
       "path": "chejilhub/science.html",
-      "size": 22966
+      "size": 23047
     },
     {
       "path": "choi-tommy-care/client.html",
