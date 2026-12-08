@@ -18,6 +18,7 @@
     ["community", "커뮤니티", "course.html?c=computer-basics#community"],
     ["my", "내 학습", "my.html"],
     ["glossary", "용어 사전", "glossary.html"],
+    ["lecture-request", "강의 요청", "https://chejilhub.eglslab.com/lectures/?source=academy"],
     ["org", "기관 교육", "org.html"],
     ["membership", "유료회원 신청", "login.html#membership"],
     ["account", "로그인", "login.html"],

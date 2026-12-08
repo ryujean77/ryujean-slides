@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="임동구 박사와 유정근의 강의 분야, 포트폴리오 및 기관·단체 강의 요청 안내">
+<title>강의·강사 섭외 | EGLS LAB</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="booking.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">본문 바로가기</a>
+<header class="mast"><div class="wrap top"><a class="brand" href="https://www.eglslab.com/">EGLS LAB</a><nav aria-label="강의 메뉴"><a href="#topics">강의 분야</a><a href="#speakers">강사진</a><a href="#work">포트폴리오</a><a href="#request">강의 요청</a></nav></div></header>
+<main id="content">
+<section class="hero"><div class="wrap">
+<p class="eyebrow">기관·기업·학교 강의 섭외</p>
+<h1>우리 조직에 맞는<br>강의를 찾으세요.</h1>
+<p>사상체질과 라이프스타일, 웰니스, 생성형 AI 실무.<br class="wide"> 참여 대상과 행사 목적을 알려주시면 강사와 강의 구성을 함께 조율합니다.</p>
+<a class="button" href="#request">강의 요청하기</a>
+</div></section>
+<div class="wrap">
+<section id="topics"><h2>강의 분야</h2><div class="grid three">
+<article><h3>사상체질과 리더십</h3><p>사상체질의 기본 개념을 살펴보고 자기이해와 조직 내 소통에 적용할 질문을 탐색합니다.</p><a data-topic="sasang" href="#request">이 분야 문의</a></article>
+<article><h3>웰니스와 생활 습관</h3><p>체질 라이프스타일과 향기 등 일상에서 실천할 수 있는 웰니스 주제를 다룹니다.</p><a data-topic="wellness" href="#request">이 분야 문의</a></article>
+<article><h3>생성형 AI와 업무 활용</h3><p>기관의 실제 문서와 업무를 소재로 생성형 AI를 활용하는 방법을 실습합니다.</p><a data-topic="ai" href="#request">이 분야 문의</a></article>
+</div></section>
+<section id="speakers"><h2>대표강사</h2>
+<div class="grid two" id="speaker-list"></div>
+<noscript><p>임동구 박사 · Dr.Yim’s 체질라이프스타일 연구소 소장</p><p>유정근 · EGLS LAB 웰니스 총괄 디렉터</p></noscript>
+<div class="partner"><div><h3>협력강사 섭외</h3><p>강연 주제에 맞는 강사를 추천받거나 공동 강의를 문의할 수 있습니다.</p></div><a class="button outline" data-speaker="match" href="#request">강사 추천 요청</a></div>
+<div class="grid two" id="partners" hidden></div>
+</section>
+<section id="work"><h2>포트폴리오</h2><div class="grid three">
+<article><h3>사상체질 프로그램</h3><p>사상체질을 바탕으로 기획한 프로그램과 융합 프로젝트를 살펴보세요.</p><a href="https://sasang.eglslab.com/hub/portfolio.html">사상체질허브 포트폴리오</a></article>
+<article><h3>출강·활동 기록</h3><p>기관과 학교, 기업을 대상으로 진행한 강의와 활동을 확인할 수 있습니다.</p><a href="https://www.eglslab.com/record/">EGLS LAB 출강 기록</a></article>
+<article><h3>기관·단체 AI 교육</h3><p>대상과 업무에 맞춰 구성한 마이웨이 아카데미의 기관 교육 과정입니다.</p><a href="https://academy.eglslab.com/org.html">기관 교육 과정 보기</a></article>
+</div></section>
+<section id="request" class="request"><div class="intro"><h2>강의 요청</h2><p>행사 정보와 연락받을 이메일을 남겨 주세요. 내용을 확인해 강사 일정과 진행 조건을 안내드립니다.</p><p id="preview" hidden>미리보기입니다. 강사 선택과 신청 양식을 확인할 수 있습니다.</p></div>
+<form id="booking" method="post">
+<div class="grid two form-grid">
+<label>기관·단체명 <span>(필수)</span><input name="organization" autocomplete="organization" required maxlength="120"></label>
+<label>담당자 성함 <span>(필수)</span><input name="name" autocomplete="name" required maxlength="80"></label>
+<label>회신 이메일 <span>(필수)</span><input name="email" type="email" autocomplete="email" required maxlength="200"></label>
+<label>연락처<input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
+<label>희망 강사 <span>(필수)</span><select name="speaker" required><option value="match">주제에 맞는 강사 추천</option><option value="joint">공동 강의 문의</option></select></label>
+<label>강의 분야 <span>(필수)</span><select name="topic" required><option value="">선택해 주세요</option><option value="sasang">사상체질과 리더십</option><option value="wellness">웰니스와 생활 습관</option><option value="ai">생성형 AI와 업무 활용</option><option value="other">기타·미정</option></select></label>
+<label>희망 일시<input name="schedule" placeholder="예: 3월 둘째 주 오후 또는 미정" maxlength="120"></label>
+<label>진행 방식<select name="format"><option>미정</option><option>대면</option><option>온라인</option><option>대면·온라인 병행</option></select></label>
+<label>지역·장소<input name="location" maxlength="120"></label>
+<label>희망 강의 시간<input name="duration" placeholder="예: 60분" maxlength="50"></label>
+<label>참석 대상과 예상 인원<input name="audience" placeholder="예: 임직원 약 100명" maxlength="120"></label>
+<label>예산 범위<input name="budget" placeholder="예: 100~150만 원 또는 미정" maxlength="80"></label>
+</div>
+<label>행사 목적과 요청사항 <span>(필수)</span><textarea name="message" rows="5" maxlength="1400" required></textarea></label>
+<div hidden><label>웹사이트<input name="website" tabindex="-1" autocomplete="off"></label></div>
+<label class="check"><input name="privacy" type="checkbox" required><span><a href="https://www.eglslab.com/privacy.html">개인정보 수집·이용 안내</a>를 읽었으며 강의 문의 검토 및 회신을 위한 수집·이용에 동의합니다. (필수)</span></label>
+<button class="button" type="submit" disabled>강의 요청 보내기</button>
+<p class="status" id="result" aria-live="polite" aria-atomic="true"></p>
+<p id="contact-fallback" hidden><a href="https://sasang.eglslab.com/hub/#contact">사상체질허브 일반 문의</a></p>
+<noscript><p>신청서를 보내려면 자바스크립트를 켜 주세요.</p></noscript>
+</form>
+</section>
+</div>
+</main>
+<footer class="mast"><div class="wrap top"><a class="brand" href="https://www.eglslab.com/">EGLS LAB</a><a href="https://www.eglslab.com/privacy.html">개인정보처리방침</a></div></footer>
+</body></html>
