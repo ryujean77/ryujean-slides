@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-08T20:26:08.949Z",
-  "commit": "2914a442c977b7f04b7e4f3df705310ecfdde716",
+  "generatedAt": "2026-12-08T20:28:26.955Z",
+  "commit": "6635d4d1ed1054c6602fc53a037c8ecbf3d3f295",
   "fileCount": 2663,
   "files": [
     {
@@ -13,7 +13,7 @@
     },
     {
       "path": "academy/admin.html",
-      "size": 5673
+      "size": 5691
     },
     {
       "path": "academy/admin.js",
@@ -33,11 +33,11 @@
     },
     {
       "path": "academy/certificate.html",
-      "size": 1118
+      "size": 1136
     },
     {
       "path": "academy/challenges.html",
-      "size": 1642
+      "size": 1660
     },
     {
       "path": "academy/community.css",
@@ -53,7 +53,7 @@
     },
     {
       "path": "academy/course.html",
-      "size": 3015
+      "size": 3033
     },
     {
       "path": "academy/courses/agy-beginner/course.json",
@@ -417,7 +417,7 @@
     },
     {
       "path": "academy/glossary.html",
-      "size": 2312
+      "size": 2330
     },
     {
       "path": "academy/glossary.js",
@@ -441,15 +441,15 @@
     },
     {
       "path": "academy/index.html",
-      "size": 8185
+      "size": 8203
     },
     {
       "path": "academy/lesson.html",
-      "size": 3163
+      "size": 3181
     },
     {
       "path": "academy/login.html",
-      "size": 11548
+      "size": 11566
     },
     {
       "path": "academy/login.js",
@@ -461,7 +461,7 @@
     },
     {
       "path": "academy/my.html",
-      "size": 1393
+      "size": 1411
     },
     {
       "path": "academy/nav.js",
@@ -469,7 +469,7 @@
     },
     {
       "path": "academy/org.html",
-      "size": 22964
+      "size": 22982
     },
     {
       "path": "academy/pages.css",
@@ -481,11 +481,11 @@
     },
     {
       "path": "academy/prep-jahwal.html",
-      "size": 12217
+      "size": 12235
     },
     {
       "path": "academy/privacy.html",
-      "size": 3316
+      "size": 3334
     },
     {
       "path": "academy/progress-merge.js",
@@ -493,7 +493,7 @@
     },
     {
       "path": "academy/roadmaps.html",
-      "size": 1325
+      "size": 1343
     },
     {
       "path": "academy/style.css",
