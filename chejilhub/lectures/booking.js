@@ -25,6 +25,78 @@ const live = page.protocol === "https:" &&
    (page.hostname === "chejilhub.eglslab.com" && page.pathname.startsWith("/lectures/")) ||
    (page.hostname === "sasang.eglslab.com" && /^\/(hub|chejilhub)\/lectures\//.test(page.pathname)));
 
+const categories = new Map(LECTURE_CATEGORIES.map(category => [category.id, category]));
+const topicSelect = form.elements.topic;
+const programSelect = form.elements.program;
+const catalog = document.querySelector("#topic-catalog");
+const query = document.querySelector("#topic-query");
+const topicResults = document.querySelector("#topic-results");
+const searchable = value => value.toLocaleLowerCase("ko").replace(/[^\p{L}\p{N}]/gu, "");
+
+function syncPrograms() {
+  const category = categories.get(topicSelect.value);
+  const placeholder = topicSelect.value === "other" ? "희망 주제를 요청사항에 적어 주세요"
+    : category ? "세부 주제 선택 (선택)" : "분야를 먼저 선택해 주세요";
+  programSelect.replaceChildren(new Option(placeholder, ""));
+  programSelect.disabled = !category;
+  for (const topic of category?.topics || []) {
+    programSelect.append(new Option(topic.title, topic.title));
+  }
+}
+
+const topicCards = LECTURE_CATEGORIES.map(category => {
+  topicSelect.add(new Option(category.title, category.id), topicSelect.options.length - 1);
+  const card = document.createElement("details");
+  const summary = document.createElement("summary");
+  const title = document.createElement("span");
+  const description = document.createElement("span");
+  const list = document.createElement("ul");
+  title.className = "topic-title";
+  title.textContent = category.title;
+  description.className = "topic-description";
+  description.textContent = category.description;
+  summary.append(title, description);
+  card.append(summary, list);
+  const rows = category.topics.map(topic => {
+    const item = document.createElement("li");
+    const link = document.createElement("a");
+    link.href = "#request";
+    link.textContent = topic.title;
+    link.dataset.topic = category.id;
+    link.dataset.program = topic.title;
+    item.append(link);
+    if (topic.partner) {
+      const note = document.createElement("span");
+      note.className = "topic-partner";
+      note.textContent = "연계 문의";
+      item.append(note);
+    }
+    list.append(item);
+    return { item, matchText: searchable(topic.title) };
+  });
+  catalog.append(card);
+  return { card, matchText: searchable(category.title + category.description), rows };
+});
+
+query.addEventListener("input", () => {
+  const term = searchable(query.value);
+  let count = 0;
+  for (const { card, matchText, rows } of topicCards) {
+    const groupMatches = matchText.includes(term);
+    let matches = 0;
+    for (const { item, matchText: topicText } of rows) {
+      item.hidden = !groupMatches && !topicText.includes(term);
+      if (!item.hidden) matches++;
+    }
+    card.hidden = matches === 0;
+    card.open = Boolean(term) && matches > 0;
+    count += matches;
+  }
+  topicResults.textContent = term ? (count ? `검색 결과 ${count}개` : "해당하는 주제가 없습니다.") : "";
+});
+topicSelect.addEventListener("change", syncPrograms);
+syncPrograms();
+
 for (const speaker of SPEAKERS) {
   const list = document.querySelector(speaker.group === "lead" ? "#speaker-list" : "#partners");
   list.hidden = false;
@@ -51,7 +123,11 @@ if (SPEAKERS.some(speaker => speaker.id === preselected)) form.elements.speaker.
 document.querySelectorAll("[data-speaker], [data-topic]").forEach(link => {
   link.addEventListener("click", () => {
     if (link.dataset.speaker) form.elements.speaker.value = link.dataset.speaker;
-    if (link.dataset.topic) form.elements.topic.value = link.dataset.topic;
+    if (link.dataset.topic) {
+      topicSelect.value = link.dataset.topic;
+      syncPrograms();
+      programSelect.value = link.dataset.program || "";
+    }
   });
 });
 
@@ -74,6 +150,7 @@ function buildPayload() {
       `유입 사이트: ${sourceName}`,
       `희망 강사: ${selected("speaker")}`,
       `강의 분야: ${selected("topic")}`,
+      `세부 주제: ${read("program") || "미정"}`,
       `희망 일시: ${read("schedule") || "미정"}`,
       `진행 방식: ${read("format")}`,
       `지역·장소: ${read("location") || "미정"}`,
@@ -115,6 +192,7 @@ form.addEventListener("submit", async event => {
       throw new Error("접수 결과를 확인할 수 없습니다.");
     }
     form.reset();
+    syncPrograms();
     result.textContent = "강의 요청이 접수되었습니다. 확인 후 회신드리겠습니다.";
   } catch {
     result.textContent = "접수 여부를 확인하지 못했습니다. 입력 내용은 남아 있습니다. 다시 보내기 전에 일반 문의로 접수 여부를 확인해 주세요.";

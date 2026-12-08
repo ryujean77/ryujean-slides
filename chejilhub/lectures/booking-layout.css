@@ -46,10 +46,26 @@
 .booking-page .section-head { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-bottom: 24px; }
 .booking-page .section-head h2 { margin: 0; }
 .section-head p { margin: 0; color: var(--muted); }
-.topic-grid article { border-color: var(--line); border-top: 3px solid #769377; border-radius: 10px; display: grid; grid-template-rows: auto 1fr auto; }
-.topic-grid article:nth-child(2) { border-top-color: #a98953; }
-.topic-grid article:nth-child(3) { border-top-color: #457d75; }
-.topic-grid article a, .speaker-grid article a { justify-self: start; }
+.topic-search { max-width: 370px; margin-bottom: 14px; }
+.topic-search input { margin-top: 6px; }
+.topic-results:empty { display: none; }
+.topic-results { margin: 8px 0 16px; color: var(--muted); }
+.topic-grid { align-items: start; }
+.topic-grid details {
+  border: 1px solid var(--line); border-left: 3px solid #769377; border-radius: 10px; background: var(--card);
+}
+.topic-grid summary { position: relative; padding: 15px 50px 15px 17px; list-style: none; cursor: pointer; }
+.topic-grid summary::-webkit-details-marker { display: none; }
+.topic-grid summary::after { content: "+"; position: absolute; right: 18px; top: 14px; color: var(--pine); font-size: 1.5rem; line-height: 1; }
+.topic-grid details[open] summary::after { content: "−"; }
+.topic-title { display: block; font-size: 1.18rem; font-weight: 800; }
+.topic-description { display: block; color: var(--muted); font-size: .9rem; margin-top: 3px; }
+.topic-grid ul { list-style: none; padding: 0; margin: 0 17px 8px; border-top: 1px solid var(--line); }
+.topic-grid li { display: flex; align-items: center; justify-content: space-between; gap: 8px; border-bottom: 1px solid var(--line); }
+.topic-grid li:last-child { border: 0; }
+.topic-grid li a { display: inline-flex; align-items: center; min-height: 44px; padding: 5px 0; font-weight: 650; }
+.topic-partner { background: #e9eedf; color: #304939; font-size: .75rem; padding: 2px 7px; border-radius: 5px; white-space: nowrap; }
+.speaker-grid article a { justify-self: start; }
 .speaker-grid article { background: #edf1e5; border-color: #cdd6c4; border-radius: 10px; }
 .speaker-grid h3 { font-size: clamp(1.35rem, 2.8vw, 2rem); }
 .speaker-role { font-weight: 740; }

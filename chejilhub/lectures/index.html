@@ -2,11 +2,12 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="임동구 박사와 유정근의 강의 분야, 포트폴리오 및 기관·단체 강의 요청 안내">
+<meta name="description" content="EGLS LAB과 협력 강사진의 기관 강의 분야, 출강 포트폴리오와 섭외 신청 안내">
 <title>강의·강사 섭외 | EGLS LAB</title>
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="booking-layout.css">
-<script defer src="booking.js?v=layout"></script>
+<link rel="stylesheet" href="booking-layout.css?v=catalog">
+<script defer src="topics.js"></script>
+<script defer src="booking.js?v=catalog"></script>
 </head>
 <body class="booking-page">
 <a class="skip" href="#content">본문 바로가기</a>
@@ -29,15 +30,17 @@
 </div>
 </div></section>
 <div class="wrap">
-<section id="topics"><div class="section-head"><h2>강의 분야</h2><p>분야를 선택하면 신청서에 바로 반영됩니다.</p></div><div class="grid three topic-grid">
-<article><h3>사상체질과 리더십</h3><p>사상체질의 기본 개념을 살펴보고 자기이해와 조직 내 소통에 적용할 질문을 탐색합니다.</p><a data-topic="sasang" href="#request">이 분야 문의</a></article>
-<article><h3>웰니스와 생활 습관</h3><p>체질 라이프스타일과 향기 등 일상에서 실천할 수 있는 웰니스 주제를 다룹니다.</p><a data-topic="wellness" href="#request">이 분야 문의</a></article>
-<article><h3>생성형 AI와 업무 활용</h3><p>기관의 실제 문서와 업무를 소재로 생성형 AI를 활용하는 방법을 실습합니다.</p><a data-topic="ai" href="#request">이 분야 문의</a></article>
-</div></section>
+<section id="topics">
+<div class="section-head"><h2>강의 분야</h2><p>강사진이 진행하거나 기획한 프로그램을 주제별로 찾아보세요.</p></div>
+<label class="topic-search" for="topic-query">강의 주제 검색<input type="search" id="topic-query" placeholder="예: 드론, 리더십, 아로마" autocomplete="off"></label>
+<p id="topic-results" class="topic-results" aria-live="polite"></p>
+<div class="grid two topic-grid" id="topic-catalog"></div>
+<noscript><p>강의 분야 목록을 열려면 자바스크립트를 켜 주세요.</p></noscript>
+</section>
 <section id="speakers"><div class="section-head"><h2>대표강사</h2></div>
 <div class="grid two speaker-grid" id="speaker-list"></div>
 <noscript><p>임동구 박사 · Dr.Yim’s 체질라이프스타일 연구소 소장</p><p>유정근 · EGLS LAB 웰니스 총괄 디렉터</p></noscript>
-<div class="partner"><div><h3>협력강사 섭외</h3><p>강연 주제에 맞는 강사를 추천받거나 공동 강의를 문의할 수 있습니다.</p></div><a class="button outline" data-speaker="match" href="#request">강사 추천 요청</a></div>
+<div class="partner"><div><h3>협력강사 섭외</h3><p>푸드스타일링, 패션·이미지, 노래·레크리에이션, 웃음·유머 소통, 학교 디지털 실습 등 분야별 섭외를 문의할 수 있습니다.</p></div><a class="button outline" data-speaker="match" href="#request">강사 추천 요청</a></div>
 <div class="grid two" id="partners" hidden></div>
 </section>
 <section id="work"><div class="section-head"><h2>포트폴리오</h2></div><div class="work-list">
@@ -57,7 +60,8 @@
 <fieldset><legend>강의 정보</legend>
 <div class="grid two form-grid">
 <label>희망 강사 <span>(필수)</span><select name="speaker" required><option value="match">주제에 맞는 강사 추천</option><option value="joint">공동 강의 문의</option></select></label>
-<label>강의 분야 <span>(필수)</span><select name="topic" required><option value="">선택해 주세요</option><option value="sasang">사상체질과 리더십</option><option value="wellness">웰니스와 생활 습관</option><option value="ai">생성형 AI와 업무 활용</option><option value="other">기타·미정</option></select></label>
+<label>강의 분야 <span>(필수)</span><select name="topic" required><option value="">선택해 주세요</option><option value="other">기타·미정</option></select></label>
+<label>세부 주제<select name="program" disabled><option value="">분야를 먼저 선택해 주세요</option></select></label>
 </div>
 <label>행사 목적과 요청사항 <span>(필수)</span><textarea name="message" rows="4" maxlength="1400" required></textarea></label>
 </fieldset>
