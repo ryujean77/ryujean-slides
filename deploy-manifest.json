@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-08T20:23:47.206Z",
-  "commit": "29fa0697965bda7aded3a117fa971fabc3a1f92c",
-  "fileCount": 2662,
+  "generatedAt": "2026-12-08T20:26:08.949Z",
+  "commit": "2914a442c977b7f04b7e4f3df705310ecfdde716",
+  "fileCount": 2663,
   "files": [
     {
       "path": ".githooks/pre-commit",
@@ -6598,6 +6598,10 @@
     {
       "path": "deploy_to_github.sh",
       "size": 852
+    },
+    {
+      "path": "deploy/eglslab/lecture-menu.patch",
+      "size": 77548
     },
     {
       "path": "design-agent-mcp/index.html",
