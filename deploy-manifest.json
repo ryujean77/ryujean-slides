@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-08T21:01:08.889Z",
-  "commit": "ebb7f5d9bebeb87f38f2e82b3ee948a9b0b8b3c2",
-  "fileCount": 2664,
+  "generatedAt": "2026-12-08T21:07:09.460Z",
+  "commit": "1074684519c354886dd8bb6d563cd62fe0d5186b",
+  "fileCount": 2665,
   "files": [
     {
       "path": ".githooks/pre-commit",
@@ -6365,19 +6365,23 @@
     },
     {
       "path": "chejilhub/lectures/booking-layout.css",
-      "size": 5783
+      "size": 6921
     },
     {
       "path": "chejilhub/lectures/booking.js",
-      "size": 5279
+      "size": 8394
     },
     {
       "path": "chejilhub/lectures/index.html",
-      "size": 7550
+      "size": 7324
     },
     {
       "path": "chejilhub/lectures/style.css",
       "size": 4896
+    },
+    {
+      "path": "chejilhub/lectures/topics.js",
+      "size": 7654
     },
     {
       "path": "chejilhub/portfolio.html",
