@@ -29,11 +29,13 @@ for (const speaker of SPEAKERS) {
   const list = document.querySelector(speaker.group === "lead" ? "#speaker-list" : "#partners");
   list.hidden = false;
   const card = document.createElement("article");
+  card.id = `speaker-${speaker.id}`;
   const name = document.createElement("h3");
   const role = document.createElement("p");
   const focus = document.createElement("p");
   const choose = document.createElement("a");
   name.textContent = speaker.name;
+  role.className = "speaker-role";
   role.textContent = speaker.role;
   focus.textContent = speaker.focus;
   choose.href = "#request";
