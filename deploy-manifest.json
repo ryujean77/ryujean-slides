@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-08T20:28:26.955Z",
-  "commit": "6635d4d1ed1054c6602fc53a037c8ecbf3d3f295",
-  "fileCount": 2663,
+  "generatedAt": "2026-12-08T21:01:08.889Z",
+  "commit": "ebb7f5d9bebeb87f38f2e82b3ee948a9b0b8b3c2",
+  "fileCount": 2664,
   "files": [
     {
       "path": ".githooks/pre-commit",
@@ -6364,12 +6364,16 @@
       "size": 6400
     },
     {
+      "path": "chejilhub/lectures/booking-layout.css",
+      "size": 5783
+    },
+    {
       "path": "chejilhub/lectures/booking.js",
-      "size": 5207
+      "size": 5279
     },
     {
       "path": "chejilhub/lectures/index.html",
-      "size": 6645
+      "size": 7550
     },
     {
       "path": "chejilhub/lectures/style.css",
@@ -6601,7 +6605,7 @@
     },
     {
       "path": "deploy/eglslab/lecture-menu.patch",
-      "size": 77548
+      "size": 84326
     },
     {
       "path": "design-agent-mcp/index.html",
