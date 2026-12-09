@@ -1,7 +1,7 @@
 {
   "systemTitle": "RYUJEAN DOMAIN HQ — 통합 비즈니스 & 프로젝트 관리 포털",
   "director": "유정근 (웰니스 총괄 / 전담 테라피스트 / 비즈니스 디렉터) | 010-4728-9917 | ryujean77@gmail.com",
-  "lastUpdated": "2026-12-09 06:06:40 (KST)",
+  "lastUpdated": "2026-12-10 02:31:19 (KST)",
   "domains": [
     {
       "id": "DOM-THESIS-SASANG",
@@ -123,8 +123,8 @@
         "gitnotion-publisher"
       ],
       "stats": {
-        "projectsCount": 8,
-        "liveUrlsCount": 2,
+        "projectsCount": 9,
+        "liveUrlsCount": 3,
         "status": "🟢 스튜디오 구축 완료"
       }
     },
@@ -1389,6 +1389,28 @@
         }
       ],
       "description": "거주자의 사상체질에 맞춰 소재·컬러·빛·향을 처방하는 체질 맞춤 생활풍수 인테리어. 강점은 살리고 약점은 보완하는 보·사 원칙, 네 체질의 방, 실행 5단계. 허브·스파-리조트와 3관으로 연결"
+    },
+    {
+      "id": "PRJ-LUMINUS-PHOTO-1211",
+      "domainId": "DOM-LUMINUS",
+      "domainTag": "🌌 호모루미누스",
+      "title": "루미닝 사진 네 장 참여 안내",
+      "status": "참여안내 제작완료",
+      "date": "2026-12-10",
+      "liveUrl": "https://ryujean77.github.io/ryujean-slides/lumining-photo-1211/",
+      "description": "12월 11일 정오 전후 총 네 장을 촬영하는 참여 안내와 포스터",
+      "deliverables": [
+        {
+          "name": "참여 안내",
+          "type": "html",
+          "path": "index.html"
+        },
+        {
+          "name": "참여 포스터",
+          "type": "html",
+          "path": "poster.html"
+        }
+      ]
     }
   ]
 }
