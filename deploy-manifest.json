@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-12T19:03:22.772Z",
-  "commit": "3450092478cbd37c3fa08100c32bbed1ed1e15b9",
-  "fileCount": 2668,
+  "generatedAt": "2026-12-12T19:49:35.613Z",
+  "commit": "c17bfcc374ed387817f15a3f8a3378b71b89da38",
+  "fileCount": 2669,
   "files": [
     {
       "path": ".githooks/pre-commit",
@@ -10014,6 +10014,10 @@
     {
       "path": "sasang-spa/사상체질_프리미엄_스파_프로젝트_제안서_발표자료.pptx",
       "size": 62260
+    },
+    {
+      "path": "shotroutine/privacy.html",
+      "size": 2498
     },
     {
       "path": "sns-studio/index.html",
