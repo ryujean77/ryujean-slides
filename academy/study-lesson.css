@@ -195,3 +195,31 @@ html[data-study-theme="dark"] .study-lesson {
   .study-body .study-table { overflow: visible; }
   .study-body .study-table table { min-width: 0; }
 }
+
+.study-body .study-subsection { padding-inline-start: 1.2em; font-size: .94em; }
+.study-body .study-subsection a { color: var(--study-sub); }
+.study-body h3[id^="study-section-"] { scroll-margin-top: 9rem; }
+.study-body .study-actions a + a { background: transparent; color: var(--study-gold); }
+.study-body .study-guide { color: var(--study-sub); }
+.study-body .ws-in { min-height: 44px; font-size: 16px; border-color: var(--study-sub); }
+.study-body .ws-bar button { min-height: 44px; }
+@media screen and (max-width: 640px) {
+  .study-body .study-sheet table, .study-sheet tbody { display: block; min-width: 0; }
+  .study-sheet thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .study-sheet tbody tr { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; padding: 12px 1px; border-top: 1px solid var(--study-rule); }
+  .study-sheet td:has(> .ws-in) { display: flex; flex-direction: column; justify-content: end; min-width: 0; border: 0; padding: 0; }
+  .study-sheet td::before { content: attr(data-label); font-size: 14px; line-height: 1.45; color: var(--study-sub); margin-bottom: 4px; }
+  .study-sheet .ws-in { min-width: 0; }
+}
+.study-body .study-prompt blockquote { margin: 0; border: 0; background: transparent; }
+.study-body .study-extras { grid-template-columns: repeat(2, minmax(0, max-content)); }
+.study-body .study-extras details { min-width: 0; }
+.study-body .study-extras:has(details[open]) { grid-template-columns: minmax(0, 1fr); }
+.study-body img { max-width: 100%; height: auto; }
+@media screen and (max-width: 640px) {
+  .study-sheet td { overflow-wrap: anywhere; }
+  .study-sheet td:first-child:not(:has(.ws-in)) { grid-column: 1 / -1; font-weight: 700; border: 0; padding: 0; }
+  .study-sheet td:first-child:not(:has(.ws-in))::before { display: none; }
+  .study-sheet .ws-in:focus { outline-offset: -2px; }
+}
+.study-body #quiz-h { scroll-margin-top: 9rem; }

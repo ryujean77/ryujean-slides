@@ -227,6 +227,16 @@
       `<p class="quiz-score muted" aria-live="polite"></p>`;
     const anchor = [...root.querySelectorAll("h2")].find((h) => h.textContent.includes("오늘의 확인") || h.textContent.includes("다음 차시"));
     anchor ? anchor.before(sec) : root.appendChild(sec);
+    const toc = root.querySelector(".study-toc-list");
+    if (toc) {
+      const item = document.createElement("li"), link = document.createElement("a");
+      link.href = "#quiz-h";
+      link.textContent = data.title || "판정 퀴즈";
+      sec.querySelector("h2").tabIndex = -1;
+      item.append(link);
+      const nextItem = anchor && [...toc.children].find(li => li.firstElementChild.hash === "#" + anchor.id);
+      toc.insertBefore(item, nextItem || null);
+    }
     const show = () => {
       let done = 0, right = 0;
       sec.querySelectorAll(".quiz-q").forEach((fs) => {
@@ -551,9 +561,7 @@
       body = `<h1>${esc(u.title)}</h1><div class="soon-box" role="status"><strong>준비 중인 수업입니다</strong>원고를 다듬고 있습니다. 먼저 다른 수업을 둘러보시거나, 강의 대시보드의 새소식을 확인해 주세요.</div>`;
     }
     $("#lesson-body").innerHTML = body;
-    if (c.id === "workbox" && u.id === "u00h") {
-      window.enhanceWorkboxReview?.($("#lesson-body"));
-    }
+    window.enhanceStudyLesson?.($("#lesson-body"), c, u);
     bindMemberFiles($("#lesson-body"));
     bindWorksheets($("#lesson-body"), c, u);
     bindQuiz($("#lesson-body"), c, u);
