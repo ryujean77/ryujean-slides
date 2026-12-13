@@ -82,10 +82,22 @@
     const r = await a.api(`/unit/${encodeURIComponent(c.id)}/${encodeURIComponent(u.id)}`);
     if (r.status === 403) {
       const denial = await r.json().catch(() => null);
+      if (denial?.code === "C4_NOT_RELEASED") {
+        const date = new Intl.DateTimeFormat("ko-KR", {
+          dateStyle: "long", timeStyle: "short", timeZone: "Asia/Seoul",
+        }).format(new Date(denial.availableAt));
+        return { box: lockBox("아직 공개 전인 수업입니다", `한국 시간 ${date}부터 열립니다.`, courseURL(c.id), "과정으로 돌아가기") };
+      }
       if (denial?.code === "MEMBERSHIP_EXPIRED") {
         return { box: lockBox("이용 기간이 끝났습니다 — 연장은 카카오톡으로", "연장 문의 시 내 계정의 회원 번호를 알려 주세요.", "https://pf.kakao.com/_cnmmX/chat", "카카오톡으로 연장 문의") };
       }
+      if (c.id === "vibe-system") {
+        return { box: lockBox("수강권이 필요한 수업입니다", "C4 개별 수강권의 가격과 순차 공개 일정을 확인해 보세요.", "pilot-c4.html", "C4 수강 신청") };
+      }
       return { box: lockBox("유료 회원 전용 수업입니다", "맛보기 수업은 회원 누구나 볼 수 있습니다. 국내 유료회원 수강료는 240,000원이며, 승인 후 6개월 동안 모든 유료 과목을 이용합니다. 해외 결제는 카카오톡으로 문의해 주세요.", "login.html#membership", "유료회원 신청 · 결제 안내") };
+    }
+    if (r.status === 429) {
+      return { box: lockBox("잠시 뒤 다시 열어 주세요", "짧은 시간에 여러 수업을 열었습니다. 약 1분 뒤 새로고침해 주세요.", courseURL(c.id), "과정으로 돌아가기") };
     }
     if (!r.ok) throw new Error(r.status);
     return { md: await r.text() };
@@ -458,6 +470,7 @@
       <section class="course-hero"><div class="wrap">
         <p class="eyebrow">${esc(entry.code)} · ${esc(c.level || "")}${entry.status && entry.status !== "공개" ? " · " + esc(entry.status) : ""} · ${isPaid(entry) ? `유료 과목 (맛보기 ${(entry.preview || []).length}개 수업은 회원 무료)` : (entry.open || []).length ? `무료 과목 · 앞 ${entry.open.length}개 수업은 가입 없이, 이후 회원 무료` : "무료 과목 · 회원 가입 후 무료"}</p>
         <h1>${esc(c.title)}</h1><p class="tagline">${esc(c.tagline || "")}</p>
+        ${c.id === "vibe-system" ? '<p><a class="btn small" href="pilot-c4.html">C4 개별 수강권 · 79,000원</a></p>' : ""}
         <ul class="tags" aria-label="태그">${(c.tags || []).map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
       </div></section>
       <div class="wrap">
@@ -538,6 +551,9 @@
       body = `<h1>${esc(u.title)}</h1><div class="soon-box" role="status"><strong>준비 중인 수업입니다</strong>원고를 다듬고 있습니다. 먼저 다른 수업을 둘러보시거나, 강의 대시보드의 새소식을 확인해 주세요.</div>`;
     }
     $("#lesson-body").innerHTML = body;
+    if (c.id === "workbox" && u.id === "u00h") {
+      window.enhanceWorkboxReview?.($("#lesson-body"));
+    }
     bindMemberFiles($("#lesson-body"));
     bindWorksheets($("#lesson-body"), c, u);
     bindQuiz($("#lesson-body"), c, u);

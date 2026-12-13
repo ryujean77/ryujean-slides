@@ -200,6 +200,36 @@ async function main() {
   if (!a || a.disabled) return msg("회원 기능이 아직 켜지지 않았습니다.", true);
   const user = await a.ready;
   if (!user) { location.replace("login.html?next=admin.html"); return; }
+  $("#c4-pilot-form").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const form = Object.fromEntries(new FormData(event.currentTarget));
+    const button = event.submitter;
+    const status = $("#c4-pilot-status");
+    if (form.action === "cancel" && !window.confirm("이 주문에 연결된 C4 수강권을 종료하시겠어요?")) return;
+    button.disabled = true;
+    try {
+      const r = await a.api("/admin/c4-pilot", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ uid: form.uid.trim(), orderId: form.orderId.trim(), action: form.action }),
+      });
+      const result = await r.json();
+      if (!r.ok) throw new Error(result.error || "수강권 처리에 실패했습니다.");
+      const date = (value) => new Date(value).toLocaleString("ko-KR", { timeZone: "Asia/Seoul" });
+      if (form.action === "view") {
+        const reads = result.reads.map(({ unit, opened_at }) => `${Number(unit.slice(1))}강 ${date(opened_at)}`).join(" · ");
+        status.textContent = `시작 ${date(result.starts_at)}. ${result.cancelled_at ? "종료 " + date(result.cancelled_at) : "만료 " + date(result.expires_at)}. ${reads || "유료 강의 열람 요청 기록이 없습니다."}`;
+      } else {
+        status.textContent = form.action === "grant"
+          ? `C4 수강권을 확인했습니다. 시작 ${date(result.starts_at)} · 만료 ${date(result.expires_at)}`
+          : "해당 주문의 C4 수강권이 종료됐습니다.";
+      }
+    } catch (error) {
+      status.textContent = error.message;
+    } finally {
+      button.disabled = false;
+    }
+  });
   $("#adm-q").addEventListener("input", () => draw());
   $("#adm-expiry-legacy").addEventListener("change", syncExpiryInput);
   $("#adm-expiry-cancel").addEventListener("click", () => {

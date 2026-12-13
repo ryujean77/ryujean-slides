@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="pages.css">
 <script src="nav.js?v=lecture-booking" defer></script>
 <script type="module" src="auth.js"></script>
-<script type="module" src="admin.js?v=20261208expiry"></script>
+<script type="module" src="admin.js?v=c4-pilot"></script>
 <style>
   #adm-expiry-date { min-height: 44px; width: auto; }
   .adm-expiry-option { display: flex; align-items: center; gap: 8px; min-height: 44px; }
@@ -49,6 +49,17 @@
           <thead><tr><th scope="col">코드</th><th scope="col">과목</th><th scope="col">열람</th><th scope="col">사용</th><th scope="col">사용 마감</th><th scope="col">메모</th><th scope="col">만든 날</th></tr></thead>
           <tbody id="cp-rows"></tbody>
         </table></div>
+      </section>
+      <section class="adm-coupons" aria-labelledby="c4-pilot-title">
+        <h2 id="c4-pilot-title" class="h-side">C4 시험 판매 수강권</h2>
+        <p class="muted">그로블 주문을 확인한 뒤 발급하세요. 첫 모듈은 발급일부터 열리고 나머지는 7·14·21일 뒤에 열립니다.</p>
+        <form id="c4-pilot-form" class="cp-form">
+          <label>회원 번호 <input name="uid" required maxlength="128" autocomplete="off"></label>
+          <label>그로블 주문 번호 <input name="orderId" required maxlength="100" autocomplete="off"></label>
+          <label>처리 <select name="action"><option value="view">열람 기록 확인</option><option value="grant">발급</option><option value="cancel">수강권 종료</option></select></label>
+          <button class="btn small" type="submit">처리하기</button>
+        </form>
+        <p id="c4-pilot-status" class="auth-msg" role="status"></p>
       </section>
       <h2 class="h-side">회원</h2>
       <p id="adm-expiry-unavailable" class="muted" hidden>회원 API에 이용 기간 기능을 적용한 뒤 등급을 변경할 수 있습니다.</p>
