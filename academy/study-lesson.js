@@ -115,7 +115,7 @@
     status.role = "status";
     intro.after(status);
 
-    // Only offer copying for explicit prompt blocks and dedicated task sections.
+    // Keep generic text samples distinct from explicitly labelled AI prompts.
     const promptLabel = /^(?:복사용 (?:요청문|주문서)|복습 요청문|복사 ·)/;
     const prompts = new Map();
     for (const heading of outline) {
@@ -129,15 +129,15 @@
       }
     }
     root.querySelectorAll("pre > code.language-text").forEach(code => {
-      const prev = code.parentElement.previousElementSibling;
-      if (promptLabel.test(prev?.textContent.trim() || "")) prompts.set(code.parentElement, code);
+      prompts.set(code.parentElement, code);
     });
     root.querySelectorAll("pre > code.language-prompt").forEach(code => prompts.set(code.parentElement, code));
     let index = 0;
     prompts.forEach((code, block) => {
       const prev = block.previousElementSibling;
       const label = prev?.tagName === "P" && (code.matches(".language-prompt") || promptLabel.test(prev.textContent.trim())) && !prev.querySelector("a, img, input") ? prev : null;
-      const captionText = label?.textContent || "AI 요청문 " + (index + 1);
+      const kind = code.matches(".language-text") ? "복사용 텍스트" : "AI 요청문";
+      const captionText = label?.textContent || kind + " " + (index + 1);
       const figure = make("figure", "study-prompt");
       const caption = make("figcaption", "study-prompt-cap");
       const text = make("span", "", captionText);
