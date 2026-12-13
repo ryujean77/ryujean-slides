@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-12T19:49:35.613Z",
-  "commit": "c17bfcc374ed387817f15a3f8a3378b71b89da38",
-  "fileCount": 2669,
+  "generatedAt": "2026-12-13T19:30:58.330Z",
+  "commit": "cb470e59d987d9f123d3b146fb527b37d696674c",
+  "fileCount": 2673,
   "files": [
     {
       "path": ".githooks/pre-commit",
@@ -13,15 +13,15 @@
     },
     {
       "path": "academy/admin.html",
-      "size": 5691
+      "size": 6640
     },
     {
       "path": "academy/admin.js",
-      "size": 11017
+      "size": 12689
     },
     {
       "path": "academy/app.js",
-      "size": 40286
+      "size": 41825
     },
     {
       "path": "academy/auth.js",
@@ -381,7 +381,7 @@
     },
     {
       "path": "academy/courses/workbox/units/00h-review-1204.md",
-      "size": 113887
+      "size": 113731
     },
     {
       "path": "academy/courses/workbox/units/01-lesson.md",
@@ -445,7 +445,7 @@
     },
     {
       "path": "academy/lesson.html",
-      "size": 3181
+      "size": 3284
     },
     {
       "path": "academy/login.html",
@@ -480,12 +480,20 @@
       "size": 24113
     },
     {
+      "path": "academy/pilot-c4.html",
+      "size": 3425
+    },
+    {
+      "path": "academy/pilot-c4.js",
+      "size": 2456
+    },
+    {
       "path": "academy/prep-jahwal.html",
       "size": 12235
     },
     {
       "path": "academy/privacy.html",
-      "size": 3334
+      "size": 4332
     },
     {
       "path": "academy/progress-merge.js",
@@ -494,6 +502,14 @@
     {
       "path": "academy/roadmaps.html",
       "size": 1343
+    },
+    {
+      "path": "academy/study-lesson.css",
+      "size": 8420
+    },
+    {
+      "path": "academy/study-lesson.js",
+      "size": 10331
     },
     {
       "path": "academy/style.css",
