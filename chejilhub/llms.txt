@@ -1,0 +1,22 @@
+# 사상체질 마스터 허브
+
+> 사상체질의 연구·포트폴리오 비즈니스·국내외 협업을 연결하는 EGLSLAB 허브입니다. 같은 내용이 https://sasang.eglslab.com/hub/ 와 https://chejilhub.eglslab.com/ 두 주소로 열립니다.
+
+## 주요 페이지
+- [사상체질이란](https://sasang.eglslab.com/hub/sasang.html)
+- [포트폴리오](https://sasang.eglslab.com/hub/portfolio.html)
+- [융합 분야](https://sasang.eglslab.com/hub/fields.html)
+- [과학·데이터](https://sasang.eglslab.com/hub/science.html)
+- [국내 협업](https://sasang.eglslab.com/hub/domestic.html)
+- [글로벌](https://sasang.eglslab.com/hub/global.html)
+- [English](https://sasang.eglslab.com/hub/en/index.html)
+- [강의·강사 섭외](https://chejilhub.eglslab.com/lectures/)
+
+## 연계 사이트
+- [사상체질 아카데미](https://scc.eglslab.com/)
+- [11문항 사상체질 자가설문](https://sasang.eglslab.com/test/)
+- [체질 스파·리조트](https://sasang.eglslab.com/spa/)
+- [사상체질 생활풍수](https://sasang.eglslab.com/interior/)
+- [EGLS LAB](https://eglslab.com/) — 전체 안내는 https://eglslab.com/llms.txt
+
+체질 콘텐츠는 의료 진단이나 치료를 대신하지 않습니다.

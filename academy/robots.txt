@@ -1,0 +1,16 @@
+# 마이웨이 아카데미 — 검색엔진과 AI 검색(답변) 크롤러 모두 환영합니다.
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /my
+Disallow: /login
+Disallow: /certificate
+Disallow: /join
+Disallow: /groble-membership
+Disallow: /store-card
+Disallow: /en/admin
+Disallow: /en/my
+Disallow: /en/login
+Disallow: /en/certificate
+
+Sitemap: https://academy.eglslab.com/sitemap.xml

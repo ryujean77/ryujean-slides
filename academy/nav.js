@@ -98,3 +98,52 @@
     menu.querySelector('[data-nav="community"]').href = `course.html?c=${encodeURIComponent(mostRecent.id)}#community`;
   }).catch(() => { /* 목록을 읽지 못하면 기본 강의 링크 유지 */ });
 })();
+
+/* egls-family:start lms */
+(function () {
+  "use strict";
+  // EGLS LAB 패밀리 사이트 버튼 줄: 모든 페이지 푸터에 붙인다 (현재 사이트는 뺀다)
+  var SITES = [{"name": "EGLS LAB", "url": "https://eglslab.com/", "desc": "AI·AX 교육과 사상체질 웰니스를 잇는 연구소", "host": ""}, {"name": "사상체질 아카데미", "url": "https://scc.eglslab.com/", "desc": "3분 체질 판별, 체질 맞춤 30일 루틴부터 체질 건강 큐레이터·마스터 과정까지", "host": "scc.eglslab.com"}, {"name": "OILLAB 아카데미", "url": "https://oillab.eglslab.com/", "desc": "에센셜 오일 안전 희석·생활 케어부터 12노트 클래스 운영·AI SNS 자동화까지", "host": "oillab.eglslab.com"}, {"name": "마이웨이 아카데미", "url": "https://academy.eglslab.com/", "desc": "AI 앞 다섯 개의 문부터 업무 자동화까지, 회원 가입 후 듣는 무료 수업과 유료 과정", "host": "academy.eglslab.com"}, {"name": "사상체질 마스터 허브", "url": "https://sasang.eglslab.com/hub/", "desc": "사상체질 원리·과학·포트폴리오와 국내외 협업 기록", "host": ""}, {"name": "11문항 사상체질 자가설문", "url": "https://sasang.eglslab.com/test/", "desc": "무료 자가설문으로 내 체질 경향과 음식·운동·학습 가이드 확인", "host": ""}, {"name": "EGLS 체질 칼럼", "url": "https://eglslab.com/notes/", "desc": "『동의수세보원』 원전과 현장 자료로 정리한 체질 정보 칼럼", "host": ""}];
+  function mount() {
+    if (document.querySelector(".egls-family")) return;
+    var foot = document.querySelector(".site-foot");
+    if (!foot) { foot = document.createElement("footer"); foot.className = "site-foot"; document.body.appendChild(foot); }
+    var host = location.hostname;
+    var nav = document.createElement("nav");
+    nav.className = "egls-family wrap";
+    nav.setAttribute("aria-label", "EGLS LAB 패밀리 사이트");
+    var title = document.createElement("p");
+    title.className = "egls-family__title";
+    title.textContent = "EGLS LAB 패밀리 사이트";
+    nav.appendChild(title);
+    var row = document.createElement("div");
+    row.className = "egls-family__links";
+    SITES.forEach(function (s) {
+      if (s.host && s.host === host) return;
+      var a = document.createElement("a");
+      a.className = "egls-family__btn";
+      a.href = s.url;
+      a.textContent = s.name;
+      a.title = s.desc;
+      row.appendChild(a);
+    });
+    nav.appendChild(row);
+    foot.appendChild(nav);
+    if (!document.getElementById("egls-family-css")) {
+      var st = document.createElement("style");
+      st.id = "egls-family-css";
+      st.textContent = ".egls-family{margin-top:18px;padding-top:16px;border-top:1px solid rgba(127,127,127,.25)}" +
+        ".egls-family__title{margin:0 0 10px;font-size:.8rem;letter-spacing:.08em;opacity:.75}" +
+        ".egls-family__links{display:flex;flex-wrap:wrap;gap:8px}" +
+        ".egls-family__btn{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:1px solid currentColor;" +
+        "border-radius:999px;font-size:.88rem;font-weight:600;text-decoration:none;color:inherit;opacity:.9;transition:opacity .2s,background .2s}" +
+        ".egls-family__btn:hover,.egls-family__btn:focus-visible{opacity:1;background:rgba(127,127,127,.12)}" +
+        ".egls-family__btn::after{content:'\\2197';margin-left:8px;font-size:.8em}";
+      document.head.appendChild(st);
+    }
+  }
+  // nav.js 의 renderFooter 가 innerHTML 로 푸터를 다시 쓰므로 그 뒤에 붙인다
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { setTimeout(mount, 0); });
+  else setTimeout(mount, 0);
+})();
+/* egls-family:end lms */
