@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-22T09:47:50.124Z",
-  "commit": "ce474f9d8e79b2b21b4d9ff0f9102dedad1826da",
-  "fileCount": 2682,
+  "generatedAt": "2026-12-22T15:59:47.041Z",
+  "commit": "4414948170eea752e42eeff057505f9df8a6815c",
+  "fileCount": 2684,
   "files": [
     {
       "path": ".githooks/pre-commit",
@@ -29,7 +29,7 @@
     },
     {
       "path": "academy/app.js",
-      "size": 41825
+      "size": 46487
     },
     {
       "path": "academy/auth.js",
@@ -61,7 +61,7 @@
     },
     {
       "path": "academy/course.html",
-      "size": 3033
+      "size": 3038
     },
     {
       "path": "academy/courses/agy-beginner/course.json",
@@ -453,15 +453,15 @@
     },
     {
       "path": "academy/index.html",
-      "size": 20500
+      "size": 20678
     },
     {
       "path": "academy/lesson.html",
-      "size": 3284
+      "size": 3282
     },
     {
       "path": "academy/llms.txt",
-      "size": 17228
+      "size": 17457
     },
     {
       "path": "academy/login.html",
@@ -489,7 +489,7 @@
     },
     {
       "path": "academy/org.html",
-      "size": 22982
+      "size": 27783
     },
     {
       "path": "academy/pages.css",
@@ -498,6 +498,10 @@
     {
       "path": "academy/pages.js",
       "size": 24113
+    },
+    {
+      "path": "academy/physical-ai.html",
+      "size": 6124
     },
     {
       "path": "academy/pilot-c4.html",
@@ -521,7 +525,7 @@
     },
     {
       "path": "academy/roadmaps.html",
-      "size": 1343
+      "size": 1487
     },
     {
       "path": "academy/robots.txt",
@@ -529,7 +533,11 @@
     },
     {
       "path": "academy/sitemap.xml",
-      "size": 2913
+      "size": 3122
+    },
+    {
+      "path": "academy/start.html",
+      "size": 11655
     },
     {
       "path": "academy/study-lesson.css",
