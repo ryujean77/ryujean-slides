@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>나에게 맞는 과정 찾기 · 마이웨이 아카데미</title>
+<meta name="description" content="네 가지 질문에 답하면 시작할 과정을 알려 드립니다. 무료 수업 60개, 6개월 수강권 240,000원, 실시간 8주 과정을 한 화면에서 비교하세요.">
+<meta property="og:title" content="나에게 맞는 과정 찾기 · 마이웨이 아카데미">
+<meta property="og:description" content="무료 수업부터 실시간 8주 과정까지, 내 상황에 맞는 출발점을 찾습니다.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css">
+<script src="nav.js?v=lecture-booking" defer></script>
+<style>
+  .s-hero { padding: 48px 0 8px; max-width: 760px; }
+  .s-hero h1 { font-size: clamp(1.8rem, 4.6vw, 2.7rem); margin-bottom: 14px; }
+  .s-hero p { color: var(--muted); font-size: 1.08rem; }
+  .s-quiz { background: var(--surface); border-radius: 16px; padding: clamp(20px, 4vw, 36px); }
+  .s-quiz fieldset { border: 0; padding: 0; margin: 0 0 22px; }
+  .s-quiz legend { font-weight: 700; padding: 0; margin-bottom: 8px; }
+  .s-opts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .s-opts label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); cursor: pointer; }
+  .s-opts label:has(input:checked) { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+  .s-opts input { accent-color: var(--ink); }
+  .s-result { border-top: 1px solid var(--line); padding-top: 22px; }
+  .s-result h3 { font-size: 1.35rem; margin-bottom: 6px; }
+  .s-result p { color: var(--muted); margin-bottom: 14px; }
+  .s-wrap { overflow-x: auto; }
+  .s-table { width: 100%; min-width: 700px; border-collapse: collapse; font-size: 16px; }
+  .s-table th, .s-table td { text-align: left; vertical-align: top; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+  .s-table thead th { font-size: 1.1rem; border-bottom: 2px solid var(--ink); }
+  .s-table tbody th { color: var(--muted); font-weight: 600; white-space: nowrap; font-size: 15px; }
+  .s-price { font-size: 1.2rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .s-note { color: var(--muted); font-size: 14.5px; margin-top: 14px; }
+  .s-faq { max-width: 820px; }
+  .s-faq details { border-bottom: 1px solid var(--line); padding: 16px 0; }
+  .s-faq summary { cursor: pointer; font-weight: 700; }
+  .s-faq p { color: var(--muted); margin-top: 8px; }
+</style>
+</head>
+<body data-page="start">
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-head"></header>
+<main id="main">
+  <div class="wrap">
+    <div class="s-hero">
+      <h1>어디서 시작할지부터 함께 정합니다</h1>
+      <p>파일을 어디에 저장했는지 헷갈리는 분과 업무 자동화를 만들고 싶은 분은 출발점이 다릅니다. 네 가지에 답하시면 맞는 과정을 알려 드립니다.</p>
+    </div>
+  </div>
+
+  <section class="section" aria-labelledby="q-h">
+    <div class="wrap">
+      <h2 id="q-h" class="visually-hidden">출발점 찾기</h2>
+      <form class="s-quiz" id="quiz">
+        <fieldset><legend>1. 내려받은 파일이 어디에 저장됐는지 찾을 수 있습니까?</legend><div class="s-opts">
+          <label><input type="radio" name="file" value="1">네, 바로 찾습니다</label><label><input type="radio" name="file" value="0">자주 헷갈립니다</label></div></fieldset>
+        <fieldset><legend>2. 내 구글 계정과 비밀번호를 지금 말할 수 있습니까?</legend><div class="s-opts">
+          <label><input type="radio" name="acct" value="1">네</label><label><input type="radio" name="acct" value="0">망설여집니다</label></div></fieldset>
+        <fieldset><legend>3. AI에게 일을 맡겨 본 적이 있습니까?</legend><div class="s-opts">
+          <label><input type="radio" name="ai" value="0">없거나 질문만 해 봤습니다</label><label><input type="radio" name="ai" value="1">문서나 자료를 맡겨 봤습니다</label><label><input type="radio" name="ai" value="2">업무에 쓰는 도구를 직접 만들어 봤습니다</label></div></fieldset>
+        <fieldset><legend>4. 어떤 방식이 편하십니까?</legend><div class="s-opts">
+          <label><input type="radio" name="way" value="self">내 속도로 혼자</label><label><input type="radio" name="way" value="live">날짜를 정해 함께</label></div></fieldset>
+        <div class="s-result" id="result" role="status" aria-live="polite"><p>네 문항에 모두 답하시면 여기에 추천 과정이 나옵니다.</p></div>
+      </form>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="c-h">
+    <div class="wrap">
+      <div class="section-head"><div><h2 id="c-h">세 가지 방법을 비교해 보세요</h2></div><p>무료 수업으로 먼저 확인하신 뒤 정하셔도 늦지 않습니다.</p></div>
+      <div class="s-wrap" tabindex="0" role="region" aria-label="과정 비교표"><table class="s-table">
+        <thead><tr><td></td><th scope="col">무료 회원</th><th scope="col">6개월 수강권</th><th scope="col">AI 에이전트 8주 과정</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">수강료</th><td class="s-price">0원</td><td class="s-price">240,000원</td><td><span class="s-price">1기 299,000원</span><br>2기는 449,000원</td></tr>
+          <tr><th scope="row">수준</th><td>초급</td><td>초급부터 중급까지</td><td>중급</td></tr>
+          <tr><th scope="row">이런 분께</th><td>컴퓨터와 AI가 처음인 분</td><td>내 속도로 끝까지 해 보실 분</td><td>계정과 파일을 혼자 다루고, 함께 만들고 싶은 분</td></tr>
+          <tr><th scope="row">방식</th><td>글과 실습을 따라 하는 온라인 수업</td><td>글과 실습을 따라 하는 온라인 수업</td><td>대면 2회, 구글 미트 6회, 모두 20시간</td></tr>
+          <tr><th scope="row">배우는 것</th><td>컴퓨터 기초, AI 첫걸음, 교사 업무 앱, AI 영상편집<br>수업 60개</td><td>무료 수업에 더해 자료관리, 업무 자동화, 바이브 코딩, 나의 업무함<br>유료 수업 89개</td><td>문서 자동화, 내 사이트, 콘텐츠 발행, 나만의 스킬</td></tr>
+          <tr><th scope="row">남는 것</th><td>계정과 파일 정리, 첫 업무 앱</td><td>내 업무에 맞춘 웹앱</td><td>직접 공개한 내 사이트와 자동화 1건, 1:1 역량 평가 보고서</td></tr>
+          <tr><th scope="row">질문</th><td>수업별 질문 게시판</td><td>수업별 질문 게시판</td><td>수업 중 바로, 수료 후 수강방</td></tr>
+          <tr><th scope="row">준비물</th><td>컴퓨터와 구글 계정</td><td>컴퓨터와 구글 계정</td><td>노트북, 월 2만 원대 후반의 AI 유료 요금제 하나</td></tr>
+          <tr><td></td><td><a class="btn ghost small" href="login.html">무료로 시작하기</a></td><td><a class="btn ghost small" href="login.html#membership">수강권 안내 보기</a></td><td><a class="btn small" href="https://ryujean77.github.io/ryujean-slides/ax-class/">8주 과정 보기</a></td></tr>
+        </tbody></table></div>
+      <p class="s-note">8주 과정 수강료에는 6개월 수강권이 들어 있습니다. 1기는 2027년 1월 6일까지 접수하며, 선착순 10명이 차면 마감합니다.</p>
+      <p class="s-note"><b>고급 과정은 준비하고 있습니다.</b> 직접 만든 도구를 여러 업무에 잇고 팀과 함께 쓰는 법을 다루는 소수 과정입니다. 지금은 중급을 마친 분과 개별로 상담합니다.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="f-h">
+    <div class="wrap">
+      <h2 id="f-h">시작하기 전에 많이 묻는 것</h2>
+      <div class="s-faq">
+        <details><summary>컴퓨터를 잘 못 다루는데 괜찮습니까?</summary><p>컴퓨터 기초 과정이 바로 그런 분들을 위한 수업입니다. 첫 수업과 로그인 배우기 등 6개는 가입하지 않아도 볼 수 있습니다.</p></details>
+        <details><summary>강의 영상입니까?</summary><p>온라인 수업은 글을 읽고 그대로 따라 하는 방식입니다. 멈추고 되돌려 볼 필요 없이 내 화면 옆에 두고 진행하실 수 있습니다. 강사와 함께하는 수업을 원하시면 8주 과정이 맞습니다.</p></details>
+        <details><summary>실제 수업을 먼저 볼 수 있습니까?</summary><p>매주 화요일 저녁 8시에 구글 미트로 60분 무료 라이브를 엽니다. 첫 회는 2026년 12월 29일입니다.</p></details>
+        <details><summary>회사나 기관에서 함께 배우고 싶습니다.</summary><p>출강과 온라인을 묶은 과정이 따로 있습니다. <a href="org.html">기업·기관 교육 안내</a>를 봐 주세요.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-foot"><div class="wrap"><p>마이웨이 아카데미 · 자료를 일로 바꾸는 사람들의 학습 공간</p></div></footer>
+<script>
+(function () {
+  const R = {
+    c0: ["컴퓨터 기초부터 시작하세요", "AI보다 파일과 로그인이 먼저입니다. 24개 수업이 무료이고, 첫 수업은 가입 없이 열립니다.", "course.html?c=computer-basics", "컴퓨터 기초 보기"],
+    c1: ["AI 첫걸음부터 시작하세요", "말로 일을 맡기고 결과를 직접 확인하는 연습을 합니다. 회원 가입 후 무료로 들으실 수 있습니다.", "course.html?c=agy-beginner", "AI 첫걸음 보기"],
+    self: ["6개월 수강권이 맞습니다", "자료관리와 업무 자동화를 내 속도로 이어 가실 수 있습니다. 자료관리 과정의 맛보기 수업으로 먼저 확인해 보세요.", "course.html?c=myway", "자료관리 과정 보기"],
+    live: ["AI 에이전트 8주 과정이 맞습니다", "날짜를 정해 함께 만들고, 마지막 날 내 사이트를 공개합니다. 화요일 무료 라이브에서 먼저 만나 보셔도 좋습니다.", "https://ryujean77.github.io/ryujean-slides/ax-class/", "8주 과정 보기"]
+  };
+  R.adv = ["고급 과정은 개별 상담으로 안내합니다", "이미 도구를 만들어 보셨다면 같은 내용을 되풀이할 필요가 없습니다. 만든 것과 다음에 하고 싶은 일을 카카오톡으로 알려 주시면, 바로 이어 갈 과정이 있는지 함께 살펴보겠습니다.", "https://pf.kakao.com/_cnmmX/chat", "카카오톡으로 상담하기"];
+  const form = document.getElementById("quiz"), out = document.getElementById("result");
+  form.addEventListener("submit", (e) => e.preventDefault());
+  form.addEventListener("change", () => {
+    const d = new FormData(form);
+    if (["file", "acct", "ai", "way"].some((k) => !d.has(k))) return;
+    const key = d.get("file") === "0" || d.get("acct") === "0" ? "c0" : d.get("ai") === "2" ? "adv" : d.get("way") === "live" ? "live" : d.get("ai") === "0" ? "c1" : "self";
+    const [t, p, href, label] = R[key];
+    const h = document.createElement("h3"), q = document.createElement("p"), a = document.createElement("a");
+    h.textContent = t; q.textContent = p; a.textContent = label; a.href = href; a.className = "btn";
+    out.replaceChildren(h, q, a);
+  });
+})();
+</script>
+</body>
+</html>

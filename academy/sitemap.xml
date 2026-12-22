@@ -4,7 +4,8 @@
   <url><loc>https://academy.eglslab.com/roadmaps</loc></url>
   <url><loc>https://academy.eglslab.com/challenges</loc></url>
   <url><loc>https://academy.eglslab.com/glossary</loc></url>
-  <url><loc>https://academy.eglslab.com/org</loc></url>
+  <url><loc>https://academy.eglslab.com/start</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://academy.eglslab.com/org</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://academy.eglslab.com/privacy</loc></url>
   <url><loc>https://academy.eglslab.com/course?c=computer-basics</loc></url>
   <url><loc>https://academy.eglslab.com/lesson?c=computer-basics&amp;u=u01</loc></url>
@@ -36,4 +37,5 @@
   <url><loc>https://academy.eglslab.com/lesson?c=ai-video-special&amp;u=u01</loc></url>
   <url><loc>https://academy.eglslab.com/lesson?c=ai-video-special&amp;u=u02</loc></url>
   <url><loc>https://academy.eglslab.com/lesson?c=ai-video-special&amp;u=u03</loc></url>
+  <url><loc>https://academy.eglslab.com/physical-ai</loc><lastmod>2026-12-22</lastmod></url>
 </urlset>

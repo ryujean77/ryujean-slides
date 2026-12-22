@@ -7,7 +7,8 @@
 - [로드맵](https://academy.eglslab.com/roadmaps)
 - [챌린지](https://academy.eglslab.com/challenges)
 - [용어 사전](https://academy.eglslab.com/glossary)
-- [기관 교육 안내](https://academy.eglslab.com/org)
+- [나에게 맞는 과정 찾기](https://academy.eglslab.com/start) — 네 가지 질문으로 초급·중급 출발점 추천, 수강 방식 비교
+- [기업·기관 교육 안내](https://academy.eglslab.com/org) — 초급 반나절 특강부터 중급 실습, 고급 상담까지
 - [로그인 · 유료회원 신청](https://academy.eglslab.com/login)
 - [개인정보 처리방침](https://academy.eglslab.com/privacy)
 

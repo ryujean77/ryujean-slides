@@ -308,7 +308,7 @@
       try {
         const a = await whenAuth();
         const r = await a.api(`/files/${encodeURIComponent(c.id)}`);
-        if (r.ok) names = (await r.json()).files.map((f) => f.name);
+        if (r.ok) names = (await r.json()).files.map((f) => f.name).filter((name) => !/^lesson-media-u[0-9]{2}[a-z]?\.json$/.test(name));
       } catch (e) { /* 목록을 못 받으면 묶음 링크만 */ }
     }
     if (!names.length && !["vibe-system", "workbox"].includes(c.id)) return;
@@ -519,6 +519,228 @@
     bindAccordion($("#acc"));
   }
 
+  // C1 영상 ID는 인증된 회원 API에서만 받는다.
+  const videoUnits = {
+  "computer-basics": [
+    "u01",
+    "u02",
+    "u03",
+    "u04",
+    "u05",
+    "u06",
+    "u07",
+    "u08",
+    "u09",
+    "u10",
+    "u11",
+    "u12",
+    "u13",
+    "u14",
+    "u15",
+    "u16",
+    "u17",
+    "u18",
+    "u19",
+    "u20",
+    "u21",
+    "u22",
+    "u23",
+    "u24"
+  ],
+  "agy-beginner": [
+    "u01",
+    "u02",
+    "u03",
+    "u04",
+    "u05",
+    "u06",
+    "u07",
+    "u08",
+    "u09",
+    "u10",
+    "u11",
+    "u12",
+    "u13",
+    "u14",
+    "u15",
+    "u16"
+  ],
+  "myway": [
+    "u01",
+    "u02",
+    "u03",
+    "u04",
+    "u05",
+    "u06",
+    "u07",
+    "u08",
+    "u09",
+    "u10",
+    "u11",
+    "u12",
+    "u13",
+    "u14",
+    "u15",
+    "u16",
+    "u17",
+    "u18",
+    "u19",
+    "u20"
+  ],
+  "work-automation": [
+    "u01",
+    "u02",
+    "u03",
+    "u04",
+    "u05",
+    "u06",
+    "u07",
+    "u08",
+    "u09",
+    "u10",
+    "u11",
+    "u12",
+    "u13",
+    "u14",
+    "u15",
+    "u16",
+    "u17",
+    "u18",
+    "u19",
+    "u20"
+  ],
+  "vibe-system": [
+    "u01",
+    "u02",
+    "u03",
+    "u04",
+    "u05",
+    "u06",
+    "u07",
+    "u08",
+    "u09",
+    "u10",
+    "u11",
+    "u12",
+    "u13",
+    "u14",
+    "u15",
+    "u16",
+    "u17",
+    "u18",
+    "u19",
+    "u20"
+  ],
+  "workbox": [
+    "u00",
+    "u00b",
+    "u00c",
+    "u00d",
+    "u00e",
+    "u00f",
+    "u00g",
+    "u00h",
+    "u01",
+    "u02",
+    "u03",
+    "u04",
+    "u05",
+    "u06",
+    "u07",
+    "u08",
+    "u09",
+    "u10",
+    "u11",
+    "u12",
+    "u13",
+    "u14",
+    "u15",
+    "u16",
+    "u17",
+    "u18",
+    "u19",
+    "u20"
+  ],
+  "teacher-ai": [
+    "u01",
+    "u02",
+    "u03",
+    "u04",
+    "u05",
+    "u06",
+    "u07",
+    "u08"
+  ],
+  "ai-video-special": [
+    "u01",
+    "u02",
+    "u03",
+    "u04",
+    "u05",
+    "u06",
+    "u07",
+    "u08",
+    "u09",
+    "u10",
+    "u11",
+    "u12"
+  ]
+};
+  async function bindLessonVideo(root, c, u, locked, privateId) {
+    if (!(Object.prototype.hasOwnProperty.call(videoUnits, c.id) && videoUnits[c.id].includes(u.id)) || (locked && !privateId) ||
+        root.querySelector(".lock-box, .soon-box, .lesson-video")) return;
+
+    try {
+      const auth = await whenAuth();
+      if (!auth || auth.disabled) return;
+      await auth.ready;
+      const member = auth.user;
+      if (!member?.emailVerified) return;
+
+      let youtubeId = privateId;
+      if (!locked) {
+        const response = await auth.api(`/file/${encodeURIComponent(c.id)}/lesson-media-${u.id}.json`, { cache: "no-store" });
+        if (!response.ok) return;
+        youtubeId = (await response.json()).youtubeId;
+      }
+      if (typeof youtubeId !== "string" || !/^[A-Za-z0-9_-]{11}$/.test(youtubeId) ||
+          !root.isConnected || !auth.user?.emailVerified || auth.user.uid !== member.uid ||
+          root.querySelector(".lock-box, .soon-box, .lesson-video")) return;
+
+      const player = document.createElement("section");
+      player.className = "lesson-video";
+      player.setAttribute("aria-label", "강의 영상");
+      player.style.margin = "1.25rem 0 1.75rem";
+
+      const frame = document.createElement("iframe");
+      frame.title = `${u.title} · 강의 영상`;
+      frame.loading = "lazy";
+      frame.referrerPolicy = "strict-origin-when-cross-origin";
+      frame.allow = "encrypted-media; picture-in-picture; fullscreen";
+      frame.allowFullscreen = true;
+      frame.style.display = "block";
+      frame.style.width = "100%";
+      frame.style.aspectRatio = "16 / 9";
+      frame.style.border = "0";
+      frame.style.borderRadius = "0.75rem";
+      frame.src = "https://www.youtube-nocookie.com/embed/" + youtubeId;
+      player.append(frame);
+
+      const heading = root.querySelector("h1");
+      if (heading) heading.after(player);
+      else root.prepend(player);
+      const checkSession = () => {
+        if (auth.user?.emailVerified && auth.user.uid === member.uid) return;
+        document.removeEventListener("mw-auth", checkSession);
+        player.remove();
+      };
+      document.addEventListener("mw-auth", checkSession);
+      checkSession();
+    } catch {
+      // 회원 API나 영상 메타데이터 오류와 별개로 교안은 그대로 열어 둔다.
+    }
+  }
+
   /* ---------- 학습 페이지 ---------- */
   async function lessonPage() {
     const cat = await getJSON("catalog.json");
@@ -538,13 +760,19 @@
     $("#crumb").innerHTML = `<a href="${courseURL(c.id)}">${esc(entry.code)} ${esc(c.title.split(" — ")[0])}</a> <span class="muted">/ ${esc(u.section)}</span>`;
 
     // 본문
-    let body;
+    let body, privateId;
+    const lockedVideo = isLocked(entry, u.id);
     try {
       let md;
       if (isLocked(entry, u.id)) {
         const got = await paidMarkdown(c, u);
         if (got.box) body = `<h1>${esc(u.title)}</h1>` + got.box;
         md = got.md;
+        const marker = typeof md === "string" && md.match(/\n<!-- lesson-video:([A-Za-z0-9_-]{11}) -->\s*$/);
+        if (marker) {
+          privateId = marker[1];
+          md = md.slice(0, marker.index);
+        }
       } else if (needsLogin(entry, u.id) && !(await signedIn())) {
         body = `<h1>${esc(u.title)}</h1>` + lockBox("회원 가입 후 무료로 들을 수 있습니다", "구글 계정이나 이메일로 1분이면 가입합니다. 가입하면 진도와 노트가 계정에 저장되어 다른 기기에서도 이어집니다.", `login.html?next=${here()}`, "무료로 가입·로그인");
       } else {
@@ -562,6 +790,7 @@
     }
     $("#lesson-body").innerHTML = body;
     window.enhanceStudyLesson?.($("#lesson-body"), c, u);
+    void bindLessonVideo($("#lesson-body"), c, u, lockedVideo, privateId);
     bindMemberFiles($("#lesson-body"));
     bindWorksheets($("#lesson-body"), c, u);
     bindQuiz($("#lesson-body"), c, u);
