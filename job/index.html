@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>나의 AI 미래직업 포트폴리오</title>
+<style>
+:root{--navy:#18324B;--teal:#2B7A78;--ink:#263746;--gray:#667785;--line:#D5DEE5;--soft:#F4F6F8;--mint:#EAF3F5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--soft);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all}
+header{background:var(--navy);color:#fff;padding:18px 16px 14px;text-align:center}
+header h1{margin:0;font-size:22px}
+header p{margin:6px 0 0;font-size:14px;opacity:.85}
+nav{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-bottom:1px solid var(--line)}
+nav button{border:0;background:none;padding:10px 2px 8px;font:inherit;font-size:13px;color:var(--gray);border-bottom:4px solid transparent;cursor:pointer}
+nav button b{display:block;font-size:18px;color:var(--ink)}
+nav button[aria-selected=true]{border-bottom-color:var(--teal);color:var(--teal)}
+nav button[aria-selected=true] b{color:var(--teal)}
+main{max-width:760px;margin:0 auto;padding:14px 12px 20px}
+.sheet{display:none}.sheet.on{display:block}
+.sheet>h2{margin:6px 2px 12px;font-size:21px;color:var(--navy)}
+.box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+.box h3{margin:0 0 8px;font-size:17px}
+label{display:block;font-size:15px;color:var(--gray);margin:0 0 4px}
+input[type=text],textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:11px 12px;font:inherit;font-size:17px;color:var(--ink);background:#fff}
+textarea{resize:none;overflow:hidden;min-height:76px}
+input:focus,textarea:focus{outline:2px solid var(--teal);border-color:var(--teal)}
+.stack>*+*{margin-top:8px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.two{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media(max-width:560px){.two{grid-template-columns:1fr}}
+.check{display:flex;gap:10px;align-items:center;min-height:44px;color:var(--ink);font-size:16px;margin:0;cursor:pointer}
+.check input{width:22px;height:22px;accent-color:var(--teal);flex:none}
+.prompt{background:var(--mint);border-color:var(--teal)}
+.prompt p{margin:0 0 10px}
+.btn{border:0;border-radius:10px;background:var(--teal);color:#fff;font:inherit;font-size:16px;font-weight:700;padding:11px 16px;min-height:46px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--teal);border:2px solid var(--teal)}
+.sentence{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sentence input[type=text]{flex:1 1 180px;width:auto}
+canvas{display:block;width:100%;aspect-ratio:16/9;border:1px dashed var(--teal);border-radius:10px;background:#fff;touch-action:none;cursor:crosshair}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+footer{max-width:760px;margin:0 auto;padding:4px 12px 40px}
+footer .row{justify-content:center}
+footer p{font-size:14px;color:var(--gray);text-align:center}
+#msg{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:999px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;white-space:nowrap}
+#msg.on{opacity:1}
+@media print{
+ @page{size:A4;margin:12mm}
+ body{background:#fff;font-size:12.5px}
+ nav,footer,#msg,.noprint{display:none!important}
+ header{background:none;color:var(--navy);padding:0 0 8px}
+ header p{display:none}
+ main{max-width:none;padding:0}
+ .sheet{display:block!important;break-after:page}
+ .sheet:last-child{break-after:auto}
+ .box{break-inside:avoid}
+ input[type=text],textarea{font-size:12.5px;padding:5px 8px}
+ textarea{min-height:34px}
+ canvas{max-height:52mm;width:auto;max-width:100%}
+ .sheet>h2{margin:0 0 6px;font-size:16px}
+ .box{padding:7px 9px;margin-bottom:6px}
+ .box h3{margin:0 0 4px;font-size:13px}
+ label{font-size:11.5px;margin:0 0 2px}
+ .stack>*+*{margin-top:4px}
+ .check{min-height:0;font-size:12px}
+ .check input{width:13px;height:13px}
+ .sentence{margin-top:4px!important}
+ header h1{font-size:17px}
+ .three{grid-template-columns:repeat(3,1fr)}.two{grid-template-columns:repeat(2,1fr)}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header>
+ <h1>나의 AI 미래직업 포트폴리오</h1>
+ <p>쓴 내용은 이 기기에만 자동 저장돼요. 이름·연락처·사진은 쓰지 않아요.</p>
+</header>
+<nav role="tablist" aria-label="활동지 선택">
+ <button type="button" role="tab" data-tab="1" aria-selected="true"><b>1장</b>나를 찾기</button>
+ <button type="button" role="tab" data-tab="2" aria-selected="false"><b>2장</b>직업 고르기</button>
+ <button type="button" role="tab" data-tab="3" aria-selected="false"><b>3장</b>AI와 나</button>
+ <button type="button" role="tab" data-tab="4" aria-selected="false"><b>4장</b>직업 카드</button>
+</nav>
+<main>
+<section class="sheet on" data-sheet="1">
+ <h2>1장. 나를 찾아 적어요</h2>
+ <div class="box"><label for="nick">나의 별명</label><input id="nick" type="text" data-k="nick" autocomplete="off"></div>
+ <div class="box"><label for="like">내가 좋아하는 것 / 즐겨 하는 활동</label><textarea id="like" data-k="like"></textarea></div>
+ <div class="box"><label for="good">내가 잘하거나 자신 있는 것</label><textarea id="good" data-k="good"></textarea></div>
+ <div class="box"><label for="friend">친구들이 말하는 나의 장점</label><textarea id="friend" data-k="friend"></textarea></div>
+ <div class="box"><h3>나를 표현하는 단어 3개</h3>
+  <div class="three">
+   <input type="text" data-k="word1" aria-label="단어 1"><input type="text" data-k="word2" aria-label="단어 2"><input type="text" data-k="word3" aria-label="단어 3">
+  </div>
+ </div>
+</section>
+
+<section class="sheet" data-sheet="2">
+ <h2>2장. AI가 추천하는 나의 미래 직업</h2>
+ <div class="box prompt noprint"><h3>AI에게 입력할 질문</h3><p id="p1"></p><button type="button" class="btn" data-copy="p1">질문 복사</button><p style="margin:8px 0 0;font-size:14px;color:var(--gray)">AI 사용은 선생님이 안내할 때만 해요. 1장에 쓴 내용이 빈칸에 들어가요.</p></div>
+ <div class="box"><h3>추천 직업 1</h3><div class="stack"><input type="text" data-k="job1" aria-label="직업 1 이름" placeholder="직업 이름"><input type="text" data-k="work1" aria-label="직업 1이 하는 일" placeholder="어떤 일을 하나요?"><input type="text" data-k="skill1" aria-label="직업 1에 필요한 능력" placeholder="필요한 능력"></div></div>
+ <div class="box"><h3>추천 직업 2</h3><div class="stack"><input type="text" data-k="job2" aria-label="직업 2 이름" placeholder="직업 이름"><input type="text" data-k="work2" aria-label="직업 2가 하는 일" placeholder="어떤 일을 하나요?"><input type="text" data-k="skill2" aria-label="직업 2에 필요한 능력" placeholder="필요한 능력"></div></div>
+ <div class="box"><h3>추천 직업 3</h3><div class="stack"><input type="text" data-k="job3" aria-label="직업 3 이름" placeholder="직업 이름"><input type="text" data-k="work3" aria-label="직업 3이 하는 일" placeholder="어떤 일을 하나요?"><input type="text" data-k="skill3" aria-label="직업 3에 필요한 능력" placeholder="필요한 능력"></div></div>
+ <div class="box"><label for="chosen">선택한 직업</label><input id="chosen" type="text" data-k="chosen"></div>
+ <div class="box"><label for="why">이 직업을 선택한 이유</label><textarea id="why" data-k="why"></textarea></div>
+ <div class="box"><label for="need">이 직업이 미래 사회에 필요한 이유</label><textarea id="need" data-k="need"></textarea></div>
+ <div class="box"><label for="grow">이 직업을 위해 내가 키우고 싶은 능력</label><textarea id="grow" data-k="grow"></textarea></div>
+</section>
+
+<section class="sheet" data-sheet="3">
+ <h2>3장. AI와 나, 역할 나누기</h2>
+ <div class="box"><h3>정말 그럴까? 확인하고 싶은 질문</h3>
+  <div class="stack"><input type="text" data-k="q1" aria-label="확인 질문 1"><input type="text" data-k="q2" aria-label="확인 질문 2"></div>
+  <label style="margin-top:12px">어디서 확인할까요?</label>
+  <label class="check"><input type="checkbox" data-k="c_ai">AI에게 다시 묻기</label>
+  <label class="check"><input type="checkbox" data-k="c_book">커리어넷·책</label>
+  <label class="check"><input type="checkbox" data-k="c_family">가족·선생님</label>
+  <label class="check"><input type="checkbox" data-k="c_worker">그 일을 하는 사람</label>
+ </div>
+ <div class="box prompt noprint"><h3>AI에게 입력할 질문</h3><p id="p2"></p><button type="button" class="btn" data-copy="p2">질문 복사</button></div>
+ <div class="two">
+  <div class="box"><h3>AI가 도울 일</h3><div class="stack"><input type="text" data-k="ai1" aria-label="AI가 도울 일 1" placeholder="1."><input type="text" data-k="ai2" aria-label="AI가 도울 일 2" placeholder="2."></div></div>
+  <div class="box"><h3>내가 할 일</h3><div class="stack"><input type="text" data-k="me1" aria-label="내가 할 일 1" placeholder="1."><input type="text" data-k="me2" aria-label="내가 할 일 2" placeholder="2."></div></div>
+ </div>
+ <div class="box"><h3>내 꿈에 코드를 더하면?</h3>
+  <div class="sentence"><span>나는 코드로</span><input type="text" data-k="code_make" aria-label="코드로 만들 것"><span>을(를) 만들어서</span></div>
+  <div class="sentence" style="margin-top:8px"><input type="text" data-k="code_help" aria-label="돕고 싶은 대상"><span>을(를) 돕고 싶다.</span></div>
+ </div>
+</section>
+
+<section class="sheet" data-sheet="4">
+ <h2>4장. 나의 미래직업 카드</h2>
+ <div class="box"><div class="two">
+  <div><label for="nick4">나의 별명</label><input id="nick4" type="text" data-k="nick" autocomplete="off"></div>
+  <div><label for="cardjob">직업 이름</label><input id="cardjob" type="text" data-k="cardjob"></div>
+ </div></div>
+ <div class="box"><h3>일하는 내 모습 그리기</h3>
+  <canvas id="pad" width="960" height="540" aria-label="일하는 내 모습 그리는 칸"></canvas>
+  <div class="row noprint"><button type="button" class="btn ghost" id="wipe">그림 지우기</button></div>
+ </div>
+ <div class="two">
+  <div class="box"><h3>이런 일을 해요</h3><div class="stack"><input type="text" data-k="do1" aria-label="이런 일 1"><input type="text" data-k="do2" aria-label="이런 일 2"><input type="text" data-k="do3" aria-label="이런 일 3"></div></div>
+  <div class="box"><h3>꼭 필요한 능력</h3><div class="stack"><input type="text" data-k="ab1" aria-label="필요한 능력 1" placeholder="1."><input type="text" data-k="ab2" aria-label="필요한 능력 2" placeholder="2."><input type="text" data-k="ab3" aria-label="필요한 능력 3" placeholder="3."></div></div>
+ </div>
+ <div class="box"><h3>이번 주에 할 일 1개</h3>
+  <div class="stack"><input type="text" data-k="when" aria-label="언제" placeholder="언제"><input type="text" data-k="what" aria-label="무엇을" placeholder="무엇을"></div>
+  <label style="margin-top:12px">코드 첫걸음 1개 고르기</label>
+  <label class="check"><input type="checkbox" data-k="f_entry">엔트리에서 작품 1개 따라 만들기</label>
+  <label class="check"><input type="checkbox" data-k="f_ask">AI에게 짧은 코드를 부탁해 한 줄씩 뜻 물어보기</label>
+  <label class="check"><input type="checkbox" data-k="f_club">학교 코딩 수업·동아리 알아보기</label>
+ </div>
+ <div class="box"><h3>나의 한 문장</h3>
+  <div class="sentence"><span>나는</span><input type="text" data-k="one_how" aria-label="무엇을 하는"><span>하는</span><input type="text" data-k="one_who" aria-label="되고 싶은 사람"><span>이(가) 되고 싶다.</span></div>
+ </div>
+ <div class="box"><label for="partner">짝이 남긴 질문</label><textarea id="partner" data-k="partner"></textarea></div>
+</section>
+</main>
+<footer>
+ <div class="row">
+  <button type="button" class="btn ghost" id="prev">← 이전 장</button>
+  <button type="button" class="btn ghost" id="next">다음 장 →</button>
+  <button type="button" class="btn" id="save">PDF로 저장</button>
+ </div>
+ <p>저장 창에서 "PDF로 저장"을 고르세요. 안 되면 화면을 캡처해 두세요.</p>
+ <div class="row"><button type="button" class="btn ghost" id="reset">모두 지우기</button></div>
+ <p>학교 컴퓨터처럼 함께 쓰는 기기에서는 끝나고 "모두 지우기"를 눌러 주세요.</p>
+</footer>
+<div id="msg" role="status"></div>
+<script>
+(() => {
+ const KEY = 'myjob-portfolio-v1';
+ const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+ let data = {};
+ try { data = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+ let warned = false;
+ const toast = t => { const m = $('#msg'); m.textContent = t; m.classList.add('on'); clearTimeout(m._t); m._t = setTimeout(() => m.classList.remove('on'), 1800); };
+ const store = () => { try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) { if (!warned) { warned = true; toast('자동 저장이 안 돼요. PDF로 저장해 주세요'); } } };
+ const grow = t => { if (t.offsetParent === null) return; t.style.height = 'auto'; t.style.height = t.scrollHeight + 2 + 'px'; };
+ const fill = () => {
+  const v = (k, blank) => (data[k] || '').trim() || blank;
+  const words = [data.word1, data.word2, data.word3].map(w => (w || '').trim()).filter(Boolean).join(', ');
+  $('#p1').textContent = `나는 중학생이야. 내가 좋아하는 것: ${v('like', '[관심사]')}. 나의 장점: ${words || '[장점]'}. 이 특징을 살릴 수 있는 미래 직업 5가지를 추천해 줘. 각 직업이 하는 일과 필요한 능력도 쉽게 설명해 줘.`;
+  $('#p2').textContent = `'${v('chosen', '[직업]')}' 직업이 하는 일 중에서 AI가 도울 수 있는 일 2가지와 사람이 꼭 해야 하는 일 2가지를 중학생도 알기 쉽게 알려 줘.`;
+ };
+ $$('[data-k]').forEach(el => {
+  const k = el.dataset.k, box = el.type === 'checkbox';
+  if (box) el.checked = !!data[k]; else el.value = data[k] || '';
+  el.addEventListener(box ? 'change' : 'input', () => {
+   data[k] = box ? el.checked : el.value; store(); fill();
+   $$(`[data-k="${k}"]`).forEach(o => { if (o !== el && !box) o.value = el.value; });
+   if (el.tagName === 'TEXTAREA') grow(el);
+  });
+ });
+ let tab = 1;
+ const show = n => {
+  tab = Math.min(4, Math.max(1, n));
+  $$('.sheet').forEach(s => s.classList.toggle('on', +s.dataset.sheet === tab));
+  $$('nav button').forEach(b => b.setAttribute('aria-selected', +b.dataset.tab === tab));
+  $('#prev').disabled = tab === 1; $('#next').disabled = tab === 4;
+  $('#prev').style.opacity = tab === 1 ? .4 : 1; $('#next').style.opacity = tab === 4 ? .4 : 1;
+  $$('.sheet.on textarea').forEach(grow);
+ };
+ $$('nav button').forEach(b => b.addEventListener('click', () => { show(+b.dataset.tab); scrollTo(0, 0); }));
+ $('#prev').addEventListener('click', () => { show(tab - 1); scrollTo(0, 0); });
+ $('#next').addEventListener('click', () => { show(tab + 1); scrollTo(0, 0); });
+
+ const pad = $('#pad'), ctx = pad.getContext('2d');
+ const pen = () => { ctx.lineWidth = 5; ctx.lineCap = ctx.lineJoin = 'round'; ctx.strokeStyle = '#18324B'; };
+ if (data.drawing) { const im = new Image(); im.onload = () => ctx.drawImage(im, 0, 0); im.src = data.drawing; }
+ let last = null;
+ const at = e => { const r = pad.getBoundingClientRect(); return [(e.clientX - r.left) * pad.width / r.width, (e.clientY - r.top) * pad.height / r.height]; };
+ pad.addEventListener('pointerdown', e => { pad.setPointerCapture(e.pointerId); last = at(e); pen(); ctx.beginPath(); ctx.moveTo(...last); ctx.lineTo(last[0] + .1, last[1]); ctx.stroke(); e.preventDefault(); });
+ pad.addEventListener('pointermove', e => { if (!last) return; const p = at(e); pen(); ctx.beginPath(); ctx.moveTo(...last); ctx.lineTo(...p); ctx.stroke(); last = p; });
+ const stop = () => { if (!last) return; last = null; data.drawing = pad.toDataURL('image/png'); store(); };
+ pad.addEventListener('pointerup', stop); pad.addEventListener('pointercancel', stop);
+ $('#wipe').addEventListener('click', () => { ctx.clearRect(0, 0, pad.width, pad.height); delete data.drawing; store(); });
+
+ $$('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+  const p = $('#' + b.dataset.copy);
+  try { await navigator.clipboard.writeText(p.textContent); toast('복사했어요'); }
+  catch (e) { const r = document.createRange(); r.selectNodeContents(p); getSelection().removeAllRanges(); getSelection().addRange(r); toast('글을 길게 눌러 복사해 주세요'); }
+ }));
+ const growAll = () => $$('textarea').forEach(grow);
+ addEventListener('beforeprint', () => { $$('.sheet').forEach(s => s.classList.add('on')); growAll(); });
+ addEventListener('afterprint', () => show(tab));
+ $('#save').addEventListener('click', () => print());
+ $('#reset').addEventListener('click', () => {
+  if (!confirm('쓴 내용과 그림을 모두 지울까요?')) return;
+  data = {}; try { localStorage.removeItem(KEY); } catch (e) {}
+  $$('[data-k]').forEach(el => { if (el.type === 'checkbox') el.checked = false; else el.value = ''; if (el.tagName === 'TEXTAREA') el.style.height = ''; });
+  ctx.clearRect(0, 0, pad.width, pad.height); fill(); show(1); scrollTo(0, 0); toast('모두 지웠어요');
+ });
+ fill(); show(1);
+})();
+</script>
+</body>
+</html>
