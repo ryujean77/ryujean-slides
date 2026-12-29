@@ -405,35 +405,94 @@
       }).join("");
     }
 
-    // 강의 목록 + 주제 필터
-    const topics = cat.topics || [];
-    let active = "전체";
-    $("#filters").innerHTML = ["전체", ...topics].map((t) => `<button type="button" class="chip" aria-pressed="${t === active}">${esc(t)}</button>`).join("");
-    function renderList() {
-      const list = courses.filter((c) => active === "전체" || (c.entry.topics || []).includes(active));
-      $("#course-list").innerHTML = list.length ? list.map((c) => {
-        const p = progress(c), e = c.entry, open = isOpen(e);
-        const statusBadge = (e.status && e.status !== "공개" ? `<span class="badge">${esc(e.status)}</span>` : "") +
-          (isPaid(e) ? '<span class="badge tier-paid">유료 · 맛보기 무료</span>' : '<span class="badge tier-free">무료</span>');
-        return `<li class="course-row${open ? "" : " soon"}">
-          <span class="code" aria-hidden="true">${esc(e.code)}</span>
-          <div><h3>${open ? `<a href="${courseURL(c.id)}">${esc(c.title)}</a>` : esc(c.title)}</h3><p class="tagline">${esc(c.tagline || "")}</p></div>
-          <div class="side">${statusBadge}
-            <span>${esc(c.level || "")} · <span class="num">${p.N}</span>수업</span>
-            ${open ? `${bar(p.pct, c.title + " 진도")}<span class="num">내 진도 ${p.n}/${p.N} (${p.pct}%)</span>` : `<span>공개되면 이곳에서 알려 드립니다</span>`}
-          </div></li>`;
-      }).join("") : `<li class="empty">이 주제의 강의는 준비 중입니다.</li>`;
+    // 과목별 짧은 제목, 썸네일 문구, 그림 위치. 새 과목은 기존 제목을 사용한다.
+    const covers = new Map([
+      ["computer-basics", ["컴퓨터 왕기초", "받은 파일을|혼자 찾아요", 0]],
+      ["agy-beginner", ["AI 첫걸음", "AI에게 일을|맡겨 봐요", 1]],
+      ["teacher-ai", ["교사용 업무 앱", "내 폰에서 쓸|앱을 만들어요", 2]],
+      ["ai-video-special", ["AI 영상 편집", "말로 영상을|편집해요", 3]],
+      ["myway", ["자료 정리", "흩어진 기록을|한곳에 모아요", 4]],
+      ["work-automation", ["업무 자동화", "반복하는 일을|자동화해요", 5]],
+      ["vibe-system", ["내 자동화 시스템", "자료부터 결과까지|한 번에 연결해요", 6]],
+      ["workbox", ["나의 업무함 만들기", "할 일을 관리할|웹 앱을 만들어요", 7]]
+    ]);
+    const list = $("#course-list"), layout = $("#layout");
+    const sorted = courses.slice().sort((a,b) => Number(isPaid(a.entry))-Number(isPaid(b.entry)));
+    let fee = 0, topic = "전체";
+    const byFee = (c,i) => !i || (i === 2) === isPaid(c.entry);
+    function element(tag, text, cls) {
+      const el = document.createElement(tag);
+      if (cls) el.className = cls;
+      if (text) el.textContent = text;
+      return el;
     }
-    $("#filters").addEventListener("click", (e) => {
-      const b = e.target.closest(".chip"); if (!b) return;
-      active = b.textContent;
-      $$(".chip", $("#filters")).forEach((x) => x.setAttribute("aria-pressed", x === b));
-      renderList();
+    function card(c) {
+      const e = c.entry, paid = isPaid(e), stats = progress(c);
+      const [title, slogan, index] = covers.get(c.id) || [c.title, e.promise || c.title, -1];
+      const item = element("li", "", "g-card");
+      const open = isOpen(e);
+      const first = c.units.find(u => !isLocked(e,u.id));
+      const link = element(open ? "a" : "div", "", "g-link");
+      if (open) link.href = first ? lessonURL(c.id,first.id) : courseURL(c.id);
+      const art = element("div", "", "g-cover");
+      art.dataset.art = index;
+      const caption = element("strong");
+      slogan.split("|").forEach(line => caption.append(element("span",line)));
+      art.append(caption);
+      if (index >= 0) {
+        const icon = element("i");
+        icon.setAttribute("aria-hidden","true");
+        icon.style.backgroundPosition = (index%4*100/3)+"% "+(index<4?0:100)+"%";
+        art.append(icon);
+      }
+      const meta = element("div", "", "g-meta");
+      meta.append(element("h3",title),element("span",(paid?"유료":"무료")+(stats.N?" · "+stats.N+"수업":"")));
+      if (stats.n) meta.append(element("span","완료 "+stats.n+"/"+stats.N));
+      const action = !open ? "준비 중" : !first ? "과정 보기" :
+        (needsLogin(e,first.id) && !window.mwAuth?.user?.emailVerified ? "로그인 후 ":"")+(paid?"무료 맛보기":"첫 수업");
+      meta.append(element("b",action+(open?" →":"")));
+      link.append(art,meta);
+      item.append(link);
+      if (open) {
+        const about = element("a","강의 소개", "g-about");
+        about.href = courseURL(c.id);
+        about.setAttribute("aria-label",title+" 강의 소개");
+        item.append(about);
+      }
+      return item;
+    }
+    function renderList() {
+      const shown = sorted.filter(c => byFee(c,fee) && (topic==="전체" || (c.entry.topics||[]).includes(topic)));
+      list.replaceChildren(...shown.map(card));
+      if (!shown.length) list.append(element("li","해당 과목이 없습니다. 주제나 비용을 바꿔 보세요."));
+      $("#g-total").textContent = shown.length+"개 강의";
+      $("#costs").querySelectorAll("button").forEach((b,i)=>b.setAttribute("aria-pressed",String(i===fee)));
+      $("#filters").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.textContent===topic)));
+    }
+    ["전체","무료","유료"].forEach((name,i)=>{
+      const b=element("button",name+" "+sorted.filter(c=>byFee(c,i)).length,"chip");
+      b.onclick=()=>{fee=i; topic="전체"; $(".g-topics summary").textContent="주제로 찾기"; renderList();};
+      $("#costs").append(b);
     });
+    ["전체", ...(cat.topics || [])].forEach(name=>{
+      const b=element("button",name,"chip");
+      b.onclick=()=>{topic=name; $(".g-topics summary").textContent=name==="전체"?"주제로 찾기":name; renderList();};
+      $("#filters").append(b);
+    });
+    layout.onclick=()=>{
+      const big=list.classList.toggle("g-big");
+      layout.textContent=big?"기본 보기":"크게 보기";
+      layout.setAttribute("aria-pressed",String(big));
+    };
     renderList();
+    document.addEventListener("mw-auth",renderList);
+    if ((cat.clips||[]).some(k=>k.status==="공개")) {
+      $("#clips-sec").hidden=false;
+      $('a[href="#clips-sec"]').hidden=false;
+    }
 
     // 클립 · 기관 교육
-    $("#clips").innerHTML = (cat.clips || []).map((k) => `<li class="clip"><span class="len">3분 팁${k.status && k.status !== "공개" ? ` · ${esc(k.status)}` : ""}</span><div><h3>${esc(k.title)}</h3><p>${esc(k.summary)}</p></div></li>`).join("");
+    $("#clips").innerHTML = (cat.clips || []).filter(k=>k.status==="공개").map((k) => `<li class="clip"><span class="len">3분 팁${k.status && k.status !== "공개" ? ` · ${esc(k.status)}` : ""}</span><div><h3>${esc(k.title)}</h3><p>${esc(k.summary)}</p></div></li>`).join("");
     $("#tracks tbody").innerHTML = (cat.tracks || []).map((t) => `<tr><th scope="row">${esc(t.title)}</th><td class="path">${esc(t.path)}</td><td>${esc(t.note)}</td></tr>`).join("");
   }
 
