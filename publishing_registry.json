@@ -1,6 +1,6 @@
 {
   "version": "1.3.0",
-  "lastUpdated": "2026-09-04T07:45:55.168Z",
+  "lastUpdated": "2026-12-30T06:13:28.033087",
   "githubConfig": {
     "connected": true,
     "owner": "ryujean77",
@@ -135,6 +135,20 @@
       "summary": "남미화 박사 음성 대화 정밀 분석. 시간대별 회의록, 린캔버스, 역할분담표, 인문학 에세이 초안 및 개발지시서 v1.1 개정.",
       "deliveryChannel": "GitHub Repository 백업완료",
       "shareMessageTemplate": "2차 기획회의 분석 회의록 및 린캔버스 산출물입니다."
+    },
+    {
+      "id": "PUB-20261230-13",
+      "title": "내 경험에 일하는 AI 붙이기 · AI 에이전트 8주 과정 1기",
+      "client": "수강생",
+      "category": "AI 교육",
+      "date": "2026-12-30",
+      "status": "배포완료",
+      "folderName": "ax-class",
+      "htmlPath": "https://ryujean77.github.io/ryujean-slides/ax-class/",
+      "githubUrl": "https://ryujean77.github.io/ryujean-slides/ax-class/",
+      "summary": "제안서와 개인 사이트, 한 주 치 콘텐츠를 만드는 마이웨이 아카데미 8주 실습 과정. 화요일 무료 라이브와 금요일 수업 안내.",
+      "deliveryChannel": "GitHub Pages",
+      "shareMessageTemplate": "제안서부터 내 사이트, 한 주 치 콘텐츠까지 직접 만들어 보는 AI 에이전트 8주 과정입니다. 화요일 무료 라이브와 수업 일정을 확인해 보세요.\nhttps://ryujean77.github.io/ryujean-slides/ax-class/"
     }
   ]
 }
