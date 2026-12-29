@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-29T04:36:00.183Z",
-  "commit": "18abd080ae85c6e66a0a4ce2761b1d1e0743b457",
-  "fileCount": 2690,
+  "generatedAt": "2026-12-29T21:14:04.276Z",
+  "commit": "2f32c39f881dedf1c10eeda54e95d8a7f3204bfc",
+  "fileCount": 2691,
   "files": [
     {
       "path": ".githooks/pre-commit",
@@ -1081,7 +1081,7 @@
     },
     {
       "path": "ax-class/index.html",
-      "size": 16665
+      "size": 506384
     },
     {
       "path": "ax-class/og.png",
@@ -1102,6 +1102,10 @@
     {
       "path": "ax-class/og5.png",
       "size": 49516
+    },
+    {
+      "path": "ax-class/og6.jpg",
+      "size": 137590
     },
     {
       "path": "birkman-sasang-a/index.html",
@@ -9585,7 +9589,7 @@
     },
     {
       "path": "publishing_registry.json",
-      "size": 8544
+      "size": 9485
     },
     {
       "path": "publishing_registry.json.bak",
