@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-28T06:24:40.770Z",
-  "commit": "4e69ab862641a2460845898dcd99b35a77b6a8ae",
-  "fileCount": 2687,
+  "generatedAt": "2026-12-29T04:36:00.183Z",
+  "commit": "18abd080ae85c6e66a0a4ce2761b1d1e0743b457",
+  "fileCount": 2690,
   "files": [
     {
       "path": ".githooks/pre-commit",
@@ -29,7 +29,7 @@
     },
     {
       "path": "academy/app.js",
-      "size": 46487
+      "size": 49349
     },
     {
       "path": "academy/auth.js",
@@ -61,7 +61,7 @@
     },
     {
       "path": "academy/course.html",
-      "size": 3038
+      "size": 3032
     },
     {
       "path": "academy/courses/agy-beginner/course.json",
@@ -436,6 +436,18 @@
       "size": 5129
     },
     {
+      "path": "academy/home-glass.css",
+      "size": 5670
+    },
+    {
+      "path": "academy/img/glass-courses.webp",
+      "size": 216298
+    },
+    {
+      "path": "academy/img/glass-start.webp",
+      "size": 56208
+    },
+    {
       "path": "academy/img/workbox/inbox.webp",
       "size": 27540
     },
@@ -453,11 +465,11 @@
     },
     {
       "path": "academy/index.html",
-      "size": 20678
+      "size": 19794
     },
     {
       "path": "academy/lesson.html",
-      "size": 3282
+      "size": 3276
     },
     {
       "path": "academy/llms.txt",
