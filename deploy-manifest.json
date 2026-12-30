@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-30T23:25:49.020Z",
-  "commit": "032468ab2bb936b721fdffe8499e5c7ac5bcdcd6",
-  "fileCount": 2892,
+  "generatedAt": "2026-12-30T23:38:00.537Z",
+  "commit": "084788b8f9c61756d4d84aa2baa55b0022824150",
+  "fileCount": 2900,
   "files": [
     {
       "path": ".githooks/pre-commit",
@@ -968,6 +968,18 @@
       "size": 37457
     },
     {
+      "path": "apps/luonel-mobile/calendar-1231/index.html",
+      "size": 1342
+    },
+    {
+      "path": "apps/luonel-mobile/calendar-1231/pair.js",
+      "size": 73179
+    },
+    {
+      "path": "apps/luonel-pair/calendar-1231/main.js",
+      "size": 57577
+    },
+    {
       "path": "apps/luonel-pair/favicon.svg",
       "size": 365
     },
@@ -1082,6 +1094,26 @@
     {
       "path": "apps/luonel-simple/app.webmanifest",
       "size": 319
+    },
+    {
+      "path": "apps/luonel-simple/calendar-1231/app.js",
+      "size": 143274
+    },
+    {
+      "path": "apps/luonel-simple/calendar-1231/index.html",
+      "size": 1736
+    },
+    {
+      "path": "apps/luonel-simple/calendar-1231/pt2.html",
+      "size": 49846
+    },
+    {
+      "path": "apps/luonel-simple/calendar-1231/pt3.html",
+      "size": 65558
+    },
+    {
+      "path": "apps/luonel-simple/calendar-1231/showcase.html",
+      "size": 29436
     },
     {
       "path": "apps/luonel-simple/cinema-1231/cinema.css",
