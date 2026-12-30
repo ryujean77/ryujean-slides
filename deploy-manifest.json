@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-30T19:50:50.169Z",
-  "commit": "47d8735f45e94a764776f57d826bb3280a5be424",
-  "fileCount": 2824,
+  "generatedAt": "2026-12-30T19:54:52.813Z",
+  "commit": "f6977ffbfdfad79e26d4c01b7c337364d717bca3",
+  "fileCount": 2840,
   "files": [
     {
       "path": ".githooks/pre-commit",
@@ -1254,6 +1254,70 @@
     {
       "path": "apps/luonel-simple/geranium.webp",
       "size": 18730
+    },
+    {
+      "path": "apps/luonel-simple/guide-1231/cinema.css",
+      "size": 5667
+    },
+    {
+      "path": "apps/luonel-simple/guide-1231/cinema.js",
+      "size": 5417
+    },
+    {
+      "path": "apps/luonel-simple/guide-1231/pt2.html",
+      "size": 31962
+    },
+    {
+      "path": "apps/luonel-simple/guide-1231/pt3.html",
+      "size": 46559
+    },
+    {
+      "path": "apps/luonel-simple/guide-1231/screen-card.webp",
+      "size": 147474
+    },
+    {
+      "path": "apps/luonel-simple/guide-1231/screen-directions.webp",
+      "size": 175338
+    },
+    {
+      "path": "apps/luonel-simple/guide-1231/screen-duo.webp",
+      "size": 377336
+    },
+    {
+      "path": "apps/luonel-simple/guide-1231/screen-find.webp",
+      "size": 226562
+    },
+    {
+      "path": "apps/luonel-simple/guide-1231/screen-found.webp",
+      "size": 181150
+    },
+    {
+      "path": "apps/luonel-simple/guide-1231/screen-home.webp",
+      "size": 373620
+    },
+    {
+      "path": "apps/luonel-simple/guide-1231/screen-sharing.webp",
+      "size": 69792
+    },
+    {
+      "path": "apps/luonel-simple/guide-1231/screen-startself.webp",
+      "size": 402040
+    },
+    {
+      "path": "apps/luonel-simple/guide-1231/screen-weekend.webp",
+      "size": 439336
+    },
+    {
+      "path": "apps/luonel-simple/guide-1231/showcase.css",
+      "size": 12581
+    },
+    {
+      "path": "apps/luonel-simple/guide-1231/showcase.html",
+      "size": 22048
+    },
+    {
+      "path": "apps/luonel-simple/guide-1231/showcase.js",
+      "size": 3176
     },
     {
       "path": "apps/luonel-simple/home-1231/app.js",
