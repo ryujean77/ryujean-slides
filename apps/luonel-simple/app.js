@@ -165,7 +165,152 @@ function help(){modal('이용 안내',p('나의 성향은 한 명, 두 사람은
 $('#guide').onclick=help;$('#logo').onclick=()=>go('self')
 $('#clear').onclick=()=>{mine=empty();other=empty();roster=[];go('self');tell('직접 입력한 내용을 지웠어요. 모임 기록은 페어에서 따로 지워 주세요.')}
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{})
-function members(){show(h('div','block',intro('루오넬 페어','QR 참여 화면을 연결하고 있습니다.'),primary('여럿 직접 입력',()=>go('group'))))}
-function existCheck(){go('member')}
-go('self')
+const modes={admin:'관리자만 전체 순위 보기',one:'각자 내 상위 1명 보기',three:'각자 내 상위 3명 보기',member:'서로 동의한 두 사람만 보기'}
+const until=v=>new Date(v).toLocaleString('ko-KR',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})
+const base=(...c)=>show(h('div','block',...c))
+const limited=k=>k==='one'||k==='three'
+function newEvent(){
+ const mode=select('kind','결과 공개 방식',Object.entries(modes),'admin')
+ const info=note('관리자가 전체 순위와 관계 해설을 확인해요. 참가자에게 다른 사람의 정보는 보이지 않아요.')
+ input(mode).onchange=e=>info.textContent=e.target.value==='admin'?'관리자만 전체 순위와 제출 정보를 확인해요.':e.target.value==='member'?'공개에 동의한 참여자끼리 요청하고 수락하면 서로의 궁합과 해설을 볼 수 있어요.':'개설자를 포함해 누구도 전체 순위를 볼 수 없어요. 참가자마다 본인의 상위 결과만 보여요.'
+ base(intro('QR로 모임 시작하기','회원 가입 없이 만들 수 있어요. 참가자는 휴대폰으로 QR을 스캔합니다.'),
+ form([field('title','모임 제목','',{required:true,maxLength:32,placeholder:'예시 · 토요일 독서 모임'}),h('div','cols',field('limit','정원 · 2~40명','10',{type:'number',min:2,max:40,required:true}),select('groups','매칭 범위',[['all','모든 조합'],['split','A · B 그룹 간']], 'all')),mode,info,
+ tick('ok','만 19세 이상입니다. 참여자의 동의 범위 안에서만 이용하고, 24시간 안에 모임이 종료되는 것을 확인했습니다.',true)],'모임 QR 만들기',d=>change('organize',{...d,limit:+d.limit,groups:d.groups==='split'})),
+ p('이미 초대받으셨나요? 휴대폰 카메라로 주최자의 QR을 찍거나 받은 초대 링크를 여세요.'),btn('직접 입력으로 비교',()=>go('group')))
+}
+function qrImage(matrix){
+ const n=matrix.length+8,canvas=h('canvas','qr'),c=canvas.getContext('2d')
+ canvas.width=canvas.height=n*8;c.fillStyle='white';c.fillRect(0,0,n*8,n*8);c.fillStyle='#101411'
+ matrix.forEach((line,y)=>[...line].forEach((k,x)=>{if(k==='1')c.fillRect(8*(4+x),8*(4+y),8,8)}))
+ canvas.setAttribute('aria-label','모임 참가 QR 코드');return canvas
+}
+function codeBlock(s){
+ const canvas=qrImage(s.matrix)
+ const copy=async()=>{try{await navigator.clipboard.writeText(s.url);tell('참여 링크를 복사했어요.')}catch{modal('참여 링크',p(s.url))}}
+ const download=()=>{const a=h('a');a.href=canvas.toDataURL();a.download='luonel-invite.png';a.click()}
+ return h('div','invitation',canvas,div(hd('휴대폰으로 스캔하세요'),p('링크를 아는 분은 신청할 수 있어요. 참여자에게만 보여 주세요.'),bar(btn('링크 복사',copy),btn('QR 저장',download))))
+}
+function contact(x){
+ const i=x.info||{}
+ return div([i.phone,i.email,i.insta&&'인스타그램 '+i.insta,i.address].filter(Boolean).map(s=>small(s)))
+}
+const mini=x=>h('div','inline',x.photo?pic(x.photo,'avatar'):h('span','initial',x.name.slice(0,1)),div(b(x.name),x.team&&small(x.team+' 그룹')))
+async function paired(x,y,prev=members){
+ const r=await api('pair',{first:x?.id,target:y.id})
+ result(r.report,r.names,prev)
+}
+function ask(t,text,fn){
+ modal(t,p(text),bar(primary('확인',async()=>{close();await fn()}),btn('취소',close)))
+}
+const endBtn=()=>btn('모임 종료',()=>ask('모든 기록을 지울까요?','참여자의 모든 기록도 사라집니다.',()=>change('close')))
+const leaveBtn=()=>btn('동의 철회 · 나가기',()=>ask('내 기록을 지울까요?','소개와 연결이 삭제됩니다.',()=>change('leave')))
+async function change(op,d={}){
+ const out=await api(op,d);close();return display(out)
+}
+async function members(){
+ const out=await api('poll')
+ return display(out)
+}
+async function display(s){
+ session=s
+ if(s.expired)return newEvent()
+ const introBox=div(row(pill(modes[s.kind]),btn('새로고침',members)),title(s.title),small((s.pending?'승인 대기 · ':'참여 '+s.count+' / '+s.limit+'명 · ')+until(s.until)+'까지'))
+ if(s.pending)return base(introBox,note('관리자에게 이 번호를 직접 알려 주세요.',h('div','score',s.pin),'승인 후 새로고침하세요.'),bar(primary('승인 확인',members),leaveBtn()))
+ if(s.owner){
+  const admin=s.kind==='admin'
+  base(introBox,s.paused?note('접수가 중단됐어요.'):codeBlock(s),
+   !admin&&!s.paused&&s.count<s.limit&&primary('나도 참여하기',()=>join(s.url.split('#join=')[1])),
+   admin&&small('참가자가 동의하고 제출하면 자동으로 명단에 추가됩니다. 새로고침해 확인하세요.'),
+   admin&&bar(primary('전체 순위와 해설 보기',async()=>{const v=await api('rank');ranks(v.scores,v.list,members,paired)})),
+   admin?s.list.map(x=>panel(row(mini(x),btn('제외',()=>ask(x.name+' 님을 제외할까요?','관련 기록을 삭제합니다.',()=>change('remove',{target:x.id})))),x.raw&&p([x.raw.calendar,x.raw.date,x.raw.time||'시간 미상'].join(' · ')),contact(x))):note('이 방식에서는 개설자도 참가 명단과 전체 순위를 볼 수 없습니다. 각자 자기 기기로 결과를 확인하세요.'),
+   bar(btn(s.paused?'다시 받기':'접수 중단',()=>ask('접수 방식을 바꿀까요?','기존 QR과 대기 신청은 만료됩니다.',()=>change('pause'))),endBtn()))
+  return
+ }
+ const me=s.me
+ const actions=bar(primary('내 성향 보기',async()=>{const v=await api('self');result(v.report,[me.name],members)}),btn('내 정보 공개 설정',()=>settings(s)),s.kind==='member'&&btn(me.push?'알림 끄기':'요청 알림 받기',()=>pushSetup(me.push)),leaveBtn())
+ const panelTitle=div(introBox,hd(me.name+' 님'),actions)
+ const foot=s.url&&div(h('details','',h('summary','','모임 QR 다시 보기'),codeBlock(s)),endBtn())
+ if(s.kind==='admin')return base(panelTitle,note('제출했습니다. 다른 사람과의 순위는 관리자만 볼 수 있어요.'))
+ if(!me.show)return base(panelTitle,note('소개가 비공개입니다. 공개 설정에서 매칭에 참여할 수 있어요.'),foot)
+ if(limited(s.kind)){
+  const {list}=await api('top')
+  return base(panelTitle,hd('나와 잘 맞는 사람'),small('같은 모임에서 공개한 사람만 비교해요. 참여자가 바뀌면 순위도 달라집니다.'),
+   list.length?list.map((x,i)=>panel(row(pill((i+1)+'위'),mini(x)),h('div','score',fmt(x.score.mutual)),small('성향 '+fmt(x.score.similar)+(x.score.range?' · 시각 미상 참고값':'')),contact(x),bar(btn('관계 해설 보기',()=>paired(null,x))))):note('다른 참여자를 기다리고 있어요. 잠시 뒤 새로고침해 주세요.'),foot)
+ }
+ base(panelTitle,hd('루오넬 페어'),small('요청을 보낸 뒤 상대가 수락하면 서로의 해설과 공개한 정보를 확인할 수 있습니다.'),
+  s.list.length?s.list.map(x=>panel(mini(x),x.ok&&contact(x),x.incoming&&!x.ok&&p('매칭 요청이 왔습니다.'),bar(x.ok?primary('우리 궁합 보기',()=>paired(null,x)):x.out?pill('응답 대기'):primary(x.incoming?'동의하고 보기':'매칭 요청',()=>ask('두 사람의 정보를 공유할까요?','상대방도 동의하면 궁합과 성향 해설을 공유합니다. 알림을 허용한 상대에게 알림이 갑니다.',()=>change('accept',{target:x.id,confirm:true}))),x.out&&btn(x.ok?'연결 끊기':'요청 취소',()=>change('cancel',{target:x.id})),!x.ok&&btn('거절 · 숨기기',()=>change('decline',{target:x.id}))))):note('아직 공개한 참여자가 없어요.'),foot)
+}
+
+
+function settings(s){
+ const me=s.me
+ modal('공개와 동의 관리',form([s.kind!=='admin'&&tick('show','같은 모임에서 별칭과 사진을 공개하고 매칭에 참여합니다.',false,me.show),
+ s.kind!=='admin'&&tick('contact','매칭된 상대도 연락처 공개를 선택하면 내 연락처를 보여 줍니다.',false,me.contact),
+ s.kind!=='admin'&&tick('listed','다른 참여자의 검색 조건과 일치할 때 내 이름 없이 일치 여부만 알립니다.',false,me.listed),
+ tick('erase','저장한 사진, 연락처, 공개한 출생 원문을 삭제합니다.'),small('전체 기록을 지우려면 동의 철회 · 나가기를 선택하세요.')],'설정 저장',d=>change('visibility',d)),leaveBtn())
+}
+async function resize(file){
+ if(!file?.size)return ''
+ if(!/^image\/(png|jpeg|webp)$/.test(file.type)||file.size>12582912)throw Error('12MB 이하 JPG, PNG 또는 WebP를 선택하세요.')
+ const source=await createImageBitmap(file)
+ try{
+  const c=h('canvas'),edge=Math.min(source.width,source.height)
+  for(const n of [280,220,160]){
+   c.width=c.height=n
+   c.getContext('2d').drawImage(source,(source.width-edge)/2,(source.height-edge)/2,edge,edge,0,0,n,n)
+   const jpeg=c.toDataURL('image/jpeg',.76)
+   if(jpeg.length<=44000)return jpeg
+  }
+  throw Error('조금 더 작은 사진으로 선택하세요.')
+ }finally{source.close()}
+}
+async function join(token){
+ page='member';tabs()
+ const [room,ticket]=token.split('.'),s=await api('preview',{room,ticket})
+ if(s.expired)throw Error('모임이 만료됐어요.')
+ const a=empty(),admin=s.kind==='admin'
+ const photo=field('image','내 사진 · 선택','',{type:'file',accept:'image/jpeg,image/png,image/webp'})
+ const optional=h('details','',h('summary','','사진 · 연락처 · 루오넬 주소 선택 입력'),photo,
+ field('phone','연락처','',{type:'tel',maxLength:22}),field('email','이메일','',{type:'email',maxLength:100}),field('insta','인스타그램','',{maxLength:36,placeholder:'@아이디'}),field('address','루오넬 주소','',{maxLength:150,placeholder:'luonel.com/아이디 또는 루오넬.com/아이디'}))
+ const description=admin?'모임 관리자만 별칭, 선택한 사진과 연락처, 순위와 관계 해설을 봅니다. 생년월일시 원문은 별도 선택한 경우에만 관리자에게 보여요.':limited(s.kind)?'본인의 상위 결과만 봅니다. 내가 다른 사람의 상위 결과에 들면 상대에게 내 별칭, 사진과 둘의 성향 및 관계 해설이 보입니다.':'공개에 동의한 사람끼리 별칭과 사진을 보고 서로 수락하면 궁합과 성향 해설을 확인합니다.'
+ base(pill(modes[s.kind]),title(s.title),p(description),
+ form([field('alias','내 이름 또는 별칭','',{required:true,maxLength:18}),s.groups&&select('team','내 그룹',['A','B'],'A'),birth(a,'',false),rangeHelp(),optional,
+ note('루오넬은 모임의 진단과 매칭을 위해 출생 정보로 만든 계산값과 제공한 정보를 '+until(s.until)+'까지 저장합니다. 동의를 거절하면 모임에 참여하지 않습니다. 페어 메뉴에서 언제든 내 기록을 삭제할 수 있어요.'),
+ tick('adult','본인 정보이며 만 19세 이상입니다.',true),tick('ok','위 목적과 보관 기간 및 결과 제공 범위를 읽고 참여에 동의합니다.',true),
+ admin?tick('raw','관리자에게 생년월일시 원문도 제공합니다. 선택 사항입니다.'):tick('show','이 모임의 매칭을 위해 별칭과 사진, 위 범위의 결과를 공개합니다.',limited(s.kind)),
+ !admin&&tick('contact','상대도 공개하면 매칭 결과에 내 연락처와 주소를 함께 보여 줍니다.'),
+ !admin&&tick('listed','내 이름을 표시하지 않고 다른 참여자의 점수 조건과 일치하는지 알려 줍니다.')],
+ '동의하고 참여하기',async d=>{
+  const {alias,phone,email,insta,address,team,adult,ok,show,contact,raw,listed}=d
+  await change('submit',{room,ticket,name:alias,team,phone,email,insta,address,adult,ok,show,contact,raw,listed,kind:s.kind,permission:'pair-1',birth:data(a),photo:await resize(d.image)})
+ }),flat('돌아가기',members))
+}
+async function existCheck(d){
+ const s=await api('poll')
+ if(!s.me||s.kind==='admin')return modal('참여자 일치 확인',p('상호 공개에 동의한 이 모임 참여자만 대상으로 해요. 다른 회원 명부와는 연결되지 않아요.'),btn('페어 · QR',()=>{close();go('member')}))
+ const out=await api('exists',{direction:d.direction,score:d.score,band:d.band})
+ modal('모임 참여자 일치 확인',hd(out.exists?'일치하는 참여자가 있어요.':'공개에 동의한 참여자 중 일치하는 분이 없어요.'),p('지금 직접 입력한 날짜와 별개로 QR로 등록한 내 출생 정보를 기준으로 '+directions[d.direction]+' '+d.score+(d.band&&d.score!==100?'점대':'점')+'를 찾았습니다. 이름과 생일은 표시하지 않아요.'))
+}
+async function pushSetup(off){
+ if(!('serviceWorker'in navigator)||!('PushManager'in window)||!('Notification'in window))throw Error('지원하는 브라우저에서 여세요. iPhone은 홈 화면에 추가한 앱에서 사용할 수 있습니다.')
+ if(!off&&await Notification.requestPermission()!=='granted')throw Error('알림을 허용하지 않았습니다. 화면을 새로고침해 확인하세요.')
+ const reg=await navigator.serviceWorker.ready
+ const current=await reg.pushManager.getSubscription()
+ if(off){if(current)await current.unsubscribe();return change('subscribe',{endpoint:''})}
+ const {key}=await api('key')
+ if(!key)throw Error('알림 설정을 확인하고 있어요.')
+ const bytes=Uint8Array.from(atob(key.replaceAll('-','+').replaceAll('_','/')),c=>c.charCodeAt(0))
+ const subscription=current||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:bytes})
+ await change('subscribe',{endpoint:subscription.endpoint})
+}
+async function route(){
+ const hash=location.hash.slice(1);history.replaceState(null,'',location.pathname)
+ if(/^join=[a-f0-9]{32}\.[a-f0-9]{32}$/.test(hash)){
+  try{return await join(hash.slice(5))}catch(e){return base(hd('참여를 확인해 주세요.'),p(e.message),btn('내 모임 보기',members))}
+ }
+ await go(Object.hasOwn(pages,hash)?hash:'self')
+}
+navigator.serviceWorker?.addEventListener('message',run(()=>go('member')))
+window.addEventListener('hashchange',run(route))
+run(route)()
 }

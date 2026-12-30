@@ -124,7 +124,10 @@ function render(){
 function home(){
  const list=S.users.filter(x=>Object.entries(filter).every(([k,v])=>v==='전체'||x[k]===v))
  const x=list.find(y=>y.id===focusId)||list[0]
- main.append(title('무엇을 해볼까요?'),begin(),compatibility(),
+ main.append(title('무엇을 해볼까요?'),h('div','entry',
+ btn([b([icon('me'),'내 생년월일시 입력']),small('바로 내 성향 보기')],()=>location.assign('https://v2s.luonel.com/'),'findStart'),
+ btn([b([icon('pair'),'두 사람 궁합 보기']),small('두 사람 정보 직접 입력')],()=>location.assign('https://v2s.luonel.com/#duo'),'duoStart')),
+ small('가입이나 질문 없이 바로 계산합니다. 아래 메뉴는 매칭과 모임용입니다.'),begin(),compatibility(),
  h('div','quick',btn([icon('play'),'사용법 따라 하기'],guide.list),btn('내 소개 수정',editMe),btn('모임 찾기',()=>go('club'))),
  line(h('h2','browse','사람 둘러보기'),btn([icon('tune'),Object.values(filter).some(v=>v!=='전체')?'조건 변경':'조건 고르기'],filters,'filter')))
  if(!x){main.append(note(p(S.users.length?'조건에 맞는 사람이 없어요.':'상대가 소개를 공개하면 이곳에서 만날 수 있어요.'),bar(btn('필터 해제',()=>{filter={};render()}),btn('새로고침',refresh),btn('모임 관리',rooms),btn('내 소개',editMe))));return}
@@ -345,6 +348,7 @@ function plan(){
 }
 function profile(){
  const a=S.me
+ if(S.demo)main.append(primary('실제 생년월일시로 내 성향 보기',()=>location.assign('https://v2s.luonel.com/')),p('참여자 매칭에 사용하는 가상 사례와 따로 계산합니다.'))
  main.append(line(title('내 정보'),btn('소개 수정',editMe)),h('div','my',monogram(a),box(b(a.nick||'내 소개를 만들어 주세요.'),p(label(a)))),note(a.line||'오늘은 어떤 만남을 원하세요?',p(a.question)),
  small('소개 '+(a.shown?'공개':'비공개')+' · 해설 공유 '+(a.share?'켜짐':'꺼짐')),
  opt('나를 이해하는 질문',selfReport),opt(S.demo?'가상 사례 바꾸기':'내 출생 정보 관리',birth),opt('나의 4주 계획',plan),opt('장면으로 체험하기',scenes),opt('연령대별 첫 모임',programs),opt('서비스 살펴보기',products),opt('초대와 모임 관리',rooms),opt('휴대폰에 설치',install),
