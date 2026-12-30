@@ -83,7 +83,7 @@ function go(key){
 }
 function direct(two){
  const people=two?[mine,other]:[mine]
- const head=two?intro('우리 둘의 궁합','서로 채워 주는 부분과 닮은 점을 살펴보세요. 성별은 표시용이며 궁합 점수는 생년월일시로 계산해요.'):div(title('나는 어떤',h('br'),h('em','','사람일까?')),p('내가 편한 대화 방식과 약속을 잡는 습관을 알아보세요. 91가지 성향도 자세히 볼 수 있어요.'))
+ const head=two?intro('우리 둘의 궁합','서로 채워 주는 부분과 닮은 점을 살펴보세요. 성별은 표시용이며 궁합 점수는 생년월일시로 계산해요.'):div(title('나는 어떤',h('br'),h('em','','사람일까?')),p('내가 편한 대화 방식과 약속을 잡는 습관을 알아보세요. MBTI와 에니어그램, 91가지 성향도 함께 볼 수 있어요.'))
  const formEl=form([two?h('div','two',people.map((a,i)=>card(sub(i?'상대방':'나'),birth(a,'p'+i)))):birth(mine,'',false),rangeHelp()],two?'두 사람 궁합 보기':'내 성향 확인하기',()=>compare(people,()=>direct(two)))
  const content=div(head,formEl,bar(btn('가상 예시로 보기',()=>compare(two?[sample(13),sample(26)]:[sample(13)],()=>direct(two))),flat(two?'회원 동의로 보기 →':'두 사람 궁합 →',()=>go(two?'member':'duo'))),small('직접 입력한 정보는 자동 저장하지 않아요. 저장을 선택하면 이 브라우저에만 남습니다. 다른 분의 정보는 허락받은 범위에서만 사용하세요.'))
  show(two?content:h('div','landing',content,garden()))
@@ -176,6 +176,29 @@ function solarNote(r,names){
  return tags.length?small('절기 적용 기준 (한국 표준시) · '+tags.join(' / ')):null
 }
 $('#guide').before(Object.assign(btn('저장함',saved),{id:'shelf'}))
+function typeProfile(list){
+ const pct=v=>v==null?'자료 부족':Number(v.toFixed(1))+'%'
+ const axes=['EI','SN','TF','JP'].map((key,j)=>{
+  const t=list[5+j],values=t.items.map(x=>x.a)
+  const i=values.includes(null)||values[0]===values[1]?-1:values[0]>values[1]?0:1
+  return {key,t,values,i,letter:key[i]||'?',close:t.style==='middle'}
+ })
+ const entries=list[2].items.map(({a},i)=>({i,a,name:['원칙을 지키는 사람','도움을 주는 사람','목표를 이루는 사람','개성을 표현하는 사람','깊이 탐구하는 사람','미리 준비하는 사람','새로움을 즐기는 사람','앞장서는 사람','의견을 조율하는 사람'][i]}))
+ const ordered=entries.filter(x=>x.a!=null).sort((x,y)=>y.a-x.a)
+ const high=ordered.filter(x=>x.a===ordered[0].a)
+ const top=high.length===1?high[0]:null
+ const type=axes.map(x=>x.letter).join('')
+ const en=top?(top.i+1)+'번':high.length?'공동 1위':'자료 부족'
+ const text=top?top.name:high.length?high.map(x=>x.i+1+'번').join(' · '):'유형을 고르기 어려워요'
+ const letters=axes.map(({t,i})=>i<0?'중간':t.items[i].label).join(' · ')
+ const mb=h('details','more',h('summary','','MBTI 네 가지 기준 보기'),p('두 모습 중 비중이 큰 쪽을 글자로 표시해요. 같거나 계산이 어려우면 ?로 남겨요.'),
+ axes.map(({key,t,values,i,close},j)=>div(h('div','line',b(t.name),small(close?'양쪽이 비슷해요':i<0?'자료 부족':key[i])),small(t.items.map((x,k)=>key[k]+' '+x.label+' '+pct(x.a)).join('  /  ')),p(easy[5+j][i<0||close?2:i]))))
+ const enne=h('details','more',h('summary','','에니어그램 9가지 유형 보기'),p('아홉 가지 중 비중이 가장 큰 유형을 먼저 보여요. 비중이 비슷하면 두 설명을 함께 읽어 보세요.'),
+ ordered.map(({i,a,name})=>div(h('div','line',b((i+1)+'번 · '+name),small(pct(a))),p(easy[2][i]))))
+ return h('section','types',hd('두 가지로 보는 내 성향'),small('생년월일로 풀이한 참고용 유형이에요. 정식 설문 결과와 다를 수 있어요.'),
+ h('div','typetiles',div(small('MBTI'),sub(type),small(letters)),div(small('에니어그램'),sub(en),small(text))),
+ top&&list[2].style==='middle'&&small('2순위인 '+(ordered[1].i+1)+'번과 차이가 작아요.'),mb,enne)
+}
 function everyday(r,a,prev,save){
  const list=r.traits
  const selectSide=i=>{const t=list[i];if(t.style==='hold')return -1
@@ -217,7 +240,7 @@ function everyday(r,a,prev,save){
  const energy=h('details','more',h('summary','','내 다섯 기운 보기'),p('나무, 불, 흙, 쇠, 물을 내 기준선과 비교한 값이에요. 어느 쪽이든 좋고 나쁨을 뜻하지 않아요.'),bar(['나무','불','흙','쇠','물'].map((x,i)=>pill(x+' · '+(r.signs[i]>0?'강함':r.signs[i]<0?'약함':'기준')))))
  show(h('div','compact personal',reportTools(r,[a],prev,save),headline,explain,
  r.unknown&&note('출생 시각이 없어 12가지 대표 시각의 평균으로 봤어요.'),solarNote(r,[a]),
- hd('일상에서 어떤 모습일까요?'),visible.map(story),focus,detailed,energy,small('생일에 따른 전통 해석을 일상에 빗댄 참고 자료예요. 심리 검사를 대신할 수 없어요.'),bar(primary('두 사람 궁합 보기',()=>go('duo')),btn(save==='saved'?'저장함으로':save?'다시 입력':'돌아가기',prev))))
+ typeProfile(list),hd('일상에서 어떤 모습일까요?'),visible.map(story),focus,detailed,energy,small('생일에 따른 전통 해석을 일상에 빗댄 참고 자료예요. 심리 검사를 대신할 수 없어요.'),bar(primary('두 사람 궁합 보기',()=>go('duo')),btn(save==='saved'?'저장함으로':save?'다시 입력':'돌아가기',prev))))
 }
 
 const sharedScenes={
