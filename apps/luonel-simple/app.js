@@ -38,7 +38,7 @@ async function api(op,d={}){
  if(out.error||!r.ok)throw Error(out.error||'요청을 확인하세요.')
  return out
 }
-function show(...c){close();main.replaceChildren(...c.flat().filter(Boolean));window.scrollTo(0,0);main.focus({preventScroll:true})}
+function show(...c){unmount();unmount=()=>{};close();main.replaceChildren(...c.flat().filter(Boolean));window.scrollTo(0,0);main.focus({preventScroll:true})}
 const pages={self:'나의 성향',duo:'두 사람',find:'100점 찾기',group:'여럿 비교',member:'페어 · QR'}
 const tabs=()=>{$('nav').replaceChildren(...Object.entries(pages).map(([key,t])=>{const v=btn(t,()=>go(key),key===page?'on':'');if(key===page)v.setAttribute('aria-current','page');return v}))}
 const empty=()=>({date:'',time:'',calendar:'양력',name:''})
@@ -75,6 +75,7 @@ const whole=x=>x==null?'보류':x<100&&x>99||x>0&&x<1?fmt(x):Math.round(x)+'점'
 const stat=(label,value,detail)=>h('div','stat',small(label),h('div','score',value),small(detail))
 const intro=(t,desc)=>div(title(t),p(desc))
 function go(key){
+ if(key==='party')return party()
  page=key;tabs()
  if(key==='self'||key==='duo')return direct(key==='duo')
  if(key==='find')return finder()
@@ -175,6 +176,7 @@ function solarNote(r,names){
  const tags=[r.solar].flat().map((k,i)=>k&&({before:'절기가 바뀌기 전',after:'절기가 바뀐 뒤',both:'시각을 몰라 절기가 바뀌기 전과 후 모두'})[k]?names[i]+' · '+({before:'절기가 바뀌기 전',after:'절기가 바뀐 뒤',both:'시각을 몰라 절기가 바뀌기 전과 후 모두'})[k]:null).filter(Boolean)
  return tags.length?small('절기 적용 기준 (한국 표준시) · '+tags.join(' / ')):null
 }
+$('#guide').before(Object.assign(btn('파티',party),{id:'partyBtn'}))
 $('#guide').before(Object.assign(btn('저장함',saved),{id:'shelf'}))
 function typeProfile(list){
  const pct=v=>v==null?'자료 부족':Number(v.toFixed(1))+'%'
@@ -362,9 +364,145 @@ function ranks(scores,list,prev,open,pick='all',limit=30,stored=false){
   if(limit<rows.length)results.append(btn('30개 더 보기',()=>{limit+=30;paint()}))
  }
  input(choose).onchange=e=>{pick=e.target.value;limit=30;paint()}
- paint();show(h('div','block',tools,intro('궁합 순위',list.length+'명 · '+scores.length+'쌍을 비교했어요. 이름을 선택하면 그 사람과 잘 맞는 상대를 1위부터 볼 수 있어요.'),choose,status,small('점수를 누르면 두 사람의 해설을 볼 수 있어요. 같은 상대가 여러 사람의 1위가 될 수 있어요. 시각이 없으면 대표 시각의 평균을 사용해요.'),results))
+ paint();show(h('div','block',tools,intro('궁합 순위',list.length+'명 · '+scores.length+'쌍을 비교했어요. 이름을 선택하면 그 사람과 잘 맞는 상대를 1위부터 볼 수 있어요.'),open!==paired&&prizeBar(scores,list),choose,status,small('점수를 누르면 두 사람의 해설을 볼 수 있어요. 같은 상대가 여러 사람의 1위가 될 수 있어요. 시각이 없으면 대표 시각의 평균을 사용해요.'),results))
 }
-function help(){modal('이용 안내',p('나의 성향은 한 명, 두 사람은 나와 상대의 생년월일시를 직접 입력합니다. 여럿 비교에서 인원과 그룹을 정할 수 있어요.'),rangeHelp(),p('채움지수는 서로 부족한 방향을 얼마나 채우는지 봅니다. 성향 점수는 닮은 정도입니다. 연애 성공 확률이나 건강 진단이 아닙니다.'),p('홈 화면에 추가하려면 iPhone Safari의 공유 메뉴 또는 Android Chrome의 설치 메뉴를 사용하세요.'),btn('확인',close))}
+const programs=[
+ ['오늘의 한 문장',4,'요즘 나를 가장 잘 설명하는 한 문장은 뭔가요?','내 성향 첫 문장을 읽고 내 말로 바꿔요. 실제 나와 달라도 좋아요.','채팅에 한 줄씩 적고 신호에 맞춰 전송해요. 마음이 가는 문장에 반응을 남겨요.','옆 사람과 30초씩 소개한 뒤 상대의 문장에서 기억나는 단어 하나를 돌려줘요.','자기소개를 생략하거나 별칭만 말해도 괜찮다고 안내하세요.'],
+ ['쉬는 날의 선택',5,'금요일 밤, 친구와 통화할까요? 혼자 산책할까요?','MBTI의 대화와 휴식을 읽고 오늘 실제로 하고 싶은 쪽을 골라요.','통화는 숫자 1, 산책은 2, 둘 다라면 3을 채팅에 남기고 다른 선택을 한 사람의 이유를 들어요.','손가락으로 동시에 답하고 선택이 다른 분과 1분씩 쉬는 방법을 나눠요.','결과와 선택이 달라진 순간에 어떤 일이 있었는지 물어보세요.'],
+ ['아홉 가지 마음',6,'여행을 갈 때 내가 가장 먼저 챙기는 것은?','에니어그램 아홉 설명 중 마음에 드는 말 하나를 고르고 여행에서 있었던 일로 소개해요.','소회의실 세 명이 돌아가며 설명해요. 나머지 두 명은 그 사람에게 맡기고 싶은 일을 제안해요.','세 명이 한 팀이 되어 길 찾기, 식당 예약, 사진 찍기 등 서로 잘할 것 같은 일을 나눠요.','유형 번호를 맞히게 하지 말고 기억에 남는 이야기를 하나씩 들어 보세요.'],
+ ['취향 공통점 세 개',6,'둘 다 좋아하지만 처음엔 몰랐던 것은 뭘까요?','서로 동의한 두 사람이 관계 해설을 열기 전에 먹을 것, 음악, 쉬는 장소에서 공통점을 하나씩 찾아요.','둘씩 소회의실에서 세 단어를 함께 적고 가장 뜻밖이었던 하나만 채팅으로 소개해요.','짝과 종이를 반으로 접어 각자 적은 뒤 펼쳐요. 겹치지 않으면 서로 영업하고 싶은 취향 하나를 골라요.','세 개가 안 나와도 괜찮아요. 점수와 실제 공통점이 달랐는지 둘만 이야기하세요.'],
+ ['비 오는 토요일',7,'공원에서 만나기로 했는데 비가 오면 어떻게 할까요?','두 사람 해설에서 약속이나 계획 변경을 읽고 둘 다 편한 대안을 하나 만들어요.','소회의실에서 각자 장소를 제안하고 합의한 시간과 장소를 한 문장으로 남겨요.','서로 다른 계획을 30초씩 말한 다음 종이에 최종 약속 한 줄을 적어요.','상대 제안 중 어떤 부분을 반영했는지 말하게 하고 마무리하세요.'],
+ ['서로 채우는 역할',6,'둘이 작은 저녁 모임을 연다면 무엇을 맡고 싶나요?','두 사람의 채움 방향을 보고 실제로 자신 있는 일과 도움받고 싶은 일을 하나씩 말해요.','둘이 번갈아 채팅에 준비할 일 하나와 부탁할 일 하나를 쓰고 역할을 나눠요.','메뉴와 초대 방법을 의논하고 각자 맡고 싶은 일을 한 가지씩 정해요.','점수가 낮거나 역할이 겹쳐도 대화를 이어 가세요. 맡고 싶은 이유에 집중합니다.'],
+ ['두 번의 첫 대화',8,'다음 주에 한 가지를 새로 배운다면 무엇을 고를까요?','상위 3명 모임이라면 각자만 결과를 봐요. 서로 대화에 동의한 분과 두 번, 3분씩 만나요.','진행자가 소회의실을 두 번 배정해요. 1분은 방 이동, 마지막 1분은 기억에 남은 질문을 적어요.','마주 앉은 두 줄 중 한 줄만 한 칸씩 이동해요. 홀수면 한 조만 세 명으로 대화해요.','개인별 순위는 중복될 수 있어요. 순위를 공개하거나 상대를 지정하지 마세요.'],
+ ['고마운 마음 한 장',4,'오늘 내 이야기를 편하게 들어 준 분이 있나요?','상호 동의 모임에서 둘 다 선물에 동의하면 연결된 상대에게 감사 카드를 보낼 수 있어요.','개인 화면에서 카드와 포인트를 고르고 확인해요. 받은 분은 새로고침으로 확인해요.','각자 휴대폰으로 보내고 감사했던 순간을 직접 한마디 전해요.','한 사람에게 한 번, 0점 카드도 가능합니다. 보내지 않아도 되고 받은 수를 비교하지 마세요.'],
+ ['행운의 한 자리',4,'당첨된다면 다음 대화 주제로 무엇을 고를까요?','관리자 모임에서 추첨에 동의한 사람 중 한 명을 뽑아요. 직접 비교에서는 참여를 허락한 명단만 쓰세요.','진행자만 추첨을 누르고 당첨자가 원하면 별칭을 읽어요. 당첨자가 다음 질문을 골라요.','당첨자가 좋아하는 계절이나 음식을 주제로 정해요. 테이블마다 한 명씩 답해요.','QR 관리자 추첨은 같은 참가자의 중복 당첨을 제외합니다. 당첨자가 원치 않으면 발표를 건너뛰세요.'],
+ ['오늘의 베스트 커플',5,'오늘 서로에게서 새로 발견한 점은 뭔가요?','시상에 동의한 사람들의 조합 중 서로 채움이 가장 높은 두 사람을 확인해요. 같은 최고점이면 공동 수상이에요.','두 사람에게 먼저 따로 의사를 묻고 모두 원할 때만 별칭을 소개해요. 각자 상대에게 질문 하나를 남겨요.','발표에 동의한 두 사람에게 서로의 좋은 점 한 가지를 말할 기회를 드려요. 사진은 따로 허락을 받아요.','점수는 둘을 소개할 계기예요. 공개를 원하지 않으면 전체 박수로 마치세요.']
+]
+const giftNames={flower:'🌹 장미 한 송이',coffee:'☕ 커피 한 잔',star:'⭐ 반짝이는 별'}
+const giftOpt='연결된 상대와 감사 카드 및 무료 모임 포인트를 주고받습니다. 모임이 끝나면 소멸하며 현금이나 상품으로 바꿀 수 없어요.'
+const prizeOpt='추첨과 베스트 커플 후보에 참여합니다. 관리자가 당첨·시상 결과를 확인하고, 별칭 발표 전에는 따로 허락을 구합니다.'
+function giftPanel(x,me){
+ if(!x.ok)return
+ if(!x.gift)return small('선물은 내 정보 공개 설정에서 두 사람 모두 선물을 허용하면 열려요.')
+ const {sent,received}=x.gift
+ const info=v=>giftNames[v.card]+' · '+v.amount+'P'
+ function sendGift(){
+  const opts=[0,5,10,20].filter(n=>n<=me.balance).map(n=>[String(n),n?n+'P':'카드만 보내기'])
+  modal(x.name+' 님에게 선물',form([select('card','감사 카드',Object.entries(giftNames),'flower'),select('amount','함께 보낼 포인트',opts,'0'),small('보유 '+me.balance+'P · 같은 상대에게 한 번만 보낼 수 있어요. 카드는 그림 선물이며 실제 상품은 제공되지 않아요.')],'보낼 내용 확인',v=>ask('이대로 선물할까요?',x.name+' 님에게 '+info(v)+'를 보냅니다. 보낸 뒤에는 취소할 수 없어요.',async()=>{await change('gift',{target:x.id,card:v.card,amount:Number(v.amount)});tell('마음을 전했어요.')})))
+ }
+ return div(received&&note('받은 선물 · '+info(received)),sent?small('보낸 선물 · '+info(sent)):btn('카드 · 포인트 선물하기',sendGift))
+}
+function announce(pairs,value){
+ modal('오늘의 베스트 커플',hd('서로 채움 '+fmt(value)),pairs.map(pair=>p(pair.join(' × '))),small('최고점이 같으면 모두 표시해요. 두 사람에게 허락을 받은 뒤 별칭만 소개하세요.'),btn('확인',close))
+}
+function prizeBar(scores,list){
+ const won=new Set()
+ const admin=!scores
+ async function draw(){
+  if(admin){
+   const r=await api('draw')
+   if(!r.winner)throw Error('모임을 다시 확인해 주세요.')
+   await members()
+   return celebrate(r.winner,r.left)
+  }
+  const allowed=list.filter(x=>!won.has(x))
+  if(!allowed.length)throw Error('모두 한 번씩 당첨됐어요.')
+  let k
+  do{k=crypto.getRandomValues(new Uint32Array(1))[0]}while(k>=Math.floor(4294967296/allowed.length)*allowed.length)
+  const pick=allowed[k%allowed.length];won.add(pick)
+  celebrate(pick.name||'참가자 '+(list.indexOf(pick)+1),allowed.length-1)
+ }
+ function celebrate(name,left){modal('행운의 주인공',h('div','winner',name),p('남은 추첨 대상 '+left+'명'),btn('확인',close))}
+ async function best(){
+  if(admin){const {pairs,value}=await api('champions');if(!pairs)throw Error('모임을 다시 확인해 주세요.');return announce(pairs,value)}
+  if(scores[0]?.mutual==null)throw Error('시상 가능한 조합이 없어요.')
+  const label=i=>list[i].name||'참가자 '+(i+1)
+  announce(scores.filter(r=>r.mutual===scores[0].mutual).map(x=>[label(x.i),label(x.j)]),scores[0].mutual)
+ }
+ const act=(t,f)=>btn(t,()=>ask(t,admin?'시상에 동의한 분만 대상으로 해요. 추첨은 한 번 뽑으면 당첨자로 기록돼요.':'직접 입력한 모든 참가자가 추첨과 시상에 동의했나요? 추첨은 이 순위 화면을 벗어나면 초기화돼요.',f))
+ return div(bar(act('행운 추첨',draw),act('베스트 커플',best),btn('파티 진행',party)),admin&&small('추첨과 시상에 동의한 참가자만 포함해요. 이번 모임의 당첨자는 다시 뽑히지 않아요.'))
+}
+const introSlides=[
+ ['루오넬 페어 매칭 파티','나를 소개하고 서로를 알아보는 시간','진행자용 가이드와 10가지 대화 프로그램','화상 모임에서는 이 발표 화면만 공유하세요. 개인 화면 공유는 끄세요.','큰 화면에는 이 발표 자료만 띄우고 참가자 명단은 진행자 기기로 확인하세요.','프로그램은 모두 선택입니다. 불편한 질문은 언제든 건너뛸 수 있다고 먼저 말하세요.'],
+ ['오늘은 무엇을 해 볼까요?','추천 순서 · 40분','입장과 동의 5분, 오늘의 한 문장 4분, 쉬는 날의 선택 5분, 비 오는 토요일 7분, 두 번의 첫 대화 8분, 감사 카드 4분, 마무리 7분','상호 동의 모임을 열고 소회의실 이동을 준비하세요.','마주 보는 두 줄과 자유롭게 쉴 자리를 마련하세요.','시상 중심 행사라면 관리자 모임을 이용하고 감사 카드 대신 행운 추첨을 진행하세요.'],
+ ['모임을 만들고 초대해요','페어 · QR에서 제목과 정원, 비교 방식을 정해요.','2~40명이 가입 없이 참여해요. 사진과 연락처는 선택입니다. 만 19세 이상만 참여해요.','모임 링크 복사를 눌러 초대한 사람에게만 전하세요.','모임 QR을 참가자에게만 보여 주세요. 휴대폰 카메라로 스캔하면 열려요.','초대 주소는 공개 게시하지 마세요. 접수 중단을 누르면 기존 링크가 만료됩니다.'],
+ ['누가 어떤 결과를 볼까요?','모임을 만들기 전에 공개 범위를 고르세요.','관리자 전용은 전체 순위와 추첨, 시상에 적합해요. 상위 1명 또는 3명 방식은 각자 자기 결과만 봐요.','상호 동의 방식에서는 요청과 수락 후에 두 사람의 해설을 봐요.','선물을 주고받으려면 상호 동의 방식으로 만드세요.','관리자 모임에서 참가자에게 전체 명단을 보여 주지 마세요. 서로 다른 모임 방식은 동시에 쓸 수 없습니다.'],
+ ['내 성향부터 살펴봐요','나의 성향에서 생년월일 8자리와 태어난 시각을 입력해요.','양력·음력·윤달을 구분해요. 시각을 모르면 12개 대표 시각의 평균을 참고해요. QR 참가자는 내 성향 보기를 누르세요.','개인 결과에서 나와 닮은 문장 한 줄만 골라요.','내 결과는 내 휴대폰에서만 열고 원하는 만큼만 소개해요.','한국 출생 기준, 01:00~22:59를 지원합니다. 양력 2월 29일은 제외됩니다.'],
+ ['내 해석을 읽는 방법','첫 문장을 읽고 내 경험과 비교해 보세요.','이 해석이 나온 이유를 누르면 두 모습의 비중을 볼 수 있어요. MBTI 네 기준과 에니어그램 아홉 유형도 펼쳐 보세요.','내가 느끼는 모습과 다른 부분이 있으면 한 가지 적어 보세요.','같은 유형도 다르게 행동한 순간을 옆 사람과 나눠요.','출생 정보를 이용한 해석입니다. 정식 성격 검사나 관계의 성공 확률로 소개하지 마세요.'],
+ ['두 사람의 점수는 어떻게 볼까요?','채움은 서로 보완하는 정도, 성향은 닮은 정도예요.','예를 들어 가상 인물 도윤과 서연의 채움은 71.85점, 성향은 63.19점입니다. 방향별로 내가 받는 부분과 주는 부분도 봅니다.','서로 동의한 두 사람이 각자 화면에서 해설을 읽으세요.','약속과 대화에서 서로 조율하고 싶은 부분 한 가지만 골라요.','점수를 발표하거나 상대의 출생 정보를 대신 공개하지 마세요. 성별로 점수를 가감하지 않습니다.'],
+ ['나와 맞는 생일을 찾아요','100점 찾기에서 내 출생 시각과 원하는 연도 범위를 입력해요.','서로, 내가 받는 채움, 상대가 받는 채움 중 하나를 골라 100점, 90점, 80점을 찾아요. 일치하는 생일이 없으면 최고점을 따로 보여 줍니다.','검색 결과는 가상의 생일과 대표 시각이에요. 실제 회원 명단과 구분하세요.','모임 참여자 일치 확인은 같은 모임에서 동의한 분이 있는지만 알려 줘요.','회원 일치 확인에는 모임에 제출한 내 출생 정보가 사용됩니다. 검색 결과로 다른 사람을 특정하지 마세요.'],
+ ['여럿이 만나면 누구와 비교할까요?','10명이 전부 비교하면 45쌍, 다섯 명씩 두 그룹이면 25쌍이에요.','모든 조합은 한 쌍을 한 번만 세요. A와 B는 다른 그룹하고만 비교해요. 남녀 간 조합도 고를 수 있어요.','여럿 비교에서 가상 10명으로 순위 보기를 먼저 연습하세요.','참가자별 1위를 모아 보거나 이름을 골라 개인별 순위를 봐요.','같은 상대가 여러 명의 1위일 수 있어요. 대화 상대 배정은 서로의 의사를 확인하세요.'],
+ ['감사 카드와 포인트','상호 동의 모임에서 연결된 두 사람이 모두 선물을 허용하면 열려요.','시작할 때 각자 30P를 받아요. 카드만 보내거나 5·10·20P를 담아 상대 한 명에게 한 번 선물할 수 있어요.','받은 분은 페어 · QR에서 새로고침을 눌러요.','내 정보 공개 설정에서 언제든 선물을 끌 수 있어요.','모임 전용 무료 포인트입니다. 실제 상품이나 현금으로 바꿀 수 없고 모임 종료 시 사라집니다.']
+]
+const closingSlide=['마음에 남은 한마디','오늘 대화에서 기억에 남은 말이 있나요?','직접 입력한 결과는 결과 저장을 누르면 같은 브라우저의 저장함에서 다시 열거나 삭제할 수 있어요. QR 모임은 최대 24시간 유지됩니다.','개인 채팅으로 감사 인사를 전하고 원할 때만 연결을 이어 가세요.','상대에게 먼저 물어본 뒤에만 연락처를 나누세요.','동의 철회 · 나가기를 안내하고 행사를 마칠 때 진행자가 모임 종료를 눌러 주세요.']
+let venue='offline',unmount=()=>{}
+function party(){
+ page='party';tabs()
+ const online=venue==='online'
+ const view=h('div','party',intro('매칭 파티','두 사람이 처음 만난 순간부터 마무리까지, 오늘 모임에 어울리는 활동을 골라 보세요.'),
+ bar(primary('PT 가이드 보기',()=>present(0)),btn('QR 모임 열기',()=>go('member')),btn('여럿 비교 시작',()=>go('group'))),
+ note('추첨과 베스트 커플은 관리자 모임이나 직접 비교에서, 카드와 포인트는 상호 동의 모임에서 이용해요.'),
+ bar(...[['offline','오프라인'],['online','온라인']].map(([v,t])=>btn(t,()=>{venue=v;party()},venue===v?'primary':''))),
+ hd('파티 프로그램 10가지'),
+ programs.map(([name,min,q,intro,on,off,memo],i)=>h('details','activity',h('summary','',name,h('span','',min+'분')),sub(q),p(intro),small(online?'온라인 진행':'오프라인 진행'),p(online?on:off),small(memo),bar(primary('진행 화면 열기',()=>present(i+introSlides.length))))),
+ bar(btn('직접 명단 추첨',lottery),btn('발표 처음부터',()=>present(0))))
+ show(view)
+}
+function lottery(){
+ const area=Object.assign(h('textarea'),{rows:6,maxLength:900,placeholder:'별칭을 한 줄에 하나씩 입력하세요.'})
+ modal('직접 명단 추첨',p('동의받은 별칭만 넣으세요. 생년월일 없이 최대 40명까지 뽑을 수 있어요.'),area,primary('추첨 시작',()=>{
+  const pool=area.value.split(/\n/).map(s=>s.trim()).filter(Boolean)
+  if(!pool.length||pool.length>40||pool.some(s=>s.length>18)||new Set(pool).size!==pool.length)throw Error('서로 다른 별칭을 18자 이내로 입력하세요.')
+  const done=[]
+  function next(){
+   let k
+   do{k=crypto.getRandomValues(new Uint32Array(1))[0]}while(k>=Math.floor(4294967296/pool.length)*pool.length)
+   done.unshift(pool.splice(k%pool.length,1)[0])
+   modal('행운의 주인공',h('div','winner',done[0]),p('당첨 순서 · '+[...done].reverse().join(' · ')),small('현재 추첨에서 중복 없이 뽑아요. 창을 닫으면 기록이 사라져요.'),bar(pool.length>0&&primary('다음 추첨 · '+pool.length+'명 남음',next),btn('끝내기',close)))
+  }
+  next()
+ }))
+}
+function present(at){
+ const deck=[...introSlides,...programs,closingSlide]
+ const stage=h('section','stage')
+ show(stage)
+ let interval,until=0,left=0,started=false
+ const cleanup=()=>{clearInterval(interval);window.removeEventListener('keydown',onKey);if(document.fullscreenElement===stage)document.exitFullscreen().catch(()=>{})}
+ unmount=cleanup
+ function full(){if(document.fullscreenElement)return document.exitFullscreen();if(stage.requestFullscreen)return stage.requestFullscreen();tell('이 기기에서는 가로 화면으로 돌려 보세요.')}
+ function key(i){at=Math.min(deck.length-1,Math.max(0,i));draw()}
+ function onKey(e){
+  if(dialog.open||e.altKey||e.metaKey||e.ctrlKey)return
+  if(e.target.matches('button,select')&&[' ','Enter','ArrowDown','ArrowUp'].includes(e.key))return
+  if(e.target.matches('select'))return
+  const f={ArrowRight:()=>key(at+1),' ':()=>key(at+1),ArrowLeft:()=>key(at-1),Escape:party,f:full,s:()=>modal('진행자 메모',p(deck[at][6]),btn('확인',close))}[e.key]
+  if(typeof f==='function'&&['ArrowRight','ArrowLeft',' ','Escape','f','s'].includes(e.key)){e.preventDefault();f()}
+ }
+ window.addEventListener('keydown',onKey)
+ function draw(){
+  clearInterval(interval);started=false
+  const [name,min,q,desc,on,off,memo]=typeof deck[at][1]==='number'?deck[at]:[deck[at][0],0,...deck[at].slice(1)]
+  const online=venue==='online'
+  const choose=select('slide','',deck.map((x,i)=>[String(i),(i+1)+' / '+deck.length+' · '+x[0]]),at)
+  input(choose).setAttribute('aria-label','슬라이드 이동')
+  input(choose).onchange=e=>key(+e.target.value)
+  const clock=btn('',toggle),reset=()=>{clearInterval(interval);started=false;left=min*60;render()}
+  function render(){clock.textContent=(started?'일시정지 ':left===0?'다시 시작 ':left===min*60?'시작 ':'계속 ')+String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0')}
+  function tickClock(){left=Math.max(0,Math.ceil((until-Date.now())/1000));if(left===0){clearInterval(interval);started=false}render()}
+  function toggle(){if(started){tickClock();clearInterval(interval);started=false;render();return}if(!left)left=min*60;until=Date.now()+left*1000;started=true;render();interval=setInterval(tickClock,300)}
+  reset()
+  const detail=p(online?on:off),mode=btn(online?'온라인':'오프라인',()=>{venue=venue==='online'?'offline':'online';mode.textContent=venue==='online'?'온라인':'오프라인';detail.textContent=venue==='online'?on:off})
+  const controls=h('div','deckhead',choose,mode,btn('전체 화면',full),btn('나가기',party))
+  const art=pic('./'+['rose','orange','eucalyptus','geranium','lavender','frankincense'][at%6]+'.webp','art')
+  const content=h('article','slide'+(at===0?' cover':at===deck.length-1?' closing':min&&at%2?' reverse':at===8||at===6?' metric':''),div(title(name),sub(q),p(desc),detail),at===8||at===6?h('div','figures',at===8?[sub('10명'),b('45쌍'),small('모든 조합'),b('25쌍'),small('A 5명 × B 5명')]:[sub('도윤 × 서연'),b('71.85'),small('서로 채움'),b('63.19'),small('성향 매칭')]):art)
+  stage.replaceChildren(controls,content,h('div','deckfoot',btn('이전',()=>key(at-1)),btn('진행 메모',()=>modal('진행자 메모',p(memo),btn('확인',close))),min>0&&clock,min>0&&flat('초기화',reset),primary(at===deck.length-1?'마치기':'다음',()=>at===deck.length-1?party():key(at+1))))
+  stage.scrollTop=0
+ }
+ draw()
+}
+
+function help(){modal('이용 안내',bar(primary('PT 가이드 보기',()=>present(0)),btn('파티 프로그램 10가지',party)),p('나의 성향은 한 명, 두 사람은 나와 상대의 생년월일시를 직접 입력합니다. 여럿 비교에서 인원과 그룹을 정할 수 있어요.'),rangeHelp(),p('채움지수는 서로 부족한 방향을 얼마나 채우는지 봅니다. 성향 점수는 닮은 정도입니다. 연애 성공 확률이나 건강 진단이 아닙니다.'),p('홈 화면에 추가하려면 iPhone Safari의 공유 메뉴 또는 Android Chrome의 설치 메뉴를 사용하세요.'),btn('확인',close))}
 $('#guide').onclick=help;$('#logo').onclick=()=>go('self')
 $('#clear').onclick=()=>{mine=empty();other=empty();roster=[];go('self');tell('입력란을 비웠어요. 저장한 결과는 저장함에서, 모임 기록은 페어에서 지워 주세요.')}
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{})
@@ -377,7 +515,7 @@ function newEvent(){
  const mode=select('kind','결과 공개 방식',Object.entries(modes),'admin')
  const info=note('관리자가 전체 순위와 관계 해설을 확인해요. 참가자에게 다른 사람의 정보는 보이지 않아요.')
  input(mode).onchange=e=>info.textContent=e.target.value==='admin'?'관리자만 전체 순위와 제출 정보를 확인해요.':e.target.value==='member'?'공개에 동의한 참여자끼리 요청하고 수락하면 서로의 궁합과 해설을 볼 수 있어요.':'개설자를 포함해 누구도 전체 순위를 볼 수 없어요. 참가자마다 본인의 상위 결과만 보여요.'
- base(intro('QR로 모임 시작하기','회원 가입 없이 만들 수 있어요. 참가자는 휴대폰으로 QR을 스캔합니다.'),
+ base(intro('QR로 모임 시작하기','추첨과 시상은 관리자 방식, 포인트 선물은 서로 동의한 두 사람 방식에서 이용해요. 회원 가입 없이 만들 수 있어요. 참가자는 휴대폰으로 QR을 스캔합니다.'),
  form([field('title','모임 제목','',{required:true,maxLength:32,placeholder:'예시 · 토요일 독서 모임'}),h('div','cols',capacity,scope),combinationHelp(capacity,scope),small('실제 비교 수는 참여 인원과 그룹 구성에 따라 달라져요.'),mode,info,
  tick('ok','만 19세 이상입니다. 참여자의 동의 범위 안에서만 이용하고, 24시간 안에 모임이 종료되는 것을 확인했습니다.',true)],'모임 QR 만들기',d=>change('organize',{...d,limit:+d.limit,bySex:d.groups==='sex',groups:d.groups==='split'||d.groups==='sex'})),
  p('이미 초대받으셨나요? 휴대폰 카메라로 주최자의 QR을 찍거나 받은 초대 링크를 여세요.'),btn('직접 입력으로 비교',()=>go('group')))
@@ -424,15 +562,15 @@ async function display(s){
   const admin=s.kind==='admin'
   base(introBox,s.paused?note('접수가 중단됐어요.'):codeBlock(s),
    !admin&&!s.paused&&s.count<s.limit&&primary('나도 참여하기',()=>join(s.url.split('#join=')[1])),
-   admin&&small('참가자가 동의하고 제출하면 자동으로 명단에 추가됩니다. 새로고침해 확인하세요.'),
-   admin&&bar(primary('전체 순위와 해설 보기',async()=>{const v=await api('rank');ranks(v.scores,v.list,members,paired)})),
+   admin&&prizeBar(),admin&&small('참가자가 동의하고 제출하면 자동으로 명단에 추가됩니다. 새로고침해 확인하세요.'),
+   admin&&s.list.some(x=>x.won)&&note('추첨 당첨 · '+s.list.filter(x=>x.won&&x.awards).map(x=>x.name).join(' · ')),admin&&bar(primary('전체 순위와 해설 보기',async()=>{const v=await api('rank');ranks(v.scores,v.list,members,paired)})),
    admin?s.list.map(x=>panel(row(mini(x),btn('제외',()=>ask(x.name+' 님을 제외할까요?','관련 기록을 삭제합니다.',()=>change('remove',{target:x.id})))),x.raw&&p([x.raw.calendar,x.raw.date,x.raw.time||'시간 미상'].join(' · ')),contact(x))):note('이 방식에서는 개설자도 참가 명단과 전체 순위를 볼 수 없습니다. 각자 자기 기기로 결과를 확인하세요.'),
    bar(btn(s.paused?'다시 받기':'접수 중단',()=>ask('접수 방식을 바꿀까요?','기존 QR과 대기 신청은 만료됩니다.',()=>change('pause'))),endBtn()))
   return
  }
  const me=s.me
  const actions=bar(primary('내 성향 보기',async()=>{const v=await api('self');result(v.report,[sexLabel(me,'나')],members)}),btn('내 정보 공개 설정',()=>settings(s)),s.kind==='member'&&btn(me.push?'알림 끄기':'요청 알림 받기',()=>pushSetup(me.push)),leaveBtn())
- const panelTitle=div(introBox,hd(me.name+' 님'),actions)
+ const panelTitle=div(introBox,hd(me.name+' 님'),s.kind==='member'&&me.gifts&&note('내 모임 포인트 · '+me.balance+'P',small('모임 종료 시 사라져요. 새로고침으로 선물을 확인하세요.')),actions)
  const foot=s.url&&div(h('details','',h('summary','','모임 QR 다시 보기'),codeBlock(s)),endBtn())
  if(s.kind==='admin')return base(panelTitle,note('제출했습니다. 다른 사람과의 순위는 관리자만 볼 수 있어요.'))
  if(!me.show)return base(panelTitle,note('소개가 비공개입니다. 공개 설정에서 매칭에 참여할 수 있어요.'),foot)
@@ -442,7 +580,7 @@ async function display(s){
    list.length?list.map((x,i)=>panel(row(pill((i+1)+'위'),mini(x)),h('div','score',fmt(x.score.mutual)),small('성향 '+fmt(x.score.similar)+(x.score.range?' · 시각 미상 참고값':'')),contact(x),bar(btn('관계 해설 보기',()=>paired(null,x))))):note('다른 참여자를 기다리고 있어요. 잠시 뒤 새로고침해 주세요.'),foot)
  }
  base(panelTitle,hd('루오넬 페어'),small('요청을 보낸 뒤 상대가 수락하면 서로의 해설과 공개한 정보를 확인할 수 있습니다.'),
-  s.list.length?s.list.map(x=>panel(mini(x),x.ok&&contact(x),x.incoming&&!x.ok&&p('매칭 요청이 왔습니다.'),bar(x.ok?primary('우리 궁합 보기',()=>paired(null,x)):x.out?pill('응답 대기'):primary(x.incoming?'동의하고 보기':'매칭 요청',()=>ask('두 사람의 정보를 공유할까요?','상대방도 동의하면 궁합과 성향 해설을 공유합니다. 알림을 허용한 상대에게 알림이 갑니다.',()=>change('accept',{target:x.id,confirm:true}))),x.out&&btn(x.ok?'연결 끊기':'요청 취소',()=>change('cancel',{target:x.id})),!x.ok&&btn('거절 · 숨기기',()=>change('decline',{target:x.id}))))):note('아직 공개한 참여자가 없어요.'),foot)
+  s.list.length?s.list.map(x=>panel(mini(x),x.ok&&contact(x),giftPanel(x,me),x.incoming&&!x.ok&&p('매칭 요청이 왔습니다.'),bar(x.ok?primary('우리 궁합 보기',()=>paired(null,x)):x.out?pill('응답 대기'):primary(x.incoming?'동의하고 보기':'매칭 요청',()=>ask('두 사람의 정보를 공유할까요?','상대방도 동의하면 궁합과 성향 해설을 공유합니다. 알림을 허용한 상대에게 알림이 갑니다.',()=>change('accept',{target:x.id,confirm:true}))),x.out&&btn(x.ok?'연결 끊기':'요청 취소',()=>change('cancel',{target:x.id})),!x.ok&&btn('거절 · 숨기기',()=>change('decline',{target:x.id}))))):note('아직 공개한 참여자가 없어요.'),foot)
 }
 
 
@@ -451,6 +589,7 @@ function settings(s){
  modal('공개와 동의 관리',form([s.kind!=='admin'&&tick('show','같은 모임에서 별칭과 사진을 공개하고 매칭에 참여합니다.',false,me.show),
  s.kind!=='admin'&&tick('contact','매칭된 상대도 연락처 공개를 선택하면 내 연락처를 보여 줍니다.',false,me.contact),
  s.kind!=='admin'&&tick('listed','다른 참여자의 검색 조건과 일치할 때 내 이름 없이 일치 여부만 알립니다.',false,me.listed),
+ s.kind==='member'&&tick('gifts',giftOpt,false,me.gifts),s.kind==='admin'&&tick('awards',prizeOpt,false,me.awards),
  tick('erase','저장한 사진, 연락처, 공개한 출생 원문을 삭제합니다.'),small('전체 기록을 지우려면 동의 철회 · 나가기를 선택하세요.')],'설정 저장',d=>change('visibility',d)),leaveBtn())
 }
 async function resize(file){
@@ -481,12 +620,13 @@ async function join(token){
  form([field('alias','내 이름 또는 별칭','',{required:true,maxLength:18}),s.groups&&!s.bySex&&select('team','내 그룹',['A','B'],'A'),birth(a,'',false,false,!!s.bySex),rangeHelp(),optional,
  note('루오넬은 모임의 진단과 매칭을 위해 출생 정보로 만든 계산값과 제공한 정보를 '+until(s.until)+'까지 저장합니다. 동의를 거절하면 모임에 참여하지 않습니다. 페어 메뉴에서 언제든 내 기록을 삭제할 수 있어요.'),
  tick('adult','본인 정보이며 만 19세 이상입니다.',true),tick('ok','위 목적과 보관 기간 및 결과 제공 범위를 읽고 참여에 동의합니다.',true),
+ admin&&tick('awards',prizeOpt),s.kind==='member'&&tick('gifts',giftOpt),
  admin?tick('raw','관리자에게 생년월일시 원문도 제공합니다. 선택 사항입니다.'):tick('show','이 모임의 매칭을 위해 별칭과 사진, 위 범위의 결과를 공개합니다.',limited(s.kind)),
  !admin&&tick('contact','상대도 공개하면 매칭 결과에 내 연락처와 주소를 함께 보여 줍니다.'),
  !admin&&tick('listed','내 이름을 표시하지 않고 다른 참여자의 점수 조건과 일치하는지 알려 줍니다.')],
  '동의하고 참여하기',async d=>{
   const {alias,phone,email,insta,address,team,adult,ok,show,contact,raw,listed}=d
-  await change('submit',{room,ticket,name:alias,sex:a.sex||'',team,phone,email,insta,address,adult,ok,show,contact,raw,listed,kind:s.kind,permission:'pair-1',birth:data(a),photo:await resize(d.image)})
+  await change('submit',{room,ticket,gifts:d.gifts,awards:d.awards,name:alias,sex:a.sex||'',team,phone,email,insta,address,adult,ok,show,contact,raw,listed,kind:s.kind,permission:'pair-1',birth:data(a),photo:await resize(d.image)})
  }),flat('돌아가기',members))
 }
 async function existCheck(d){
@@ -512,6 +652,8 @@ async function route(){
  if(/^join=[a-f0-9]{32}\.[a-f0-9]{32}$/.test(hash)){
   try{return await join(hash.slice(5))}catch(e){return base(hd('참여를 확인해 주세요.'),p(e.message),btn('내 모임 보기',members))}
  }
+ if(hash==='pt')return present(0)
+ if(hash==='party')return party()
  await go(Object.hasOwn(pages,hash)?hash:'self')
 }
 navigator.serviceWorker?.addEventListener('message',run(()=>go('member')))
