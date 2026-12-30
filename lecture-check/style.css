@@ -1,0 +1,127 @@
+*{box-sizing:border-box}
+.pilot-link{flex-wrap:wrap;justify-content:space-between;margin:16px 0;padding:16px 20px;background:#fff;border:1px solid var(--edge);border-radius:16px}.pilot-link h2{margin:0}
+[hidden]{display:none!important}
+:root{font:16px/1.6 Pretendard,"Malgun Gothic",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere;color-scheme:light}
+body{--ink:#153b34;--paper:#f7f5ef;--accent:#e1f1a8;--edge:#ccd6cf;--muted:#4b605a;margin:0;background:var(--paper);color:var(--ink)}
+body.teacher{--ink:#282721;--paper:#f8f2eb;--accent:#ffd6b2;--edge:#ded2c7;--muted:#625649}
+body.office{--ink:#18304c;--paper:#eaf0f6;--accent:#e2ebf8;--edge:#bdcada;--muted:#485c73}
+.wrap{width:min(1080px,92%);margin-inline:auto}
+.teacher .wrap{max-width:590px}
+.office .wrap{max-width:800px}
+header{background:#fff;border-bottom:1px solid var(--edge)}
+header div.wrap,.brand,.line,.hero,#stats,#manage,.check,#links section{display:flex;align-items:center;gap:12px}
+header div.wrap{min-height:68px}.brand{font-weight:850;font-size:22px;letter-spacing:-.05em;gap:7px;margin-right:auto}
+.brand svg{width:30px}#role,.muted,small,footer{font-size:14px;color:var(--muted)}
+button,select,input,textarea,a{font:inherit;font-size:16px;font-weight:500;color:var(--ink);background:white;min-height:46px;min-width:0;max-width:100%;padding:9px 12px;border:1px solid #8b9794;border-radius:8px}
+button,select,summary,a{cursor:pointer}button,a{font-weight:700;background:var(--ink);color:#fff;text-decoration:none;border-color:transparent;display:inline-flex;align-items:center;justify-content:center}
+button:disabled{opacity:.45;cursor:default}
+button:hover:not(:disabled),a:hover{filter:brightness(1.18)}
+.plain,.outline{background:transparent;color:var(--ink);font-size:14px}
+.plain{text-decoration:underline;text-underline-offset:4px}.outline{border:1px solid #8b9794}
+.plain:hover:not(:disabled),.outline:hover:not(:disabled){background:#0001}
+.busy button{pointer-events:none;opacity:.7}
+:focus-visible{outline:3px solid #b65821;outline-offset:3px}
+h1,h2,h3{margin:0;letter-spacing:-.05em;line-height:1.32}
+h1{font-size:clamp(28px,3.2vw,38px)}h2{font-size:24px}h3{font-size:21px}
+p{margin:8px 0 12px}main{padding-top:28px}
+.line,.hero{justify-content:space-between}
+.hero{background:var(--ink);color:#fff;padding:28px 34px;border-radius:18px}
+.hero p{margin-bottom:3px}.hero small,.hero #stats b{color:var(--accent)}
+#stats{gap:30px}#stats div{display:grid;font-size:15px}#stats b{font-size:28px;letter-spacing:-.04em}
+.pair,#inbox{margin-top:30px}
+#links{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0}
+#links section{background:#fff;padding:18px 20px 18px 10px;border-radius:16px;gap:12px;min-width:0}
+#links section.teacherLink{border-top:5px solid #edb789}
+#links section.officeLink{border-top:5px solid #254c73}
+#links img,.linked{width:44%;max-width:212px;flex:none;display:block}
+.linked{text-align:center;color:#215b39;font-size:22px}
+#links h3{font-size:24px}
+#links p{font-size:15px;color:var(--muted)}
+#links button,#links a{margin:2px 6px 2px 0;font-size:14px}
+#links .plain{display:block;padding:4px 0}
+#networkHint{color:var(--muted)}
+#manage{margin:24px 0;justify-content:flex-end}
+.empty,.record,#editor{border-radius:16px;background:white;margin:14px 0;padding:24px}
+.empty{text-align:center;padding:44px 12px;color:var(--muted)}.record{border:1px solid var(--edge)}
+.record h3{font-size:23px;margin-top:6px}.record>p{color:var(--muted)}
+.record .line{margin-bottom:9px}
+.badge{display:inline-block;border-radius:6px;padding:5px 11px;font-size:14px}
+.pending{color:#734400;background:#fff0c9}.returned{color:#8a2a0e;background:#ffe1d8}.approved{color:#164e35;background:#d6f0de}
+.formal{text-align:center;padding:24px 0 16px;border-bottom:3px double var(--ink)}
+.formal h1{font-family:Batang,serif;letter-spacing:.15em}
+.office main{padding:16px 34px 24px;background:white;margin-top:26px;box-shadow:0 4px 24px #122a3f0d}
+.office .record{border-radius:0}.office input,.office button,.office textarea{border-radius:4px}
+.office .empty{background:var(--paper)}
+.schedule>div{display:grid;grid-template-columns:1fr 1fr .9fr .5fr;gap:6px;border-top:1px solid var(--edge);padding:12px 10px;font-variant-numeric:tabular-nums;font-size:15px}
+.schedule>div:nth-child(odd){background:var(--paper)}
+.schedule span:last-child{text-align:right}
+.sum{display:block;font-size:19px;text-align:right;margin-top:12px}
+.timeline p{font-size:14px;margin:6px 0;color:var(--muted)}
+details{margin:10px 0}summary{padding:12px 0;min-height:46px;font-weight:bold}
+.decision{border-top:1px solid var(--edge);margin-top:10px;padding-top:6px}
+.decision textarea{resize:vertical;display:block;width:100%;margin-top:6px}
+.decision button.return{margin-top:10px}
+.teacher .hero{background:var(--accent);color:var(--ink);padding:22px}
+.teacher h1{font-size:29px}.teacher .hero p{font-size:15px}
+.teacher h2{font-size:21px}
+.fields,.times{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0 22px}
+label{font-size:14px;font-weight:bold;display:block}input{width:100%;display:block;margin-top:4px}
+.times label:first-child{grid-column:1/-1}
+.times{align-items:end}
+.slot{border-top:1px solid var(--edge);margin:0}
+.slot:first-child{margin-top:14px}
+.slot summary{letter-spacing:-.04em;font-variant-numeric:tabular-nums;padding:15px 0}
+.slot[open] summary{color:#843905}
+.check{font-size:15px;min-height:52px;margin:12px 0;gap:10px;cursor:pointer}
+.check input{width:22px;min-height:22px;height:22px;flex:none;margin:0;accent-color:var(--ink)}
+.primary{width:100%;min-height:52px}
+#notice,#reason,.reason,.signed{padding:14px;border-radius:9px}
+#notice{margin-top:16px}
+.error,#reason,.record .reason{background:#fff0d6;color:#7e3605}
+.success,.record .signed{background:#ddf3e3;color:#174e32}
+footer{margin-top:30px;padding:20px 0 36px;border-top:1px solid var(--edge)}
+#indicator{font-weight:bold}
+@media(max-width:980px){
+#links section{flex-direction:column;text-align:center;padding:14px}
+#links img,.linked{width:205px;max-width:100%}
+#links .plain{margin:auto}#stats{gap:16px}#stats b{font-size:22px}
+}
+@media(max-width:700px){
+header div.wrap{min-height:60px;gap:6px}.brand{font-size:18px;gap:5px}.brand svg{width:24px}#role{font-size:13px}#sync{padding:4px;font-size:13px}
+main{padding-top:16px}h2{font-size:21px}h3{font-size:18px}
+.hero{padding:20px;align-items:flex-start;flex-direction:column}#stats{width:100%;justify-content:space-between}
+.teacher .hero{flex-direction:row;padding:18px;align-items:center}.teacher h1{font-size:25px}.teacher .hero button{font-size:14px;padding-inline:10px}
+#links{grid-template-columns:1fr}
+.pair .line{align-items:stretch;flex-direction:column}
+.empty,.record,#editor{padding:16px}
+.slot summary{font-size:14px}
+.schedule>div{grid-template-columns:1fr 1fr;gap:4px;font-size:14px}
+.schedule span:nth-child(even){text-align:right}
+.office main{padding:8px 12px 14px;margin-top:12px;width:96%}.formal h1{font-size:25px}
+.office .record{padding:14px}.line{gap:5px}
+input{padding:7px}.fields,.times{gap:9px}
+}
+
+#gate{padding-top:60px;max-width:620px}
+#gate p{margin-top:16px}
+#notice{position:relative;z-index:1}
+.share{margin:10px 0 16px;padding:16px 0 4px;border-block:1px solid var(--edge)}
+.share p{font-size:14px;margin-top:0}
+.share .yellow{background:#fee500;color:#211e14;font-weight:800;width:100%}
+.share .outline{margin-top:8px;width:100%}
+.share textarea{display:block;width:100%;font-size:14px;margin-top:10px}
+.share .tools{display:flex;justify-content:space-between;gap:6px}
+.cancelled{background:#eee;color:#555}
+.teacher #teachHint{max-width:330px}.teacher #compose{flex-shrink:0}
+.decision .primary{margin-bottom:8px}
+.office .record .line{margin-bottom:16px}
+.office .record .sum{margin-top:14px}
+#gate h1{font-size:28px}
+@page{size:A4;margin:18mm}
+@media print{
+body{background:white;color:black}
+header,footer,#notice,#inbox>.line,main>section:not(#inbox),.record:not(.printing),.record button,.record details{display:none!important}
+main.wrap,.office main,#inbox,.record{width:100%;max-width:none;padding:0;margin:0;box-shadow:none;border:0}
+.printing:before{content:"강의 확인 내역 · 테스트용";display:block;text-align:center;font-size:23pt;margin:14mm 0}
+body:after{content:"강사사인 · 시연용 · 제출 불가";position:fixed;bottom:0;font-size:11pt}
+}
