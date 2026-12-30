@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-30T06:13:27.955Z",
-  "commit": "2ebf1f57b3f9affdeb1deac358a913453138c68c",
-  "fileCount": 2718,
+  "generatedAt": "2026-12-30T06:26:59.622Z",
+  "commit": "5ab2f452592de421c01fe95163c4882e47b9f1be",
+  "fileCount": 2733,
   "files": [
     {
       "path": ".githooks/pre-commit",
@@ -1074,6 +1074,66 @@
     {
       "path": "apps/luonel-pair/sw.js",
       "size": 816
+    },
+    {
+      "path": "apps/luonel-simple/app.js",
+      "size": 17072
+    },
+    {
+      "path": "apps/luonel-simple/app.webmanifest",
+      "size": 319
+    },
+    {
+      "path": "apps/luonel-simple/eucalyptus.webp",
+      "size": 8364
+    },
+    {
+      "path": "apps/luonel-simple/font-license.txt",
+      "size": 4710
+    },
+    {
+      "path": "apps/luonel-simple/frankincense.webp",
+      "size": 25312
+    },
+    {
+      "path": "apps/luonel-simple/geranium.webp",
+      "size": 18730
+    },
+    {
+      "path": "apps/luonel-simple/index.html",
+      "size": 1419
+    },
+    {
+      "path": "apps/luonel-simple/lavender.webp",
+      "size": 14066
+    },
+    {
+      "path": "apps/luonel-simple/mark.png",
+      "size": 23654
+    },
+    {
+      "path": "apps/luonel-simple/mark512.png",
+      "size": 158729
+    },
+    {
+      "path": "apps/luonel-simple/orange.webp",
+      "size": 9914
+    },
+    {
+      "path": "apps/luonel-simple/pretendard.woff2",
+      "size": 2057688
+    },
+    {
+      "path": "apps/luonel-simple/rose.webp",
+      "size": 17190
+    },
+    {
+      "path": "apps/luonel-simple/style.css",
+      "size": 8011
+    },
+    {
+      "path": "apps/luonel-simple/sw.js",
+      "size": 727
     },
     {
       "path": "apps/pure-sasang/index.html",
