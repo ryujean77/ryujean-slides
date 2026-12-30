@@ -268,6 +268,53 @@ function card(r){
   return item
 }
 
+// The key is supplied with the verifier, never read from the selected file.
+const trustedKeys={1:'MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE1AD+a3yFXrRnSJw8KCCdYeO+dFmc2uMKcusAJTRZnEXlW3B/UVBQ0YmW5EMJDwIK5517cmKdNKuEuPcGV1hKhQ=='};
+const unpack=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function readSeal(file){
+  if(!file||file.size>16000000)throw Error('강사사인에서 저장한 16MB 이하의 PDF를 선택해 주세요.');
+  const head=new TextDecoder().decode(await file.slice(0,32768).arrayBuffer());
+  const encoded=head.match(/^%PDF-1\.4\n%EduSeal-v1\n((?:%[A-Za-z0-9+/=.]{1,100}\n)+)%EndSeal\n/);
+  if(!encoded)throw Error('이 파일에서 발급 기록을 찾지 못했어요. 이전 버전이나 다시 인쇄한 PDF는 대조할 수 없어요.');
+  const chunks=encoded[1].replace(/[%\n]/g,'').split('.');
+  if(chunks.length!==2)throw Error('발급 기록을 읽을 수 없어요.');
+  if(!globalThis.crypto?.subtle)throw Error('이 브라우저에서는 확인할 수 없어요. 기본 브라우저에서 다시 열어 주세요.');
+  try{
+    const [bytes,sig]=chunks.map(unpack);
+    const key=await crypto.subtle.importKey('spki',unpack(trustedKeys[1]),{name:'ECDSA',namedCurve:'P-256'},false,['verify']);
+    if(!await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},key,sig,bytes))throw Error();
+    const value=JSON.parse(new TextDecoder().decode(bytes));
+    if(value.type!=='EduSeal.trial.v1'||value.method!=='link')throw Error();
+    return value
+  }catch{throw Error('기록 서명이 일치하지 않아요. 발급 당시 저장한 파일을 다시 선택하세요.')}
+}
+function archiveView(gate){
+  const element=(tag,txt)=>{const node=document.createElement(tag);node.textContent=txt;return node};
+  const input=document.createElement('input');
+  input.type='file';input.accept='.pdf,application/pdf';input.id='pdf';
+  const label=element('label','보관한 확인서 PDF 선택');label.htmlFor=input.id;
+  const report=element('article','');report.setAttribute('aria-live','polite');
+  gate.replaceChildren(element('h1','보관한 확인서 대조'),element('p','30일이 지나도 발급 당시의 기록을 읽을 수 있어요. 파일은 이 기기에서만 열어요.'),label,input,report,
+    element('p','발급 당시 기록만 대조합니다. PDF 전체의 변경 여부, 확인자의 신원·기관 권한, 현재 취소 여부는 확인하지 않습니다.'));
+  input.onchange=async()=>{
+    const file=input.files[0];if(!file)return;
+    report.replaceChildren(element('p','기록을 확인하고 있어요.'));input.disabled=true;
+    try{
+      const r=await readSeal(file),d=r.data;
+      report.replaceChildren(element('h2','발급 기록의 서명이 일치해요'),
+        element('strong','시연용 · 링크 확인 · 기관 권한 미인증'),
+        element('p','아래 항목을 PDF에 보이는 내용과 직접 비교해 주세요.'),
+        element('h3',d.course),element('p',d.org+' · '+d.teacher+' · '+d.place));
+      for(const x of d.rows)report.append(element('p',x.date+'　'+x.start+' – '+x.end+'　휴게 '+x.pause+'분'));
+      report.append(element('p','총 '+d.total+'분 · '+r.version+'판'),
+        element('p',r.unit+' · '+r.duty+' · '+r.alias),
+        element('p',r.stamp.slice(0,19).replace('T',' ')+' 확인 (한국 시간)'),
+        element('small','기록 ID '+r.serial))
+    }catch(e){report.replaceChildren(element('strong',e.message))}
+    finally{input.disabled=false}
+  }
+}
+
 // Device-local PDF. Mobile system fonts handle Korean without a remote font request.
 function mobilePDF(kind,r,history,plan,intro){
   const d=r.data,canvas=document.createElement('canvas');
@@ -309,7 +356,7 @@ function mobilePDF(kind,r,history,plan,intro){
   const title=t=>{space(140);text(t,25,true,blue,6)};
   start();title('강사');text(d.teacher,37,true);
   const schedule=a=>a.rows.map(x=>x.date+'   '+x.start+' – '+x.end+'   휴게 '+x.pause+'분').join('\n');
-  let url='';
+  let url='',linkTop=0,linkPage=0;
   if(kind==='강사이력서'){
     if(intro){title('소개');text(intro)}
     title('확인한 강의   ·   '+history.length+'건   /   최근 강의순');
@@ -326,13 +373,17 @@ function mobilePDF(kind,r,history,plan,intro){
     title('기관과 장소');text(d.org+'   ·   '+d.place);
     title('일정    /    총 '+d.total+'분');text(schedule(d));
     title('확인 기록   ·   '+r.version+'판');
-    text(stamp(r.events.at(-1).stamp)+' (한국 시간)   ·   '+(r.witness?r.witness.unit+' / '+r.witness.duty:'확인자 정보 없음'));
+    text(stamp(r.events.at(-1).stamp)+' (한국 시간)   ·   '+(r.witness?[r.witness.unit,r.witness.duty,r.witness.alias].join(' / '):'확인자 정보 없음'));
     if(r.lookup){
       space(220);
-      title('확인번호   ·   아래 번호를 누르면 원기록이 열립니다');
-      text(r.lookup,32,true,blue);
+      title('온라인 확인번호   ·   기한 내 번호를 눌러 조회하세요');
+      linkTop=y;linkPage=images.length;text(r.lookup,32,true,blue);
       text(expiry(r.purge)+'까지 대조 가능   ·   링크 소지자에게만 공유하세요.',24,false,gray);
       url=verifyURL(r.lookup)
+    }
+    if(r.seal){
+      space(170);title('장기 보관   ·   강사사인 발급 기록 포함');
+      text('기한 후에도 강사사인에서 ‘보관한 확인서 대조’를 열어 이 PDF를 선택하세요. 원본 파일을 보관하세요. 다시 인쇄하면 기록이 사라질 수 있습니다.',24,false,gray)
     }
   }
   save();canvas.width=canvas.height=1;
@@ -342,12 +393,17 @@ function mobilePDF(kind,r,history,plan,intro){
   function put(s){const b=typeof s==='string'?bytes.encode(s):s;chunks.push(b);length+=b.length}
   function object(n,s){offsets[n]=length;put(n+' 0 obj\n'+s+'\nendobj\n')}
   put('%PDF-1.4\n');
+  if(kind==='강의확인서'&&r.seal){
+    put('%EduSeal-v1\n');
+    for(const row of r.seal.match(/.{1,96}/g))put('%'+row+'\n');
+    put('%EndSeal\n')
+  }
   object(1,'<< /Type /Catalog /Pages 2 0 R >>');
   object(2,'<< /Type /Pages /Count '+images.length+' /Kids ['+images.map((_,i)=>(3+i*3)+' 0 R').join(' ')+'] >>');
   images.forEach((im,i)=>{
     const n=3+i*3;
-    const box=Math.round(842-(y-35)*842/1754);
-    const link=url&&i===images.length-1?' /Annots [<< /Type /Annot /Subtype /Link /Rect [40 '+box+' 545 '+(box+70)+'] /Border [0 0 0] /A << /S /URI /URI ('+url+') >> >>]':'';
+    const box=Math.round(842-(linkTop+12)*842/1754);
+    const link=url&&i===linkPage?' /Annots [<< /Type /Annot /Subtype /Link /Rect [40 '+box+' 545 '+(box+30)+'] /Border [0 0 0] /A << /S /URI /URI ('+url+') >> >>]':'';
     object(n,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Im '+(n+1)+' 0 R >> >> /Contents '+(n+2)+' 0 R'+link+' >>');
     offsets[n+1]=length;
     put((n+1)+' 0 obj\n<< /Type /XObject /Subtype /Image /Width 1240 /Height 1754 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+im.length+' >>\nstream\n');
@@ -359,7 +415,8 @@ function mobilePDF(kind,r,history,plan,intro){
   put('xref\n0 '+offsets.length+'\n0000000000 65535 f \n');
   for(const n of offsets.slice(1))put(String(n).padStart(10,'0')+' 00000 n \n');
   put('trailer\n<< /Size '+offsets.length+' /Root 1 0 R >>\nstartxref\n'+at+'\n%%EOF\n');
-  return new File(chunks,[kind,'시연용.pdf'].join('_'),{type:'application/pdf'})
+  const suffix=kind==='강의확인서'?'_'+d.rows[0].date+'_'+r.id+'-'+r.version:'';
+  return new File(chunks,kind+suffix+'_시연용.pdf',{type:'application/pdf'})
 }
 
 const publicURL=()=>location.origin+location.pathname+'?mobile=1';
@@ -384,7 +441,7 @@ function decision(r){
   const selects=[options('부서',['교육팀','운영팀','행정팀']),options('역할',['현장 담당자','운영 책임자','기관 결재 담당']),options('시연용 이름',['담당자 A','담당자 B','담당자 C'])];
   const input=el('input');input.type='checkbox';
   const label=el('label','','check');label.append(input,el('span','대조를 위해 예시 소속·역할·이름과 확인 시각을 기록하는 데 동의해요.'));
-  section.append(...selects,label,el('small','요청 발급 후 30일 보관해요. 확인번호를 받은 사람은 기관·강의명·일정·부서·역할·확인 시각과 판을 볼 수 있어요. 동의하지 않으면 발급하지 않고 창을 닫을 수 있어요.'));
+  section.append(...selects,label,el('small','서버에는 요청 발급 후 30일간 보관해요. 번호로 기관·수업 내역·부서·역할·확인 시각·판을 조회할 수 있어요. 양쪽이 저장하는 PDF에는 예시 이름까지 포함한 발급 기록이 남아 만료 후에도 대조할 수 있어요. 동의하지 않으면 창을 닫으세요.'));
   node.prepend(section);
   const values=()=>selects.map(x=>x.querySelector('select').value);
   node.onchange=()=>approve.disabled=!(check.checked&&input.checked&&values().every(Boolean));
@@ -392,7 +449,7 @@ function decision(r){
   approve.onclick=()=>{
     if(approve.disabled)return;
     const [unit,duty,alias]=values();
-    submit({...base,action:'approve',confirmed:check.checked,witness:{unit,duty,alias,consent:input.checked}},'발급 완료')
+    submit({...base,action:'approve',confirmed:check.checked,witness:{unit,duty,alias,consent:input.checked,archive:true}},'발급 완료')
   };
   reason.oninput=()=>reason.setCustomValidity('');
   node.querySelector('.return').onclick=()=>{
@@ -410,6 +467,7 @@ function teacherHome(){
     shelf.append(btn('받은 확인서','outline',()=>{$('#filter').value='approved';render()}),
       btn('전체 보기','plain',()=>{$('#filter').value='';render()}),anchor('확인번호 대조',verifyURL('verify'),'plain'));
     $('#teacher .hero').after(shelf);
+    $('#teacher').append(anchor('보관한 확인서 대조',verifyURL('archive'),'archiveLink'));
     if(phone)$('#teacher').append(el('p','이 브라우저에서만 내역이 열려요. 이 주소를 즐겨찾기하세요. 비공개 모드나 사이트 데이터 삭제 시 접근할 수 없어요.','remember'))
   }
 }
@@ -435,12 +493,25 @@ function verifyScreen(code){
     finally{run.disabled=false}
   });
   gate.append(label,run,out);
+  gate.append(anchor('기한이 지났나요? 보관한 확인서 대조',verifyURL('archive'),'archiveLink'));
   if(code!=='verify'){field.value=code;run.click()}
 }
-function fileTools(files){
+function fileTools(files,archive=false){
   const box=el('div','','fileTools'),report=el('p');report.setAttribute('role','status');
   const subject='[강사사인 시연용] '+files.map(f=>f.name.split('_')[0]).join(' · ');
   const message='안녕하세요. 요청하신 시연용 서류를 첨부합니다. 공식 제출용으로 사용할 수 없습니다.';
+  if(archive){
+    const drive=btn('Google Drive에 보관하기','primary',async()=>{
+      try{
+        if(!navigator.share||!navigator.canShare?.({files}))throw Error();
+        await navigator.share({files});
+        report.textContent='Drive에서 계정과 폴더를 선택하고 파일이 저장됐는지 확인하세요.'
+      }catch(e){
+        report.textContent=e.name==='AbortError'?'공유를 취소했어요.':'아래 PDF 저장 버튼으로 파일을 받은 다음 Drive 앱의 + 메뉴에서 업로드하세요.'
+      }
+    });
+    box.append(drive,el('p','공유 목록에서 Drive를 선택하세요. 보이지 않으면 PDF를 저장하고 Drive 앱에서 올려 주세요. 내 계정에 비공개로 보관하세요.'))
+  }
   const share=btn('PDF 공유 · 메일로 보내기','primary',async()=>{
     try{
       if(!navigator.share||!navigator.canShare?.({files}))throw Error();
@@ -473,10 +544,12 @@ function issuedPanel(r,teacher){
   const make=btn('강의확인서 PDF 받기','primary',()=>{
     try{
       const file=mobilePDF(proofName,r,[],{},'');
-      actionsArea.replaceChildren(fileTools([file]));make.hidden=true
+      actionsArea.replaceChildren(fileTools([file],true));make.hidden=true
     }catch{actionsArea.textContent='PDF 생성에 실패했어요. 기본 브라우저에서 다시 시도해 주세요.'}
   });
   box.append(make,actionsArea);
+  box.append(el('p',r.seal?'30일 후에도 PDF 속 발급 기록을 대조할 수 있어요. 지금 원본을 저장해 주세요.':'기존 양식 · 장기 대조용 기록은 포함되지 않아요.','remember'));
+  if(r.seal)box.append(anchor('보관한 확인서 대조',verifyURL('archive'),'archiveLink'));
   if(r.lookup){
     const details=el('details');details.append(el('summary','확인번호로 기록 대조'),el('p',r.lookup),el('small',expiry(r.purge)+'까지 · 대조 링크는 제출처에만 보내세요.'));
     const open=anchor('기록 보기',verifyURL(r.lookup),'outline');open.target='_blank';open.rel='noreferrer';
@@ -564,11 +637,16 @@ $('#sync').onclick=()=>{announce();refresh(true)};
 window.addEventListener('hashchange',()=>location.reload());
 window.addEventListener('pageshow',e=>{if(e.persisted)refresh(true)});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
-if(window.top===window.self && (fragment==='verify'||/^v[012][a-f0-9]{24}$/.test(fragment))){
+if(window.top===window.self&&fragment==='archive'){
+  done=true;$('#sync').hidden=true;$('#role').textContent='장기 보관';document.body.className='reader';
+  archiveView($('#gate'));
+  $('#gate').append(anchor('확인서 받기',publicURL(),'archiveLink'))
+}else if(window.top===window.self && (fragment==='verify'||/^v[012][a-f0-9]{24}$/.test(fragment))){
   verifyScreen(fragment)
 }else if(window.top!==window.self||!role||!(/^(?:[tgm][01]|g2)[a-f0-9]{48}$/).test(ticket)&&!phone){
   finish('강의확인서 무료 발급','담당자는 카톡으로 받은 링크 전체를 열어 주세요. 강사는 기본 브라우저에서 시작하세요.');
   $('#gate').append(anchor('휴대폰으로 확인서 받기',publicURL(),'primary'),anchor('확인번호 대조',verifyURL('verify'),'plain'));
+  $('#gate').append(anchor('보관한 확인서 대조',verifyURL('archive'),'archiveLink'));
   if(phone)$('#gate').append(el('p','브라우저 저장소를 허용한 다음 다시 열어 주세요.'))
 }else{
   document.body.className=role;

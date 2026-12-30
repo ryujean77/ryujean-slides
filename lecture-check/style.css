@@ -178,5 +178,11 @@ footer{font-size:13px;padding-top:12px;margin-top:16px}
 .reader{--paper:#f1f5fa;--ink:#192535;--blue:#1769df;--muted:#546173}
 .reader .wrap{max-width:570px}.reader .lookup{background:white}
 .reader input{letter-spacing:0;font-size:16px}
+.archiveLink{background:#e4efff;color:#145ab9;display:flex;min-height:45px;border-radius:12px;font-size:15px;margin-block:10px}
+#gate article:not(:empty){background:white;border:1px solid #d5e3f8;border-radius:17px;margin:14px 0;padding:20px}
+#gate article h2{font-size:21px;color:#1769df;margin-bottom:12px}
+#gate label[for=pdf]{color:#1a5cab;font-size:17px;margin-block:24px 8px}
+#gate input[type=file]{font-size:14px;border:1px solid #c6d9ee;background:white}
+.fileTools button{overflow-wrap:anywhere;white-space:normal}
 @media(max-width:460px){.brand{font-size:17px}.brand svg{width:22px}#role{font-size:12px}#sync{padding:0}.issued{padding:12px}.reviewer{padding:13px}}
 }
