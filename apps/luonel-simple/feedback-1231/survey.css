@@ -1,0 +1,30 @@
+@font-face{font-family:Pair;src:url(/pretendard.woff2);font-display:swap}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#fbf7ef;color:#32261c;font:17px/1.52 Pair,sans-serif;word-break:keep-all;overflow-wrap:anywhere;letter-spacing:-.02em}
+main{width:min(100%,680px);margin:auto;padding:0 clamp(16px,4vw,32px) 54px}
+header{display:flex;align-items:center;gap:9px;border-bottom:1px solid #d9cfbd;padding:19px 0;font-weight:700;font-size:16px}
+header img{width:34px}
+a{color:#285544;text-underline-offset:4px}
+header a{margin-left:auto;font-size:15px}
+h1{font-size:clamp(28px,5vw,38px);letter-spacing:-.05em;line-height:1.22;margin:34px 0 12px}
+p{margin:0 0 16px;color:#645648}
+fieldset{border:none;min-width:0;margin:32px 0 0;padding:0}
+legend{font-size:21px;font-weight:750;line-height:1.36;display:block;width:100%;padding:0 0 10px}
+legend span{display:inline-grid;place-items:center;border-radius:50%;width:28px;height:28px;background:#245443;color:white;font-size:17px;margin-right:9px}
+label{display:flex;gap:10px;align-items:start;background:#fffdfa;padding:13px 14px;border-radius:14px;border:1px solid #d8d3c7;margin:7px 0;cursor:pointer;font-weight:600}
+label:has(:checked){background:#e3efe3;border-color:#27604c}
+label:has(:focus-visible){outline:3px solid #ae621b}
+input{font:inherit;accent-color:#245443}
+label input{margin:3px 0 0;width:20px;height:20px;flex:none}
+small{display:block;font-size:15px;color:#5c544a;font-weight:400}
+.extra{border:none;background:none;padding:9px 0 0}
+#memo{width:100%;padding:13px;border:1px solid #a5957e;border-radius:12px}
+aside{border-top:1px solid #d9cfbd;padding:24px 0 8px;margin-top:32px;font-size:16px}
+aside p{margin:8px 0 14px}
+button{font:inherit;font-weight:700;border:none;cursor:pointer;display:block;width:100%;padding:15px;border-radius:28px;color:white;background:#245443;margin:8px 0}
+button:disabled{opacity:.6}
+.quiet{background:none;color:#674938}
+#status{color:#823817;font-weight:600;margin-top:12px}
+#done{text-align:center;padding-top:8vh}
+@media(max-width:360px){header,header a{font-size:14px}body{font-size:16px}legend{font-size:19px}}

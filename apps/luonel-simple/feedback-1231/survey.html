@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><title>루오넬 페어 · 서비스 선호도 설문</title>
+<link rel="icon" href="/mark.png"><link rel="stylesheet" href="/survey.css"><script defer src="/survey.js"></script></head>
+<body><main>
+<header><img src="/mark.png" alt="">루오넬 페어 <a href="/pt4/" target="_blank" rel="noopener">세 서비스 비교 ↗</a></header>
+<div id="entry"><h1>어떤 서비스를 써 보고 싶으세요?</h1>
+<p>서비스를 개선하기 위한 세 가지 질문이에요. 신청이나 결제는 이루어지지 않아요.</p>
+<form autocomplete="off" hidden>
+<fieldset><legend><span>1</span>가장 써 보고 싶은 서비스는 무엇인가요?</legend>
+
+<label><input type="radio" name="choice" value="s" required><span>V2s · 직접 입력과 QR 모임<small>친구와 궁합을 보거나 같은 모임에서 대화하기</small></span></label>
+<label><input type="radio" name="choice" value="e" required><span>V2e · 초대 모임<small>초대받은 성인이 서로 선택하고 동의한 뒤 대화하기</small></span></label>
+<label><input type="radio" name="choice" value="v" required><span>V2 · 가상 체험<small>가상 인물 5명과 궁합을 비교하고 첫인사 연습하기</small></span></label>
+<label><input type="radio" name="choice" value="unsure" required><span>아직 고르기 어려워요</span></label>
+<label><input type="radio" name="choice" value="none" required><span>지금은 쓸 생각이 없어요</span></label>
+</fieldset>
+<fieldset><legend><span>2</span>그렇게 고른 가장 큰 이유는 무엇인가요?</legend>
+
+<label><input type="radio" name="reason" value="self" required><span>내 성향을 알고 싶어요</span></label>
+<label><input type="radio" name="reason" value="together" required><span>가까운 사람과 서로를 더 이해하고 싶어요</span></label>
+<label><input type="radio" name="reason" value="party" required><span>모임에서 말문을 열고 싶어요</span></label>
+<label><input type="radio" name="reason" value="meet" required><span>새로운 사람과 실제로 만나고 싶어요</span></label>
+<label><input type="radio" name="reason" value="consent" required><span>서로 동의해야 연결되는 점이 좋아요</span></label>
+<label><input type="radio" name="reason" value="practice" required><span>실제 만남 전에 부담 없이 연습하고 싶어요</span></label>
+<label><input type="radio" name="reason" value="privacy" required><span>내 정보가 어떻게 쓰일지 걱정돼요</span></label>
+<label><input type="radio" name="reason" value="unclear" required><span>설명이 더 필요하거나 쓸 일이 없어요</span></label>
+<label><input type="radio" name="reason" value="other" required><span>다른 이유가 있어요</span></label>
+<label for="memo" class="extra">이유를 한 줄 더 적어 주세요. (선택)</label><input id="memo" name="memo" maxlength="120" placeholder="이름, 생일, 연락처 없이 120자 이내" autocomplete="off"></fieldset>
+<fieldset><legend><span>3</span>개인 성향 상세 해설 한 번에 얼마까지 내실 의향이 있나요?</legend>
+<p>기본 결과에 내 대화 습관과 상황별 예시를 더한 1인용 해설을 가정해 주세요. 실제 판매 가격은 정해지지 않았어요.</p>
+<label><input type="radio" name="price" value="free" required><span>무료일 때만 이용할래요</span></label>
+<label><input type="radio" name="price" value="low" required><span>1원~4,999원</span></label>
+<label><input type="radio" name="price" value="mid" required><span>5,000원~9,999원</span></label>
+<label><input type="radio" name="price" value="high" required><span>10,000원~19,999원</span></label>
+<label><input type="radio" name="price" value="plus" required><span>20,000원 이상</span></label>
+<label><input type="radio" name="price" value="unsure" required><span>아직 모르겠어요</span></label>
+</fieldset>
+<aside><b>응답은 이렇게 사용해요</b><p>선택한 답과 한 줄 의견, 제출 시각, 응답을 구분하는 임의 번호를 서비스 개선용으로 저장해요. 모임이나 생일 정보와 연결하지 않아요. 제출 후 90일이 지나면 매일 정리할 때 삭제해요.</p>
+<p>이 브라우저에 보관한 번호로 답을 바꾸거나 지울 수 있어요. 브라우저 데이터를 지우면 기존 답을 찾을 수 없어요. 한 줄 의견에는 개인정보를 적지 마세요.</p>
+<label><input required name="consent" type="checkbox"><span>위 내용에 동의하고 설문에 참여합니다.</span></label></aside>
+<button type="submit" id="submit">의견 보내기</button>
+<button type="button" class="quiet" id="cancel" hidden>수정 취소</button></form></div>
+<div id="done" hidden><h1 tabindex="-1">의견을 받았어요.</h1><p>참여해 주셔서 감사합니다. 이 브라우저에서 다시 응답하면 이전 답을 바꿀 수 있어요.</p>
+<button id="edit">다시 답하기</button><button id="remove" class="quiet">내 응답 삭제</button>
+<a href="/pt4/#5">발표 화면으로 돌아가기</a></div>
+<p role="status" id="status">설문을 준비하고 있어요.</p>
+<button hidden id="retry">다시 불러오기</button>
+<noscript>설문에는 자바스크립트가 필요해요.</noscript>
+</main></body></html>
