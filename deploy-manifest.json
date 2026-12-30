@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-29T21:14:04.276Z",
-  "commit": "2f32c39f881dedf1c10eeda54e95d8a7f3204bfc",
-  "fileCount": 2691,
+  "generatedAt": "2026-12-30T03:39:31.371Z",
+  "commit": "9067d537db91ab2cd8890c7a674a12b483c974df",
+  "fileCount": 2718,
   "files": [
     {
       "path": ".githooks/pre-commit",
@@ -966,6 +966,114 @@
     {
       "path": "apps/library-lecture/질문서.docx",
       "size": 37457
+    },
+    {
+      "path": "apps/luonel-pair/favicon.svg",
+      "size": 365
+    },
+    {
+      "path": "apps/luonel-pair/icon-180.png",
+      "size": 4167
+    },
+    {
+      "path": "apps/luonel-pair/icon-192.png",
+      "size": 4484
+    },
+    {
+      "path": "apps/luonel-pair/icon-512.png",
+      "size": 13764
+    },
+    {
+      "path": "apps/luonel-pair/index.html",
+      "size": 1817
+    },
+    {
+      "path": "apps/luonel-pair/look.css",
+      "size": 14220
+    },
+    {
+      "path": "apps/luonel-pair/main.js",
+      "size": 41061
+    },
+    {
+      "path": "apps/luonel-pair/manifest.webmanifest",
+      "size": 923
+    },
+    {
+      "path": "apps/luonel-pair/media/100345.jpg",
+      "size": 103093
+    },
+    {
+      "path": "apps/luonel-pair/media/100345.mp4",
+      "size": 449416
+    },
+    {
+      "path": "apps/luonel-pair/media/34408.jpg",
+      "size": 77938
+    },
+    {
+      "path": "apps/luonel-pair/media/34408.mp4",
+      "size": 537386
+    },
+    {
+      "path": "apps/luonel-pair/media/39966.jpg",
+      "size": 132251
+    },
+    {
+      "path": "apps/luonel-pair/media/40025.jpg",
+      "size": 107174
+    },
+    {
+      "path": "apps/luonel-pair/media/40656.jpg",
+      "size": 210595
+    },
+    {
+      "path": "apps/luonel-pair/media/40656.mp4",
+      "size": 1960249
+    },
+    {
+      "path": "apps/luonel-pair/media/40741.jpg",
+      "size": 53850
+    },
+    {
+      "path": "apps/luonel-pair/media/41862.jpg",
+      "size": 94125
+    },
+    {
+      "path": "apps/luonel-pair/media/43267.jpg",
+      "size": 78768
+    },
+    {
+      "path": "apps/luonel-pair/media/43267.mp4",
+      "size": 779600
+    },
+    {
+      "path": "apps/luonel-pair/media/43270.jpg",
+      "size": 71184
+    },
+    {
+      "path": "apps/luonel-pair/media/43270.mp4",
+      "size": 591501
+    },
+    {
+      "path": "apps/luonel-pair/media/4837.jpg",
+      "size": 79696
+    },
+    {
+      "path": "apps/luonel-pair/media/font-license.txt",
+      "size": 4710
+    },
+    {
+      "path": "apps/luonel-pair/media/pretendard.woff2",
+      "size": 2057688
+    },
+    {
+      "path": "apps/luonel-pair/offline.html",
+      "size": 491
+    },
+    {
+      "path": "apps/luonel-pair/sw.js",
+      "size": 816
     },
     {
       "path": "apps/pure-sasang/index.html",
