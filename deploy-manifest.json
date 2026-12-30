@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-30T20:04:26.522Z",
-  "commit": "b751e0d17fab86cc6aefef542e4f732162bbccac",
-  "fileCount": 2843,
+  "generatedAt": "2026-12-30T20:09:14.835Z",
+  "commit": "a846e039e966fce65c4fb891433091f94e9f9f46",
+  "fileCount": 2852,
   "files": [
     {
       "path": ".githooks/pre-commit",
@@ -1330,6 +1330,42 @@
     {
       "path": "apps/luonel-simple/index.html",
       "size": 1419
+    },
+    {
+      "path": "apps/luonel-simple/intro-1231/app.js",
+      "size": 132130
+    },
+    {
+      "path": "apps/luonel-simple/intro-1231/cinema.css",
+      "size": 9346
+    },
+    {
+      "path": "apps/luonel-simple/intro-1231/glass.webp",
+      "size": 99350
+    },
+    {
+      "path": "apps/luonel-simple/intro-1231/haejin.webp",
+      "size": 62584
+    },
+    {
+      "path": "apps/luonel-simple/intro-1231/index.html",
+      "size": 1736
+    },
+    {
+      "path": "apps/luonel-simple/intro-1231/pt2.html",
+      "size": 33699
+    },
+    {
+      "path": "apps/luonel-simple/intro-1231/pt3.html",
+      "size": 49753
+    },
+    {
+      "path": "apps/luonel-simple/intro-1231/screen-personal.webp",
+      "size": 326292
+    },
+    {
+      "path": "apps/luonel-simple/intro-1231/seonyul.webp",
+      "size": 67536
     },
     {
       "path": "apps/luonel-simple/invite-1231/app.js",
