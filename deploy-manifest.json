@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-30T08:31:31.593Z",
-  "commit": "40cab4181d8c5eafe4b5039213a6461c1f189c40",
-  "fileCount": 2749,
+  "generatedAt": "2026-12-30T10:36:27.820Z",
+  "commit": "b77b0151b1293f96b400921600d780fbece921e3",
+  "fileCount": 2761,
   "files": [
     {
       "path": ".githooks/pre-commit",
@@ -1166,6 +1166,54 @@
     {
       "path": "apps/luonel-simple/pair-icon-1230/sw.js",
       "size": 730
+    },
+    {
+      "path": "apps/luonel-simple/party-1230/app.js",
+      "size": 115296
+    },
+    {
+      "path": "apps/luonel-simple/party-1230/party-camera.jpg",
+      "size": 73606
+    },
+    {
+      "path": "apps/luonel-simple/party-1230/party-cinema.jpg",
+      "size": 77796
+    },
+    {
+      "path": "apps/luonel-simple/party-1230/party-coffee.jpg",
+      "size": 98245
+    },
+    {
+      "path": "apps/luonel-simple/party-1230/party-letter.jpg",
+      "size": 74747
+    },
+    {
+      "path": "apps/luonel-simple/party-1230/party-rain.jpg",
+      "size": 225450
+    },
+    {
+      "path": "apps/luonel-simple/party-1230/party-smile.jpg",
+      "size": 79294
+    },
+    {
+      "path": "apps/luonel-simple/party-1230/party-story.jpg",
+      "size": 215486
+    },
+    {
+      "path": "apps/luonel-simple/party-1230/party-table.webp",
+      "size": 117704
+    },
+    {
+      "path": "apps/luonel-simple/party-1230/party-talk.jpg",
+      "size": 85822
+    },
+    {
+      "path": "apps/luonel-simple/party-1230/party-walk.jpg",
+      "size": 86399
+    },
+    {
+      "path": "apps/luonel-simple/party-1230/style.css",
+      "size": 19041
     },
     {
       "path": "apps/luonel-simple/pretendard.woff2",
