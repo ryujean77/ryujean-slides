@@ -10,8 +10,21 @@ function btn(text,css,onclick){
 }
 const states={pending:'승인 대기',approved:'승인 완료',returned:'수정 요청',cancelled:'요청 취소'};
 const actions={send:'강사 요청',resend:'수정 후 재요청',approve:'기관 승인',return:'기관 수정 요청',cancel:'요청 취소',renew:'링크 재발급'};
-const ticket=location.hash.slice(1);
-const role={t:'teacher',g:'office',m:'admin'}[ticket[0]];
+function mobileKey(){
+  try{
+    const k='lecture-check:phone:1';
+    let t=localStorage.getItem(k);
+    if(!/^t2[a-f0-9]{48}$/.test(t)){
+      t='t2'+Array.from(crypto.getRandomValues(new Uint8Array(24)),n=>n.toString(16).padStart(2,'0')).join('');
+      localStorage.setItem(k,t)
+    }
+    return t
+  }catch{return ''}
+}
+const fragment=location.hash.slice(1);
+const phone=!fragment&&new URLSearchParams(location.search).has('mobile');
+const ticket=phone?mobileKey():fragment;
+const role={t:'teacher',g:'office',m:'admin',v:'reader'}[ticket[0]];
 const form=$('#editor');
 const random=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');
 const duration=m=>(m>=60?Math.floor(m/60)+'시간 ':'')+(m%60?m%60+'분':'');
@@ -28,10 +41,10 @@ function finish(title,detail){
   announce();$('#gate').replaceChildren(el('h1',title),el('p',detail));$('#gate').hidden=false;
   window.scrollTo(0,0)
 }
-async function call(payload){
+async function call(payload,auth=ticket){
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
   try{
-    const response=await fetch(API,{method:'POST',headers:{Authorization:'Bearer '+ticket,'Content-Type':'application/json'},
+    const response=await fetch(API,{method:'POST',headers:{Authorization:'Bearer '+auth,'Content-Type':'application/json'},
       body:JSON.stringify(payload),credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',signal:controller.signal});
     const data=await response.json();
     if(!response.ok)throw Object.assign(new Error(data.error),{status:response.status});
@@ -53,6 +66,10 @@ async function submit(payload,message,after){
     if(role==='office'){
       finish(result.status==='approved'?'강의를 승인했습니다':'수정을 요청했습니다',
         '요청 '+result.id+'번의 처리 결과가 강사 화면에 반영됩니다. 이 링크는 닫혔습니다.');
+      if(result.issued){
+        $('#gate').replaceChildren(el('h1','확인서를 발급했어요'),el('p','강사에게도 같은 기록이 보입니다. 창을 닫기 전에 PDF를 보관하세요.'));
+        $('#gate').append(issuedPanel(result.issued,false))
+      }
       return
     }
     if(after)after();
@@ -92,7 +109,7 @@ async function refresh(force=false){
 }
 function sharing(r){
   const box=el('section','','share');
-  const link=location.origin+location.pathname+'#'+r.ticket;
+  const link=publicURL()+'#'+r.ticket;
   const message='[강사사인] 강의 내역 확인을 부탁드립니다. 가입 없이 승인하거나 수정을 요청하실 수 있습니다.\n'+expiry(r.expires)+'까지 (한국 시간)\n'+link;
   const info=el('p',expired(r)?'기한이 지났습니다. 링크를 재발급하세요.':expiry(r.expires)+'까지 · 이 요청 한 건만 열립니다. 담당자와의 1:1 채팅에 보내세요.');
   box.append(info);
@@ -222,22 +239,6 @@ form.onsubmit=e=>{
     '링크가 준비됐어요. 카톡으로 담당자에게 보내세요.',()=>{closeEditor();$('#filter').value=''})
 };
 
-function decision(r){
-  const node=$('#decision').content.firstElementChild.cloneNode(true);
-  const check=node.querySelector('input'),approve=node.querySelector('.approve'),reason=node.querySelector('textarea');
-  const base={id:r.id,version:r.version};
-  check.onchange=()=>approve.disabled=!check.checked;
-  approve.onclick=()=>{
-    if(check.checked)
-      submit({...base,action:'approve',confirmed:true},'승인 완료 · 강사와 관리자 화면에 반영됩니다.')
-  };
-  reason.oninput=()=>reason.setCustomValidity('');
-  node.querySelector('.return').onclick=()=>{
-    if(!reason.value.trim()){reason.setCustomValidity('강사에게 알릴 수정 내용을 적어 주세요.');reason.reportValidity();return}
-    submit({...base,action:'return',note:reason.value.trim()},'강사에게 수정을 요청했습니다.')
-  };
-  return node
-}
 function card(r){
   const d=r.data;
   const item=el('article','','record');
@@ -262,21 +263,285 @@ function card(r){
   if(role==='teacher' && r.status==='pending')item.insertBefore(sharing(r),list);
   if(role==='teacher'&&r.status==='returned')item.append(btn('수정 후 다시 요청하기','primary',()=>{announce();openEditor(r)}));
   if(role==='office'&&r.status==='pending')item.append(decision(r));
-  if(r.status==='approved'){
-
-    if(role==='teacher')item.append(el('p','이력에 추가됐어요. 30일 안에 본인 PC의 강사 화면을 열면 이력서와 계획서를 보낼 수 있어요.'));
-    item.append(btn('승인 내역 인쇄 / PDF','outline',()=>{
-      item.classList.add('printing');window.print()
-    }))
-  }
+  if(role==='teacher'&&r.status==='approved')item.append(issuedPanel(r,true));
+  if(phone)item.append(btn('기록 삭제','plain erase',()=>{if(confirm('발급본과 대조 링크도 사라져요. 삭제할까요?'))submit({action:'erase',id:r.id,version:r.version,confirmed:true},'기록을 삭제했어요.')}));
   return item
 }
-window.onafterprint=()=>document.querySelectorAll('.printing').forEach(e=>e.classList.remove('printing'));
+
+// Device-local PDF. Mobile system fonts handle Korean without a remote font request.
+function mobilePDF(kind,r,history,plan,intro){
+  const d=r.data,canvas=document.createElement('canvas');
+  canvas.width=1240;canvas.height=1754;
+  const ctx=canvas.getContext('2d'),images=[];
+  const ink='#192535',blue='#1264d6',gray='#536579';
+  const font=(size,bold)=>ctx.font=(bold?'700 ':'400 ')+size+'px -apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif';
+  function line(s,x,y,size,color=ink,bold=false){
+    font(size,bold);ctx.fillStyle=color;ctx.fillText(s,x,y)
+  }
+  let y=0;
+  function start(){
+    ctx.fillStyle='white';ctx.fillRect(0,0,1240,1754);
+    line('강사사인    /    시연용',90,110,27,blue,true);
+    line(today,952,110,26,gray);
+    line(kind,90,220,58,ink,true);
+    ctx.fillStyle='#dae4f1';ctx.fillRect(90,262,1060,2);ctx.fillRect(90,1618,1060,2);
+    line('시연용   ·   신원과 기관 권한을 인증하지 않은 예시입니다. 공식 제출 불가',90,1680,23,gray);
+    line(String(images.length+1),1090,1680,24,gray);y=340
+  }
+  function save(){
+    const b=atob(canvas.toDataURL('image/jpeg',.91).split(',')[1]);
+    images.push(Uint8Array.from(b,c=>c.charCodeAt(0)))
+  }
+  function space(n){if(y+n>1580){save();start()}}
+  function text(value,size=29,bold=false,color=ink,gap=22){
+    for(const para of String(value).split('\n')){
+      let row='';font(size,bold);
+      for(const ch of para){
+        if(ctx.measureText(row+ch).width>1040){
+          space(size+10);line(row,90,y,size,color,bold);y+=size+16;row=''
+        }
+        row+=ch
+      }
+      space(size+10);line(row,90,y,size,color,bold);y+=size+16
+    }
+    y+=gap
+  }
+  const title=t=>{space(140);text(t,25,true,blue,6)};
+  start();title('강사');text(d.teacher,37,true);
+  const schedule=a=>a.rows.map(x=>x.date+'   '+x.start+' – '+x.end+'   휴게 '+x.pause+'분').join('\n');
+  let url='';
+  if(kind==='강사이력서'){
+    if(intro){title('소개');text(intro)}
+    title('확인한 강의   ·   '+history.length+'건   /   최근 강의순');
+    for(const a of history){
+      space(245);
+      text(a.data.course,33,true,ink,4);
+      text(a.data.org+'   ·   '+a.data.rows.length+'회   ·   총 '+a.data.total+'분',27,false,gray,2);
+      text(schedule(a.data),25,false,gray,27)
+    }
+  }else if(kind==='강의계획서'){
+    for(const [key,name] of planLabels){title(name);text(plan[key])}
+  }else{
+    title('강의명');text(d.course,32,true);
+    title('기관과 장소');text(d.org+'   ·   '+d.place);
+    title('일정    /    총 '+d.total+'분');text(schedule(d));
+    title('확인 기록   ·   '+r.version+'판');
+    text(stamp(r.events.at(-1).stamp)+' (한국 시간)   ·   '+(r.witness?r.witness.unit+' / '+r.witness.duty:'확인자 정보 없음'));
+    if(r.lookup){
+      space(220);
+      title('확인번호   ·   아래 번호를 누르면 원기록이 열립니다');
+      text(r.lookup,32,true,blue);
+      text(expiry(r.purge)+'까지 대조 가능   ·   링크 소지자에게만 공유하세요.',24,false,gray);
+      url=verifyURL(r.lookup)
+    }
+  }
+  save();canvas.width=canvas.height=1;
+  // Build PDF objects using byte offsets. Images remain on the user's phone.
+  const chunks=[],offsets=[0],bytes=new TextEncoder();
+  let length=0;
+  function put(s){const b=typeof s==='string'?bytes.encode(s):s;chunks.push(b);length+=b.length}
+  function object(n,s){offsets[n]=length;put(n+' 0 obj\n'+s+'\nendobj\n')}
+  put('%PDF-1.4\n');
+  object(1,'<< /Type /Catalog /Pages 2 0 R >>');
+  object(2,'<< /Type /Pages /Count '+images.length+' /Kids ['+images.map((_,i)=>(3+i*3)+' 0 R').join(' ')+'] >>');
+  images.forEach((im,i)=>{
+    const n=3+i*3;
+    const box=Math.round(842-(y-35)*842/1754);
+    const link=url&&i===images.length-1?' /Annots [<< /Type /Annot /Subtype /Link /Rect [40 '+box+' 545 '+(box+70)+'] /Border [0 0 0] /A << /S /URI /URI ('+url+') >> >>]':'';
+    object(n,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Im '+(n+1)+' 0 R >> >> /Contents '+(n+2)+' 0 R'+link+' >>');
+    offsets[n+1]=length;
+    put((n+1)+' 0 obj\n<< /Type /XObject /Subtype /Image /Width 1240 /Height 1754 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+im.length+' >>\nstream\n');
+    put(im);put('\nendstream\nendobj\n');
+    const content='q 595 0 0 842 0 0 cm /Im Do Q\n';
+    object(n+2,'<< /Length '+content.length+' >>\nstream\n'+content+'endstream')
+  });
+  const at=length;
+  put('xref\n0 '+offsets.length+'\n0000000000 65535 f \n');
+  for(const n of offsets.slice(1))put(String(n).padStart(10,'0')+' 00000 n \n');
+  put('trailer\n<< /Size '+offsets.length+' /Root 1 0 R >>\nstartxref\n'+at+'\n%%EOF\n');
+  return new File(chunks,[kind,'시연용.pdf'].join('_'),{type:'application/pdf'})
+}
+
+const publicURL=()=>location.origin+location.pathname+'?mobile=1';
+const verifyURL=code=>publicURL()+'#'+code;
+const proofName='강의확인서';
+const planLabels=[['title','강의명'],['audience','교육 대상'],['duration','예정 시간'],['goal','학습 목표'],['outline','진행 순서']];
+function anchor(t,href,cls=''){
+  const a=el('a',t,cls);a.href=href;return a
+}
+function options(label,choices){
+  const wrap=el('label',label),select=el('select');
+  select.add(new Option('선택',''));
+  for(const value of choices)select.add(new Option(value,value));
+  wrap.append(select);return wrap
+}
+function decision(r){
+  const node=$('#decision').content.firstElementChild.cloneNode(true);
+  const check=node.querySelector('input'),approve=node.querySelector('.approve'),reason=node.querySelector('textarea');
+  const base={id:r.id,version:r.version};
+  const section=el('div','','reviewer');
+  section.append(el('h3','누가 확인하시나요?'),el('p',r.data.org+' · 실제 이름과 연락처는 받지 않아요.'));
+  const selects=[options('부서',['교육팀','운영팀','행정팀']),options('역할',['현장 담당자','운영 책임자','기관 결재 담당']),options('시연용 이름',['담당자 A','담당자 B','담당자 C'])];
+  const input=el('input');input.type='checkbox';
+  const label=el('label','','check');label.append(input,el('span','대조를 위해 예시 소속·역할·이름과 확인 시각을 기록하는 데 동의해요.'));
+  section.append(...selects,label,el('small','요청 발급 후 30일 보관해요. 확인번호를 받은 사람은 기관·강의명·일정·부서·역할·확인 시각과 판을 볼 수 있어요. 동의하지 않으면 발급하지 않고 창을 닫을 수 있어요.'));
+  node.prepend(section);
+  const values=()=>selects.map(x=>x.querySelector('select').value);
+  node.onchange=()=>approve.disabled=!(check.checked&&input.checked&&values().every(Boolean));
+  approve.textContent='확인서 무료 발급';
+  approve.onclick=()=>{
+    if(approve.disabled)return;
+    const [unit,duty,alias]=values();
+    submit({...base,action:'approve',confirmed:check.checked,witness:{unit,duty,alias,consent:input.checked}},'발급 완료')
+  };
+  reason.oninput=()=>reason.setCustomValidity('');
+  node.querySelector('.return').onclick=()=>{
+    if(!reason.value.trim()){reason.setCustomValidity('수정할 내용을 적어 주세요.');reason.reportValidity();return}
+    submit({...base,action:'return',note:reason.value.trim()},'수정 요청 완료')
+  };
+  return node
+}
+function teacherHome(){
+  const count=items.filter(x=>x.status==='approved').length;
+  $('#teachHint').textContent='받은 확인서 '+count+'건 · 요청 링크만 공유하세요.';
+  $('#compose').textContent='확인서 받기';
+  if(!$('#shelf')){
+    const shelf=el('div','','tools');shelf.id='shelf';
+    shelf.append(btn('받은 확인서','outline',()=>{$('#filter').value='approved';render()}),
+      btn('전체 보기','plain',()=>{$('#filter').value='';render()}),anchor('확인번호 대조',verifyURL('verify'),'plain'));
+    $('#teacher .hero').after(shelf);
+    if(phone)$('#teacher').append(el('p','이 브라우저에서만 내역이 열려요. 이 주소를 즐겨찾기하세요. 비공개 모드나 사이트 데이터 삭제 시 접근할 수 없어요.','remember'))
+  }
+}
+async function copyValue(value,button){
+  try{await navigator.clipboard.writeText(value);button.textContent='복사했어요'}
+  catch{const f=el('textarea');f.readOnly=true;f.value=value;button.after(f);f.focus();f.select()}
+}
+function verifyScreen(code){
+  done=true;$('#sync').hidden=true;$('#role').textContent='기록 대조';
+  const gate=$('#gate');gate.replaceChildren(el('h1','강의확인서 대조'),el('p','확인서의 번호로 발급 당시 기록을 확인해요. 신원·기관 권한은 미인증이에요.'));
+  const label=el('label','확인번호'),field=el('input'),out=el('section','','lookup');
+  field.maxLength=26;field.autocomplete='off';field.spellcheck=false;label.append(field);
+  const run=btn('기록 대조하기','primary',async()=>{
+    const value=field.value.trim().toLowerCase();
+    if(!/^v[012][0-9a-f]{24}$/.test(value)){out.textContent='확인번호 26자리를 확인하세요.';return}
+    out.textContent='확인하고 있어요.';run.disabled=true;
+    try{
+      const {record:x}=await call({action:'verify'},value);
+      out.replaceChildren(el('h2','발급 기록이 있어요'),el('h3',x.course),el('p',x.org+' · '+x.version+'판 · '+x.total+'분'));
+      for(const row of x.rows)out.append(el('p',row.date+'　'+row.start+' – '+row.end+'　휴게 '+row.pause+'분'));
+      out.append(el('p',x.unit+' · '+x.duty+' · '+stamp(x.stamp)+' 확인'),el('strong','링크 확인 · 신원 및 기관 권한 미인증'),el('p','위 정보와 받은 문서를 직접 비교하세요. 파일 원본 여부는 보증하지 않아요.'),el('small',expiry(x.purge)+'까지 조회 가능'))
+    }catch(e){out.textContent=[403,410].includes(e.status)?'번호가 다르거나 조회가 종료됐어요. 발급자에게 확인하세요.':e.message}
+    finally{run.disabled=false}
+  });
+  gate.append(label,run,out);
+  if(code!=='verify'){field.value=code;run.click()}
+}
+function fileTools(files){
+  const box=el('div','','fileTools'),report=el('p');report.setAttribute('role','status');
+  const subject='[강사사인 시연용] '+files.map(f=>f.name.split('_')[0]).join(' · ');
+  const message='안녕하세요. 요청하신 시연용 서류를 첨부합니다. 공식 제출용으로 사용할 수 없습니다.';
+  const share=btn('PDF 공유 · 메일로 보내기','primary',async()=>{
+    try{
+      if(!navigator.share||!navigator.canShare?.({files}))throw Error();
+      await navigator.share({files,title:subject,text:message});
+      report.textContent='메일 앱에서 받는 사람과 첨부를 확인하고 전송하세요. 수신 여부는 메일함에서 확인해 주세요.'
+    }catch(e){report.textContent=e.name==='AbortError'?'공유를 취소했어요.':'이 브라우저에서는 파일 공유가 어려워요. 아래 PDF를 저장하고 메일 앱에서 첨부하세요.'}
+  });
+  box.append(share,el('small','공유 목록에서 메일 앱을 골라 주소를 입력하고 보내세요. 카톡에서도 PDF를 전달할 수 있어요.'),report);
+  for(const file of files){
+    const dl=btn(file.name+' 저장','outline',()=>{
+      const url=URL.createObjectURL(file),a=anchor('저장',url);a.download=file.name;a.target='_blank';a.rel='noopener';document.body.append(a);a.click();a.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),90000)
+    });
+    box.append(dl)
+  }
+  const manual=el('details');manual.append(el('summary','파일 공유가 안 될 때'),el('p','위 파일을 저장한 뒤 메일에 직접 첨부해 주세요. 아래 버튼은 주소와 본문만 채워요.'));
+  const addr=el('input'),label=el('label','받는 사람');addr.type='email';addr.required=true;addr.placeholder='name@example.org';label.append(addr);
+  manual.append(label,btn('메일 앱 열기 · 직접 첨부','outline',()=>{
+    if(addr.reportValidity())location.href='mailto:'+encodeURIComponent(addr.value)+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(message)
+  }));
+  box.append(manual);return box
+}
+function issuedPanel(r,teacher){
+  const box=el('section','','issued');
+  if(r.witness){
+    const w=r.witness;
+    box.append(el('strong',w.alias+' · '+w.unit+' · '+w.duty),el('p',stamp(w.stamp)+' 확인 · '+r.version+'판'),el('small','링크 확인 · 본인 및 기관 권한 미인증'))
+  }else box.append(el('p','이전 확인 내역 · 확인자 정보 없음'));
+  const actionsArea=el('div');
+  const make=btn('강의확인서 PDF 받기','primary',()=>{
+    try{
+      const file=mobilePDF(proofName,r,[],{},'');
+      actionsArea.replaceChildren(fileTools([file]));make.hidden=true
+    }catch{actionsArea.textContent='PDF 생성에 실패했어요. 기본 브라우저에서 다시 시도해 주세요.'}
+  });
+  box.append(make,actionsArea);
+  if(r.lookup){
+    const details=el('details');details.append(el('summary','확인번호로 기록 대조'),el('p',r.lookup),el('small',expiry(r.purge)+'까지 · 대조 링크는 제출처에만 보내세요.'));
+    const open=anchor('기록 보기',verifyURL(r.lookup),'outline');open.target='_blank';open.rel='noreferrer';
+    const copy=btn('대조 링크 복사','outline',()=>copyValue(verifyURL(r.lookup),copy));
+    details.append(open,copy);
+    if(teacher)details.append(btn('대조 링크 폐기','plain',()=>{if(confirm('이 확인번호로는 더 이상 대조할 수 없어요. 폐기할까요?'))submit({action:'withdraw',id:r.id,version:r.version,confirmed:true},'대조 링크를 폐기했어요.')}));
+    box.append(details)
+  }else if(r.witness)box.append(el('p','대조 링크가 폐기됐어요.'));
+  if(teacher)box.append(extraDocuments(r));
+  return box
+}
+function extraDocuments(r){
+  const details=el('details');details.append(el('summary','이력서·계획서가 필요할 때'));
+  details.ontoggle=()=>{
+    if(!details.open||details.childElementCount>1)return;
+    const savedKey='lecture-plan:'+ticket.slice(-16)+':'+r.id;
+    let previous={};try{previous=JSON.parse(localStorage.getItem(savedKey)||'{}')}catch{}
+    const check=(name,parent,checked=false)=>{
+      const node=el('label','','check'),input=el('input');input.type='checkbox';input.checked=checked;
+      node.append(input,el('span',name));parent.append(node);return input
+    };
+    const resume=check('최신 강사이력서',details),history=el('div');details.append(history);
+    history.append(el('small','같은 강사 표시명의 이력을 최근순으로 정리했어요. 내 강의만 선택해 주세요.'));
+    const intro=el('input');intro.placeholder='한 줄 소개 (선택)';intro.maxLength=160;intro.value=previous.intro||'';
+    intro.setAttribute('aria-label','한 줄 소개');history.append(intro);
+    const seen=new Set(),list=[];
+    for(const x of items.filter(x=>x.status==='approved'&&x.data.teacher===r.data.teacher).sort((a,b)=>(b.data.rows.at(-1).date+b.data.rows.at(-1).end).localeCompare(a.data.rows.at(-1).date+a.data.rows.at(-1).end))){
+      const key=JSON.stringify(x.data);
+      if(seen.has(key))continue;
+      seen.add(key);list.push([x,check(x.data.rows.at(-1).date+' · '+x.data.course+' · '+x.data.org,history,true)])
+    }
+    const plan=check('강의계획서',details),fields=el('div'),controls={};
+    details.append(fields);
+    const defaults={title:r.data.course,duration:r.data.total+'분',audience:'입문자',goal:'강의 내용을 실습으로 익힙니다.',outline:'도입과 사례 소개\n개별 실습과 피드백\n마무리와 질의응답'};
+    for(const [key,label] of planLabels){
+      const control=el(key==='outline'||key==='goal'?'textarea':'input'),l=el('label',label);
+      control.value=previous[key]||defaults[key];control.required=true;control.maxLength=key==='outline'?500:100;
+      l.append(control);fields.append(l);controls[key]=control
+    }
+    const out=el('div');
+    const sync=()=>{history.hidden=!resume.checked;fields.hidden=!plan.checked;out.replaceChildren()};
+    sync();details.oninput=sync;
+    details.append(btn('선택한 서류 준비','outline',()=>{
+      const selected=list.filter(([,input])=>input.checked).map(([x])=>x);
+      if(resume.checked&&!selected.length){out.textContent='이력을 한 건 이상 선택하세요.';return}
+      const data={intro:intro.value.trim()};
+      for(const [key,input] of Object.entries(controls)){
+        data[key]=input.value.trim();
+        if(plan.checked&&!data[key]){out.textContent='계획서 내용을 확인해 주세요.';input.focus();return}
+      }
+      const files=[];
+      if(resume.checked)files.push(mobilePDF('강사이력서',r,selected,data,data.intro));
+      if(plan.checked)files.push(mobilePDF('강의계획서',r,[],data,''));
+      if(!files.length){out.textContent='서류를 선택해 주세요.';return}
+      try{localStorage.setItem(savedKey,JSON.stringify(data))}catch{}
+      out.replaceChildren(fileTools(files))
+    }),out)
+  };
+  return details
+}
 
 
 function render(){
   const admin=role==='admin';
-  $('#listTitle').textContent=admin?'전체 요청':role==='office'?'검토할 강의':'내 요청 내역';
+  $('#listTitle').textContent=admin?'전체 요청':role==='office'?'검토할 강의':'내 확인서';
   if(role==='office'){
     $('#filter').hidden=true;$('#officeHint').textContent='회원가입이 필요 없습니다. '+expiry(items[0].expires)+'까지 (한국 시간)'
   }
@@ -287,6 +552,7 @@ function render(){
     }
   }
   $('#compose').hidden=!form.hidden;
+  if(role==='teacher')teacherHome();
   const filter=$('#filter').value;
   const selected=items.filter(r=>!filter||r.status===filter).sort((a,b)=>b.events.at(-1).stamp.localeCompare(a.events.at(-1).stamp)||b.id-a.id);
   const records=$('#records');
@@ -298,11 +564,15 @@ $('#sync').onclick=()=>{announce();refresh(true)};
 window.addEventListener('hashchange',()=>location.reload());
 window.addEventListener('pageshow',e=>{if(e.persisted)refresh(true)});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
-if(window.top!==window.self||!role||!(/^[tgm][01][a-f0-9]{48}$/).test(ticket)){
-  finish('전용 링크로 열어 주세요','기관 담당자는 카카오톡으로 받은 링크 전체를 열어 주세요. 강사는 전용 QR로 접속하세요.')
+if(window.top===window.self && (fragment==='verify'||/^v[012][a-f0-9]{24}$/.test(fragment))){
+  verifyScreen(fragment)
+}else if(window.top!==window.self||!role||!(/^(?:[tgm][01]|g2)[a-f0-9]{48}$/).test(ticket)&&!phone){
+  finish('강의확인서 무료 발급','담당자는 카톡으로 받은 링크 전체를 열어 주세요. 강사는 기본 브라우저에서 시작하세요.');
+  $('#gate').append(anchor('휴대폰으로 확인서 받기',publicURL(),'primary'),anchor('확인번호 대조',verifyURL('verify'),'plain'));
+  if(phone)$('#gate').append(el('p','브라우저 저장소를 허용한 다음 다시 열어 주세요.'))
 }else{
   document.body.className=role;
-  $('#role').textContent={teacher:'강사',office:'기관 담당자',admin:'관리자'}[role]+' · 테스트';
+  $('#role').textContent={teacher:'강사',office:'기관 담당자',admin:'관리자'}[role]+' · 무료 시연';
   refresh();
   if(role!=='office')setInterval(()=>{if(!document.hidden)refresh()},10000)
 }

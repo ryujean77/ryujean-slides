@@ -155,4 +155,28 @@ label{color:#48576a}input:not([type=checkbox]),.office textarea{background:var(-
 #notice.success,.record .signed{background:#deefff;color:#104c9a}
 #filter{border:0;border-radius:13px;font-size:14px}
 footer{font-size:13px;padding-top:12px;margin-top:16px}
+.editing #shelf,#shelf[hidden]{display:none}
+#shelf{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#shelf a{border:0;color:#1769df;background:transparent}
+.remember{font-size:13px;color:#546173;margin-top:16px}
+.reviewer,.issued,.fileTools,.lookup{margin:14px 0;padding:16px;border-radius:17px;background:#f3f7fc}
+.reviewer{display:grid;gap:10px}
+.reviewer label:not(.check){display:flex;align-items:center;justify-content:space-between;gap:6px}
+.reviewer select{width:65%;border:0;border-radius:12px}
+.reviewer select,.reviewer option{font-size:15px}
+.reviewer .check{margin:0;line-height:1.5}.reviewer p,.issued p{margin:6px 0}
+.issued{background:white;border:1px solid var(--edge)}
+.issued .primary,.fileTools .primary,#gate .primary{margin:14px 0 6px;font-size:16px;min-height:52px}
+.issued .outline,.fileTools .outline{display:flex;width:100%;margin-top:9px;background:#e7f1ff;border:none;color:#1155ad;border-radius:12px}
+.issued textarea,.issued input:not([type=checkbox]){width:100%;border:1px solid #d1dbe9;border-radius:10px;padding:12px;background:white;margin-block:5px 12px}
+.issued textarea{min-height:105px}.issued summary{font-size:15px}
+.issued label{margin-top:9px}.issued .check{min-height:36px;margin:8px 0}
+.fileTools{padding:0;background:none}.fileTools p{font-size:14px;color:#23569a}
+.erase{font-size:13px;color:#747e8f}
+#gate .issued{--blue:#1769df}#gate:not([hidden]){padding-top:28px;max-width:570px}
+#gate .primary{background:#1769df;border-radius:14px;color:white}
+.reader{--paper:#f1f5fa;--ink:#192535;--blue:#1769df;--muted:#546173}
+.reader .wrap{max-width:570px}.reader .lookup{background:white}
+.reader input{letter-spacing:0;font-size:16px}
+@media(max-width:460px){.brand{font-size:17px}.brand svg{width:22px}#role{font-size:12px}#sync{padding:0}.issued{padding:12px}.reviewer{padding:13px}}
 }
