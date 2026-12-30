@@ -1,0 +1,64 @@
+@font-face{font-family:Pair;src:url(/pretendard.woff2) format("woff2");font-display:swap}
+:root{--ink:#35231b;--green:#414c2e;--paper:#fbf6eb;--line:#d6cbb8;--size:clamp(17px,min(1.69vw,3.04dvh),36px);--bar:max(64px,9dvh)}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:var(--size)/1.46 Pair,sans-serif;letter-spacing:-.025em;word-break:keep-all;overflow-wrap:anywhere;margin:0 auto;padding:0 6vw calc(var(--bar) + env(safe-area-inset-bottom));max-width:2560px}
+header,header strong,footer,nav,footer div{display:flex;align-items:center}
+header,footer{justify-content:space-between}
+header{height:var(--bar);font-size:.84em;color:var(--green);border-bottom:1px solid var(--line)}
+header img{width:2em;margin-right:.55em}
+main{min-height:calc(100dvh - 2 * var(--bar) - env(safe-area-inset-bottom));display:grid;align-items:center}
+section{padding:1em 0}
+h1{font-size:2.23em;line-height:1.14;margin:0;letter-spacing:-.05em}
+p{margin:.65em 0 1.36em;color:#655347}
+table{width:100%;border-spacing:0;table-layout:fixed;text-align:left;border-top:2px solid var(--green)}
+th,td{padding:.86em 1.2em .86em .25em;border-bottom:1px solid var(--line)}
+thead th{color:var(--green);font-size:.88em;padding-block:.57em;background:#efeada}
+tr>:first-child{width:19%;padding-left:.75em}
+tr>:nth-child(2){width:31%}
+tbody th,dt{color:var(--green);font-size:1.14em;font-weight:750;line-height:1.18}
+small{display:block;font-size:.77em;font-weight:550;margin-top:.26em}
+.note{font-size:.86em;margin:1.2em 0 0}
+.split{display:grid;grid-template-columns:1.62fr 1fr;gap:4vw;align-items:stretch}
+figure{position:relative;margin:0}
+figure img{width:100%;height:100%;position:absolute;object-fit:cover;object-position:45% center;border-radius:.45em}
+dl{display:grid;grid-template-columns:3.4em 1fr;margin:0}
+dt,dd{margin:0;padding:.7em 0;border-top:1px solid var(--line)}
+dd b{display:block;margin-bottom:.1em}
+footer{position:fixed;inset:auto 0 0;height:calc(var(--bar) + env(safe-area-inset-bottom));padding:0 6vw env(safe-area-inset-bottom);background:var(--paper);border-top:1px solid var(--line);font-size:max(15px,.84em)}
+button{background:none;border:0;color:inherit;cursor:pointer;font:inherit;min-height:44px;padding:.45em .88em;border-radius:2em;letter-spacing:-.03em}
+[aria-current=page],#next{color:white;background:var(--green)}
+button:focus-visible{outline:3px solid #a05026;outline-offset:2px}
+button:disabled{opacity:.3;cursor:default}
+footer div button{min-width:44px;font-size:1.35em;padding:.1em .64em}
+output{min-width:4em;text-align:center}
+@media(max-width:960px){body{padding-inline:4vw}footer{padding-inline:4vw}.split{grid-template-columns:2fr 1fr}h1{font-size:1.9em}th,td{padding-right:.7em}}
+@media(max-width:720px){
+body{font-size:16px;padding-inline:5vw}
+header{font-size:15px;height:56px}
+main{align-items:start;min-height:auto}
+section{padding:1.45em 0}
+h1{font-size:1.77em;line-height:1.22;text-wrap:balance}
+p{margin-bottom:1em}
+table,tbody,tr,th,td,tr>:first-child,tr>:nth-child(2){display:block;width:100%}
+thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+tr{padding:.94em 0;border-bottom:1px solid var(--line)}
+th,td,tr>:first-child{border:0;padding:0}
+small{display:inline;margin-left:.65em}
+td:nth-child(2){font-weight:650;margin:.46em 0 .18em}
+.split{display:flex;flex-direction:column-reverse;gap:1.25em}
+figure{height:min(24dvh,47vw)}
+figure img{object-position:50% 35%}
+dl{grid-template-columns:3.1em 1fr}
+footer{padding-inline:2vw;font-size:14px}
+nav button{padding-inline:.55em}
+footer div button{padding:0}
+output{min-width:2.6em}
+}
+@media(max-width:355px){nav button{padding-inline:.32em}footer{font-size:13px}}
+@media(max-height:780px) and (max-width:720px){
+ section{padding:.8em 0}tr{padding:.72em 0}figure{height:18dvh}p{margin:.5em 0 .85em}
+}
+@media(max-height:530px) and (min-width:721px){
+ :root{--bar:46px;--size:15px}header{height:40px}section{padding:.5em 0}h1{font-size:1.55em}
+ p,.note{margin:.35em 0 .65em}th,td,thead th,dt,dd{padding-block:.34em}header img{width:1.8em}
+}
