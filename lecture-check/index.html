@@ -8,7 +8,7 @@
 <title>강사사인 · 강의 확인 요청</title>
 <meta property="og:title" content="강사사인 · 강의 확인 요청">
 <meta property="og:description" content="회원가입 없이 수업 내역을 검토하고 승인하거나 수정을 요청하세요.">
-<link rel="stylesheet" href="./style.css?v=archive1"><script defer src="./app.js?v=archive1"></script>
+<link rel="stylesheet" href="./style.css?v=login1"><script defer src="./app.js?v=login1"></script>
 </head>
 <body>
 <header><div class="wrap">
@@ -21,6 +21,7 @@
 <section id="admin" hidden><div class="hero"><div><h1>온라인 확인 현황</h1><p>기관별 요청과 승인 이력을 확인하세요.</p></div><div id="stats"></div></div></section>
 <section id="teacher" hidden>
 <div class="hero"><div><h1>내 강의</h1><p id="teachHint">담당자에게는 요청 링크만 보내세요.</p></div><button id="compose" hidden>새 강의</button></div>
+<section id="drive" hidden aria-live="polite"></section>
 <form id="editor" hidden autocomplete="off" novalidate>
 <div class="line"><button type="button" class="plain" id="prev">‹ 이전</button><b id="step"></b><button type="button" class="plain" id="closeForm">닫기</button></div>
 <progress max="3" value="1" aria-label="진행 단계"></progress>
@@ -45,7 +46,9 @@
 <label>강사 표시명<input name="teacher" maxlength="24" required></label>
 <label>강의 장소 <small>선택</small><input name="place" placeholder="미기재" maxlength="36"></label>
 </div>
-<p>링크를 받은 사람이 이 강의 한 건을 확인할 수 있어요. 담당자 한 분에게만 보내세요.</p>
+<label class="check" id="mailChoice"><input type="checkbox" id="needMail" checked>담당자 이메일 확인 후 발급</label>
+<p id="mailHelp">Google Workspace 또는 Gmail로 확인해요. 다른 메일만 쓰는 담당자는 체크를 풀고 링크로 요청하세요.</p>
+<p>담당자 한 분에게만 링크를 보내세요. 이 강의 한 건만 열려요.</p>
 </section>
 <button id="send" class="primary">다음</button></form>
 </section>

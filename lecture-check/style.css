@@ -156,6 +156,14 @@ label{color:#48576a}input:not([type=checkbox]),.office textarea{background:var(-
 #filter{border:0;border-radius:13px;font-size:14px}
 footer{font-size:13px;padding-top:12px;margin-top:16px}
 .editing #shelf,#shelf[hidden]{display:none}
+#drive{margin:12px 0 16px;padding:18px;border:1px solid #d4e5fb;background:#f4f8ff;border-radius:20px;overflow-wrap:anywhere}
+#drive p,#drive small,.reviewer small{display:block;line-height:1.55;font-size:14px;color:#475971;margin:8px 0}
+#drive .primary,.reviewer .primary{width:100%;background:#1769df;color:white;border-radius:13px;min-height:50px}
+#drive summary{font-size:14px;color:#305989;margin-top:10px;cursor:pointer}
+.editing #teacher:has(#basics[hidden]) #drive{display:none}
+#mailChoice{margin-top:16px;align-items:center}
+#mailHelp{font-size:14px;margin:7px 0 0}
+.reviewer{overflow-wrap:anywhere}
 #shelf{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 #shelf a{border:0;color:#1769df;background:transparent}
 .remember{font-size:13px;color:#546173;margin-top:16px}

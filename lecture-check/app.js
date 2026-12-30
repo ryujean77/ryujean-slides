@@ -21,6 +21,14 @@ function mobileKey(){
     return t
   }catch{return ''}
 }
+const authKey='lecture-check:oauth';
+let pendingLogin=null,verified=null,drive=null;
+const receipt=location.hash.match(/^#google-([a-f0-9]{64}|expired)$/)?.[1];
+if(receipt){
+  try{pendingLogin=JSON.parse(sessionStorage.getItem(authKey));sessionStorage.removeItem(authKey)}catch{}
+  const original=pendingLogin?.guest;
+  history.replaceState(null,'',location.pathname+'?mobile=1'+(/^g2[a-f0-9]{48}$/.test(original)?'#'+original:''))
+}
 const fragment=location.hash.slice(1);
 const phone=!fragment&&new URLSearchParams(location.search).has('mobile');
 const ticket=phone?mobileKey():fragment;
@@ -88,7 +96,8 @@ async function refresh(force=false){
     if(done||seq!==revision)return;
     const first=$('main').hidden;
     const old=items;
-    const changed=JSON.stringify(old)!==JSON.stringify(data.items);
+    const changed=JSON.stringify(old)!==JSON.stringify(data.items)||JSON.stringify(drive)!==JSON.stringify(data.drive||null);
+    drive=data.drive||null;
     items=data.items;
     $('#gate').hidden=true;$('main').hidden=false;$('#'+role).hidden=false;
     if(role==='teacher'){
@@ -110,8 +119,9 @@ async function refresh(force=false){
 function sharing(r){
   const box=el('section','','share');
   const link=publicURL()+'#'+r.ticket;
-  const message='[강사사인] 강의 내역 확인을 부탁드립니다. 가입 없이 승인하거나 수정을 요청하실 수 있습니다.\n'+expiry(r.expires)+'까지 (한국 시간)\n'+link;
+  const message='[강사사인] 강의 내역 확인을 부탁드립니다. '+(r.mailRequired?'Chrome 또는 Safari에서 열고 Google 업무 이메일 확인 후 발급해 주세요.':'가입 없이 승인하거나 수정을 요청하실 수 있습니다.')+'\n'+expiry(r.expires)+'까지 (한국 시간)\n'+link;
   const info=el('p',expired(r)?'기한이 지났습니다. 링크를 재발급하세요.':expiry(r.expires)+'까지 · 이 요청 한 건만 열립니다. 담당자와의 1:1 채팅에 보내세요.');
+  if(r.mailRequired)box.append(el('strong','담당자 이메일 확인 필요'));
   box.append(info);
   const copy=async()=>{
     try{await navigator.clipboard.writeText(message);info.textContent='요청 문구와 링크를 복사했습니다. 카카오톡에 붙여넣으세요.'}
@@ -161,6 +171,8 @@ function displayStep(index){
 }
 function openEditor(record=null){
   editing=record;requestKey=random();form.reset();
+  $('#mailChoice').hidden=$('#mailHelp').hidden=!phone;
+  $('#needMail').checked=phone&&(!record||record.mailRequired===true);
   const data=record?.data||{org:'연습 교육원',course:'기록 실습 예시',teacher:items[0]?.data.teacher||'강사 A',place:'',
     rows:[{date:new Date(Date.parse(today)-86400000).toISOString().slice(0,10),start:'13:00',end:'14:30',pause:0}]};
   for(const input of form.querySelectorAll('.fields input')){input.setCustomValidity('');input.value=data[input.name]}
@@ -235,7 +247,7 @@ form.onsubmit=e=>{
   if(stage<2){displayStep(stage+1);return}
   const data={rows:readRows()};
   for(const f of form.querySelectorAll('.fields input'))data[f.name]=f.value.trim()||'미기재';
-  submit({action:editing?'resend':'send',key:requestKey,confirmed:true,id:editing?.id,version:editing?.version,data},
+  submit({action:editing?'resend':'send',key:requestKey,confirmed:true,id:editing?.id,version:editing?.version,data,mailRequired:phone&&$('#needMail').checked},
     '링크가 준비됐어요. 카톡으로 담당자에게 보내세요.',()=>{closeEditor();$('#filter').value=''})
 };
 
@@ -264,7 +276,7 @@ function card(r){
   if(role==='teacher'&&r.status==='returned')item.append(btn('수정 후 다시 요청하기','primary',()=>{announce();openEditor(r)}));
   if(role==='office'&&r.status==='pending')item.append(decision(r));
   if(role==='teacher'&&r.status==='approved')item.append(issuedPanel(r,true));
-  if(phone)item.append(btn('기록 삭제','plain erase',()=>{if(confirm('발급본과 대조 링크도 사라져요. 삭제할까요?'))submit({action:'erase',id:r.id,version:r.version,confirmed:true},'기록을 삭제했어요.')}));
+  if(phone)item.append(btn('기록 삭제','plain erase',()=>{if(confirm('서비스의 기록과 대조 링크가 사라집니다. 이미 저장한 Drive 파일은 남습니다. 삭제할까요?'))submit({action:'erase',id:r.id,version:r.version,confirmed:true},'기록을 삭제했어요.')}));
   return item
 }
 
@@ -302,7 +314,7 @@ function archiveView(gate){
     try{
       const r=await readSeal(file),d=r.data;
       report.replaceChildren(element('h2','발급 기록의 서명이 일치해요'),
-        element('strong','시연용 · 링크 확인 · 기관 권한 미인증'),
+        element('strong','시연용 · '+(r.mail||'링크 확인 · 이메일 미인증')+' · 기관 권한 미인증'),
         element('p','아래 항목을 PDF에 보이는 내용과 직접 비교해 주세요.'),
         element('h3',d.course),element('p',d.org+' · '+d.teacher+' · '+d.place));
       for(const x of d.rows)report.append(element('p',x.date+'　'+x.start+' – '+x.end+'　휴게 '+x.pause+'분'));
@@ -374,6 +386,7 @@ function mobilePDF(kind,r,history,plan,intro){
     title('일정    /    총 '+d.total+'분');text(schedule(d));
     title('확인 기록   ·   '+r.version+'판');
     text(stamp(r.events.at(-1).stamp)+' (한국 시간)   ·   '+(r.witness?[r.witness.unit,r.witness.duty,r.witness.alias].join(' / '):'확인자 정보 없음'));
+    text(r.witness?.mail||'링크 확인 · 이메일 미인증',25,true,blue);
     if(r.lookup){
       space(220);
       title('온라인 확인번호   ·   기한 내 번호를 눌러 조회하세요');
@@ -426,30 +439,76 @@ const planLabels=[['title','강의명'],['audience','교육 대상'],['duration'
 function anchor(t,href,cls=''){
   const a=el('a',t,cls);a.href=href;return a
 }
-function options(label,choices){
-  const wrap=el('label',label),select=el('select');
-  select.add(new Option('선택',''));
-  for(const value of choices)select.add(new Option(value,value));
-  wrap.append(select);return wrap
+async function startScreen(){
+  if(receipt){
+    try{
+      if(!pendingLogin||receipt==='expired')throw Error('인증 시간이 지났어요. 요청을 시작한 브라우저에서 다시 연결하세요.');
+      const result=await call({action:'googleFinish',receipt,verifier:pendingLogin.verifier});
+      if(phone)announce('Google 연결 완료 · 확인서 자동 저장이 켜졌어요.');
+      else{
+        verified=result;
+        announce('이메일을 확인했어요. 강의 내용이 맞으면 발급해 주세요.');
+        setTimeout(()=>{if(!done){verified=null;render();announce('15분이 지나 다시 인증이 필요해요.',true)}},900000)
+      }
+    }catch(e){announce(e.message,true)}
+  }
+  await refresh();
+  if(role!=='office')setInterval(()=>{if(!document.hidden)refresh()},10000)
+}
+async function googleLogin(event){
+  const button=event.currentTarget;
+  button.disabled=true;
+  try{
+    const verifier=random()+random();
+    const bytes=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier)));
+    const challenge=btoa(String.fromCharCode(...bytes)).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
+    sessionStorage.setItem(authKey,JSON.stringify({verifier,guest:phone?'':ticket}));
+    const result=await call({action:'googleStart',challenge});
+    const url=new URL(result.url);
+    if(url.origin!=='https://accounts.google.com')throw Error('Google 주소를 확인할 수 없어요.');
+    location.assign(url.href)
+  }catch(e){announce(e.message,true);button.disabled=false;window.scrollTo(0,0)}
+}
+function drivePanel(){
+  const box=$('#drive');box.hidden=false;box.replaceChildren();
+  const count=drive?.files.filter(x=>x.file).length||0;
+  const waiting=(drive?.files.length||0)-count;
+  if(!drive||drive.error){
+    box.append(el('strong',drive?'자동 저장을 다시 연결해 주세요':'확인서를 내 Drive에 보관하세요'),
+      el('p','지금 보관 중인 서명 포함 확인서와 새 발급본을 비공개 폴더에 자동 저장해요.'),
+      btn(drive?'Google 다시 연결':'Google 로그인하고 자동 저장','primary',googleLogin));
+    box.append(el('small','선택 사항 · 이 앱에서 만든 파일의 접근 권한을 허용하세요. 카톡에서는 기본 브라우저로 열어 주세요.'))
+  }else{
+    box.append(el('strong','Drive 자동 저장 중 · '+drive.label),
+      el('p',count+'건 저장 완료'+(waiting?' · '+waiting+'건 저장 대기':'')+'  /  '+expiry(drive.expires).slice(0,10)+'까지 연결'))
+  }
+  const details=el('details');details.append(el('summary','자동 저장 안내'+(drive?' · 연결 해제':'')),
+    el('p','이 브라우저의 강의만 연결돼요. 연결은 최대 30일이며 Google 테스트 권한이 먼저 만료될 수 있어요. 저장된 PDF는 직접 지울 때까지 내 Drive에 남아요. 다른 기기에서는 Drive에서 확인하세요.'));
+  if(drive)details.append(btn('연결 해제','outline',()=>{
+    if(confirm('앞으로 자동 저장하지 않습니다. 이미 저장된 PDF는 내 Drive에 남아요.'))submit({action:'disconnect'},'연결을 해제했어요.')
+  }));
+  box.append(details)
 }
 function decision(r){
   const node=$('#decision').content.firstElementChild.cloneNode(true);
   const check=node.querySelector('input'),approve=node.querySelector('.approve'),reason=node.querySelector('textarea');
   const base={id:r.id,version:r.version};
   const section=el('div','','reviewer');
-  section.append(el('h3','누가 확인하시나요?'),el('p',r.data.org+' · 실제 이름과 연락처는 받지 않아요.'));
-  const selects=[options('부서',['교육팀','운영팀','행정팀']),options('역할',['현장 담당자','운영 책임자','기관 결재 담당']),options('시연용 이름',['담당자 A','담당자 B','담당자 C'])];
-  const input=el('input');input.type='checkbox';
-  const label=el('label','','check');label.append(input,el('span','대조를 위해 예시 소속·역할·이름과 확인 시각을 기록하는 데 동의해요.'));
-  section.append(...selects,label,el('small','서버에는 요청 발급 후 30일간 보관해요. 번호로 기관·수업 내역·부서·역할·확인 시각·판을 조회할 수 있어요. 양쪽이 저장하는 PDF에는 예시 이름까지 포함한 발급 기록이 남아 만료 후에도 대조할 수 있어요. 동의하지 않으면 창을 닫으세요.'));
+  if(ticket.startsWith('g2')){
+    section.append(el('h3',verified?'이메일 확인 완료':'담당자 이메일 확인'+(r.mailRequired?'':' · 선택')));
+    if(verified)section.append(el('strong',verified.mail));
+    else section.append(el('p','업무용 Google 계정을 선택하세요. 개인 Gmail은 소속 미확인으로 표시돼요. 강사사인 회원가입은 필요 없어요.'),
+      btn('Google로 이메일 확인','primary',googleLogin),el('small','카톡에서 열리지 않으면 링크를 복사해 Chrome이나 Safari에서 열어 주세요.'));
+  }
+  section.append(el('small','이메일 원문은 보관하지 않아요. 확인 방식·업무 도메인·시각은 발급 기록과 양쪽 PDF에 남아요. 서버 기록은 요청일로부터 30일, 각자 보관한 PDF는 삭제할 때까지 유지돼요. 기관 권한은 별도 확인이 필요해요.'));
   node.prepend(section);
-  const values=()=>selects.map(x=>x.querySelector('select').value);
-  node.onchange=()=>approve.disabled=!(check.checked&&input.checked&&values().every(Boolean));
+  check.parentElement.replaceChildren(check,el('span','강의 내용과 시간이 맞으며 위 기록의 보관과 대조에 동의합니다.'));
+  check.disabled=r.mailRequired&&!verified;
+  node.onchange=()=>approve.disabled=!check.checked||check.disabled;
   approve.textContent='확인서 무료 발급';
   approve.onclick=()=>{
     if(approve.disabled)return;
-    const [unit,duty,alias]=values();
-    submit({...base,action:'approve',confirmed:check.checked,witness:{unit,duty,alias,consent:input.checked,archive:true}},'발급 완료')
+    submit({...base,action:'approve',confirmed:check.checked,proof:verified?.proof,witness:{unit:'미기재',duty:'담당자',alias:'이름 미기재',consent:check.checked,archive:true}},'발급 완료')
   };
   reason.oninput=()=>reason.setCustomValidity('');
   node.querySelector('.return').onclick=()=>{
@@ -459,6 +518,7 @@ function decision(r){
   return node
 }
 function teacherHome(){
+  if(phone)drivePanel();
   const count=items.filter(x=>x.status==='approved').length;
   $('#teachHint').textContent='받은 확인서 '+count+'건 · 요청 링크만 공유하세요.';
   $('#compose').textContent='확인서 받기';
@@ -488,7 +548,7 @@ function verifyScreen(code){
       const {record:x}=await call({action:'verify'},value);
       out.replaceChildren(el('h2','발급 기록이 있어요'),el('h3',x.course),el('p',x.org+' · '+x.version+'판 · '+x.total+'분'));
       for(const row of x.rows)out.append(el('p',row.date+'　'+row.start+' – '+row.end+'　휴게 '+row.pause+'분'));
-      out.append(el('p',x.unit+' · '+x.duty+' · '+stamp(x.stamp)+' 확인'),el('strong','링크 확인 · 신원 및 기관 권한 미인증'),el('p','위 정보와 받은 문서를 직접 비교하세요. 파일 원본 여부는 보증하지 않아요.'),el('small',expiry(x.purge)+'까지 조회 가능'))
+      out.append(el('p',x.unit+' · '+x.duty+' · '+stamp(x.stamp)+' 확인'),el('strong',(x.mail||'링크 확인')+' · 신원 및 기관 권한 미인증'),el('p','위 정보와 받은 문서를 직접 비교하세요. 파일 원본 여부는 보증하지 않아요.'),el('small',expiry(x.purge)+'까지 조회 가능'))
     }catch(e){out.textContent=[403,410].includes(e.status)?'번호가 다르거나 조회가 종료됐어요. 발급자에게 확인하세요.':e.message}
     finally{run.disabled=false}
   });
@@ -538,7 +598,12 @@ function issuedPanel(r,teacher){
   const box=el('section','','issued');
   if(r.witness){
     const w=r.witness;
-    box.append(el('strong',w.alias+' · '+w.unit+' · '+w.duty),el('p',stamp(w.stamp)+' 확인 · '+r.version+'판'),el('small','링크 확인 · 본인 및 기관 권한 미인증'))
+    box.append(el('strong',w.mail||'링크 확인 · 이메일 미인증'),el('p',stamp(w.stamp)+' 확인 · '+r.version+'판'),el('small',(w.unit==='미기재'?'':w.alias+' · '+w.unit+' · '+w.duty+' · ')+'본인 및 기관 권한 미인증'))
+    const saved=teacher&&drive?.files.find(f=>f.id===r.id);
+    if(saved?.file){
+      const a=anchor('내 Drive에서 확인서 열기','https://drive.google.com/file/d/'+encodeURIComponent(saved.file)+'/view','archiveLink');
+      a.target='_blank';a.rel='noopener noreferrer';box.append(a)
+    }else if(saved)box.append(el('p',drive.error?'Drive 재연결이 필요해요.':saved.tries?'자동 저장 재시도 중':'Drive에 저장 중…'))
   }else box.append(el('p','이전 확인 내역 · 확인자 정보 없음'));
   const actionsArea=el('div');
   const make=btn('강의확인서 PDF 받기','primary',()=>{
@@ -651,6 +716,5 @@ if(window.top===window.self&&fragment==='archive'){
 }else{
   document.body.className=role;
   $('#role').textContent={teacher:'강사',office:'기관 담당자',admin:'관리자'}[role]+' · 무료 시연';
-  refresh();
-  if(role!=='office')setInterval(()=>{if(!document.hidden)refresh()},10000)
+  startScreen()
 }
