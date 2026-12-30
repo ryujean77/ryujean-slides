@@ -102,6 +102,7 @@ function go(name){tab=name;close();render();window.scrollTo(0,0);main.focus({pre
 const row=(x,subtitle,fn)=>btn([photo(x.pic,'thumb'),box(b(x.nick||x.name),small(subtitle)),icon('right')],fn,'row')
 const refresh=()=>change('state',{},'새 소식을 확인했어요.')
 function render(){
+ if(S.pending)return waitForHost()
  if(!S.me)return startPage()
  $('#state').textContent=dummy()?'가상 체험':S.practice?'연습 모임':'초대 모임'
  $('nav').replaceChildren(...[['home','홈'],['pair','두 사람'],['club','모임'],['talk','게시판'],['me','내 정보']].map(([name,t])=>{
@@ -118,6 +119,7 @@ function render(){
  ...S.clubs.slice(0,2).map(c=>row(c,c.area+' · '+c.when,()=>clubInfo(c))),hr(),
  opt(dummy()?'둘이서 체험하기':'모임 관리',rooms),small('모임 종료 '+niceDate(S.expires)),small('만 19세 이상 · 영상은 연출 장면'))
  ;({home,pair,club,talk,me:profile})[tab]()
+ if(!S.demo&&['home','me'].includes(tab))main.prepend(note(b(S.host?'실전 테스트 · 방장':'실전 테스트 · 승인됨'),small('종료 '+niceDate(S.expires)),bar(S.host&&primary('초대 및 승인',rooms),btn(me.hasData?'개인 진단 보기':'생년월일시 입력',selfReport),btn(me.shown?'공유 설정':'소개 공개 설정',editMe)),p('개인 진단 후 소개를 공개하고 추천 분석을 켜세요. 상대와 모두 해설 공유를 켜고 서로를 선택한 뒤 연결에 동의하면 궁합을 볼 수 있습니다.')))
 }
 function home(){
  const list=S.users.filter(x=>Object.entries(filter).every(([k,v])=>v==='전체'||x[k]===v))
@@ -237,9 +239,9 @@ async function selfReport(){
  if(!S.me.hasData)return birth()
  const {self:r}=await call('self')
  const axes=['목','화','토','금','수']
- modal(S.me.nick+' · 나를 이해하기',small('나만 보는 개인 해설'),r.unknown?note('출생 시각을 몰라 개인 해설을 보류했어요. 둘의 첫 느낌에서 확인 가능한 조합만 살펴보세요.'):
+ modal((S.me.nick||'나')+' · 나를 이해하기',small('나만 보는 개인 해설'),r.unknown?note('출생 시각을 몰라 개인 해설을 보류했어요. 둘의 첫 느낌에서 확인 가능한 조합만 살펴보세요.'):
  box(hd('다섯 가지 기운'),p('내 안에서 상대적으로 강하거나 덜 드러나는 부분을 읽어 보세요.'),h('div','axes',r.signs.map((v,i)=>box(b(axes[i]),small(v>0?'강함':v<0?'약함':'기준')))),
- note('먼저 생각해 볼 주제 · '+r.traits[0].name,p(r.traits[0].focus.join(' · ')),r.traits[0].ask),glossary(),traits(r.traits,true)),bar(printBtn(),btn('내 정보',birth)))
+ note('먼저 생각해 볼 주제 · '+r.traits[0].name,p(r.traits[0].focus.join(' · ')),r.traits[0].ask),glossary(),traits(r.traits,true)),bar(printBtn(),btn('내 정보',birth),!S.demo&&primary('소개와 매칭 설정',editMe)))
 }
 const number=n=>n==null?'보류':n.toLocaleString('ko-KR',{maximumFractionDigits:2})
 const names=a=>a.join(' · ')||'해당 없음'
@@ -321,7 +323,7 @@ function editMe(){
  hd('공개 범위'),tick('adult','만 19세 이상입니다.',false,true),tick('terms','방이 종료될 때까지 소개와 활동 내용을 저장하는 데 동의합니다.',false,true),
  tick('shown','이 방에서 내 소개를 공개합니다.',a.shown),tick('match','같은 목적을 선택한 사람과 첫 느낌·채움으로 후보를 찾는 데 동의합니다. 연결 전에도 서로의 분류나 순서를 알 수 있어요.',a.match),tick('share',dummy()?'가상 상대와 내 해설을 비교합니다.':'연결에 동의한 상대와 성향 및 관계 해설을 공유합니다.',a.share),
  small('목적 변경이나 해설 공유 해제 시 연결과 대화가 삭제됩니다. 소개를 비공개로 바꾸면 모임 참여, 게시물과 제안도 삭제됩니다.')],
- '소개 저장',d=>change('update',d,'소개를 저장했어요.')))
+ '소개 저장',d=>change('update',{...d,notice:'adult-1'},'소개를 저장했어요.')))
  const f=sheet.querySelector('form').elements
  const auto=btn('선택한 분위기로 한 줄 만들기',()=>{f.line.value=f.time.value+'에 '+f.pace.value+' '+f.topic.value+' 이야기를 나눌 '+f.aim.value+(f.aim.value==='친구'||f.aim.value==='동료'?'를':'을')+' 찾아요.'},'sub')
  f.line.parentElement.after(auto)
@@ -332,8 +334,9 @@ function birth(){
  if(S.demo)return modal('가상의 나 선택',p('준비해 둔 가상 사례 40개 중 하나를 골라 해설의 차이를 확인하세요.'),S.practice&&small('사례를 변경하면 연결이 끊깁니다. 내 소개에서 공유를 다시 켜 주세요.'),
  form([choose('index','체험 번호',Array.from({length:40},(_,i)=>String(i+1)),String((a.sample??13)+1))],'선택하고 읽기',d=>change('sample',{index:Number(d.index)-1},'',selfReport)),forget)
  modal('내 출생 정보',p('한국 출생 기준 · 1940년 이후 · 만 19세 이상. 음력도 숫자 그대로 입력하세요. 시각은 01:00부터 22:59까지이며 양력 2월 29일과 일부 경계일은 보류합니다.'),
- small('원래 날짜와 시각은 저장하지 않아요. 해설에 필요한 변환값은 이 방에 최대 24시간 남습니다. 정보 변경은 5회까지 가능하며 기존 연결과 대화가 삭제됩니다.'),
- form([choose('calendar','달력',['양력','음력','윤달'],'양력'),field('date','생년월일 · 예시 1990-05-20','',10),field('time','출생 시각 · 모르면 비워 두세요','',5,'time',false),tick('adult','만 19세 이상입니다.',false,true),tick('self','본인의 정보이며 위 목적과 보관 기간에 동의합니다.',false,true)],'내 해설 읽기',d=>change('input',d,'',selfReport)),forget)
+ note('루오넬은 개인 진단을 위해 생년월일·시각·달력 종류를 서버에서 처리합니다. 입력 원문은 저장하지 않으며 변환값과 동의 기록은 '+niceDate(S.expires)+'까지 이 방에서만 사용합니다. 방장과 상대에게 생일과 시각을 제공하지 않습니다.'),
+ small('입력을 거절하면 개인 진단과 궁합을 이용할 수 없어요. 추천과 공유는 내 소개에서 따로 동의합니다. 내 정보 → 내 출생 정보 관리에서 지울 수 있습니다. 다시 입력하면 기존 연결과 대화가 삭제됩니다. 변경은 5회까지 가능합니다.'),
+ form([choose('calendar','달력',['양력','음력','윤달'],'양력'),field('date','생년월일 · 예시 1990-05-20','',10),field('time','출생 시각 · 모르면 비워 두세요','',5,'time',false),tick('adult','만 19세 이상입니다.',false,true),tick('self','내 출생 정보가 맞습니다.',false,true),tick('process','위 목적과 보관 기간에 따른 정보 처리에 동의합니다.',false,true)],'내 해설 읽기',d=>change('input',{...d,notice:'adult-1'},'',selfReport)),forget)
 }
 const weeks=['나에게 편한 첫 대화의 속도','상대에게 물어보고 싶은 것','둘이 시도할 작은 약속','다음 만남에서 바꾸고 싶은 점']
 function plan(){
@@ -357,28 +360,46 @@ function rooms(){
  const reports=S.reports.map(r=>line(box(b(r.nick),small(r.reason)),sub('참여 제한',()=>ask('이 사람을 내보낼까요?','이 방에서 해당 사람의 기록과 접근이 삭제됩니다.','내보내기',()=>change('moderate',target(r),'처리했어요.')))))
  modal(dummy()?'둘이서 체험하기':S.host?'모임 관리':'초대 모임',p(dummy()?'친구와 각자 휴대폰 한 대씩 준비하세요. ① 한 명이 연습 방을 만드세요. ② 한 명 초대하기를 눌러 주소를 친구에게 보내세요. ③ 각자 가상 사례와 소개를 공개한 뒤 두 사람 메뉴에서 서로를 선택하세요.':'이 방은 '+niceDate(S.expires)+'까지 열려 있어요. 최대 40명이 함께합니다.'),
  S.demo&&note('연습은 만 19세 이상만 참여해 주세요. 가상 별칭과 예시만 사용하고 개인정보를 쓰지 마세요.'),
- dummy()?bar(primary('연습 방 만들기',()=>ask('새 연습 방을 만들까요?','이전 체험은 이어서 볼 수 없어요. 만 19세 이상이며 가상 사례만 쓰는 데 동의해 주세요.','동의하고 만들기',()=>change('practice',{accept:true},'',rooms))),S.live&&btn('초대 방 개설',host)):
- box(S.host&&primary('한 명 초대하기',invite),opt('소개 공개와 해설 공유 설정',editMe),opt('내 해설 준비',birth),opt('선택과 연결 확인',()=>go('pair')),btn('새로고침',refresh)),
+ dummy()?bar(primary('연습 방 만들기',()=>ask('새 연습 방을 만들까요?','이전 체험은 이어서 볼 수 없어요. 만 19세 이상이며 가상 사례만 쓰는 데 동의해 주세요.','동의하고 만들기',()=>change('practice',{accept:true},'',rooms)))):
+ box(S.host&&primary('한 명 초대하기',invite),S.management&&manage(),opt('소개 공개와 해설 공유 설정',editMe),opt('내 해설 준비',birth),opt('선택과 연결 확인',()=>go('pair')),btn('새로고침',refresh)),
  S.host&&reports.length?box(hd('신고 내역'),reports):null,hr(),sub(S.host?'방 닫기':'방 나가기',exitRoom))
 }
 async function invite(){
  const r=await call('invite')
  const link=location.origin+'/#join='+r.invite
  const text=h('textarea','');text.value=link;text.readOnly=true;text.setAttribute('aria-label','일회용 초대 주소')
- modal('한 명 초대하기',p('15분 동안 한 번만 쓸 수 있어요. 신뢰하는 성인 한 명에게만 전달하세요. 주소로 들어온 뒤 같은 브라우저로 이용하세요.'),text,
- bar(primary('주소 복사',async()=>{try{await navigator.clipboard.writeText(link);toast('복사했어요.')}catch{text.select();toast('선택된 주소를 복사해 주세요.')}}),btn('내 소개 설정',editMe)))
+ modal('한 명 초대하기',p('15분 동안 한 번만 쓸 수 있어요. 신뢰하는 성인 한 명에게만 전달하세요. 주소로 들어온 뒤 같은 브라우저로 이용하세요.'),text,!S.demo&&note('초대받은 분에게 확인번호 6자리를 개인적으로 받으세요. 직접 초대한 분인지 확인한 다음 승인하세요.'),
+ bar(primary('주소 복사',async()=>{try{await navigator.clipboard.writeText(link);toast('복사했어요.')}catch{text.select();toast('선택된 주소를 복사해 주세요.')}}),S.demo?btn('내 소개 설정',editMe):btn('확인번호 승인',rooms)))
 }
-function host(){
- modal('초대 방 개설',form([field('key','운영자 키','',150,'password'),tick('accept','만 19세 이상이고 방의 24시간 보관에 동의합니다.',false,true)],'개설하기',d=>change('host',d,'',rooms)))
+function manage(){
+ const m=S.management
+ return box(hd('초대한 사람 확인'),small('신청 대기 '+m.waiting+'명 · 승인 '+m.members.length+'명'),p('본인에게 직접 받은 번호만 입력하세요. 번호를 모르는 사람은 승인하지 마세요.'),
+ form([field('code','확인번호 6자리','',6)],'참여 승인',d=>change('approve',d,'승인했습니다.',rooms)),
+ bar(btn('명단 새로고침',()=>change('state',{},'',rooms)),btn('미사용 초대와 대기 취소',()=>ask('남은 초대를 취소할까요?','승인한 분은 계속 참여합니다.','취소 확정',()=>change('resetPending',{},'취소했습니다.',rooms)))),
+ m.members.map(x=>line(b(x.nick),sub('참여 종료',()=>ask('참여를 종료할까요?',x.nick+' 님의 기록과 연결을 지웁니다.','종료',()=>change('dismiss',{target:x.id},'종료했습니다.',rooms))))),hr())
+}
+function waitForHost(){
+ close();$('nav').replaceChildren();aside.replaceChildren();$('#state').textContent='승인 대기'
+ main.replaceChildren(title('초대받은 분인지 확인할게요'),p('아래 번호를 초대한 방장에게 직접 알려 주세요. 다른 분과 공유하지 마세요.'),h('div','report',small('내 확인번호'),h('strong','',S.code),p(niceDate(S.expires)+'까지 유효')),
+ p('방장에게 승인받은 뒤 이 화면에서 계속하세요.'),bar(primary('승인 확인',async()=>{await call('state');if(S.pending)return toast('아직 확인 중입니다.');if(S.start){startPage();return toast('신청이 만료되거나 취소됐어요.')}go('me');birth()}),btn('신청 취소',async()=>{await call('exit');startPage()})))
+}
+function organizer(ticket){
+ if(S.me&&!S.demo){go('me');return rooms()}
+ if(S.pending)return waitForHost()
+ if(S.practice){go('me');return toast('연습 방에서 나간 뒤 전용 실행기를 다시 열어 주세요.')}
+ const [room,code]=ticket.split('.')
+ close();$('nav').replaceChildren();aside.replaceChildren()
+ main.replaceChildren(title('실전 테스트 방 개설'),p('방장 전용입니다. 이 주소는 2분 동안 한 번만 사용할 수 있습니다. 남에게 전달하지 마세요.'),
+ form([tick('accept','만 19세 이상이며 모임 기록을 개설 후 최대 24시간 보관하는 데 동의합니다.',false,true)],'초대 전용 방 열기',async d=>{await call('redeem',{...d,room,ticket:code});go('me');rooms()}))
 }
 function startPage(ticket){
  close();tab='home';scope='모두';filter={};focusId='';$('nav').replaceChildren();aside.replaceChildren();$('#state').textContent='루오넬'
  if(ticket){
   const [room,code]=ticket.split('.')
   main.replaceChildren(title('같이 이야기할까요?'),p('초대받은 방은 개설 후 최대 24시간 열려요. 별칭과 소개는 직접 공개할 때만 다른 사람에게 보여요.'),
-  note('기존 체험에서 벗어나 초대받은 방으로 이동합니다. 연습 방은 가상 사례만 사용하세요.'),
-  form([tick('accept','만 19세 이상이며 모임 참여와 방 종료 시까지의 기록 보관에 동의합니다.',false,true)],'초대 수락',async d=>{await call('enter',{...d,room,ticket:code});go('me');editMe()}),sub('돌아가기',init))
- }else main.replaceChildren(title('나를 알고, 함께 걷기'),p('내가 편한 대화에서 시작해 함께하고 싶은 사람을 찾아보세요.'),bar(primary('가상 체험 시작',async()=>{await call('demo');go('home')}),S.live&&btn('초대 방 개설',host)))
+  note('실전 방에서는 초대한 방장에게 직접 번호를 알려 승인받아야 합니다. 연습 방은 가상 사례만 사용하세요. 참여를 거절하면 입장하지 않습니다.'),
+  form([tick('accept','만 19세 이상이며 모임 참여와 방 종료 시까지의 기록 보관에 동의합니다.',false,true)],'초대 수락',async d=>{await call('enter',{...d,room,ticket:code});if(S.pending)return waitForHost();go('me');editMe()}),sub('돌아가기',init))
+ }else main.replaceChildren(title('나를 알고, 함께 걷기'),p('내가 편한 대화에서 시작해 함께하고 싶은 사람을 찾아보세요.'),bar(primary('가상 체험 시작',async()=>{await call('demo');go('home')})))
 }
 async function install(){
  if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)return toast('이미 앱으로 이용 중입니다.')
@@ -513,6 +534,8 @@ async function init(){
  const hash=location.hash.slice(1);history.replaceState(null,'',location.pathname)
  try{
   await call('state')
+  if(S.pending)return waitForHost()
+  if(/^organize=[a-f0-9]{32}\.[a-f0-9]{32}$/.test(hash))return organizer(hash.slice(9))
   if(/^join=[a-f0-9]{32}\.[a-f0-9]{32}$/.test(hash))return startPage(hash.slice(5))
   if(S.start)await call('demo')
   if(!S.me)throw Error('세션을 시작할 수 없어요.')
