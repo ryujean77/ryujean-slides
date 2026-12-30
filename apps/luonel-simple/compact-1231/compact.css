@@ -1,0 +1,81 @@
+.brief .trail{display:flex;flex-wrap:wrap;align-items:center;gap:.55em;margin-top:.78em}
+.brief .trail>*{position:static;display:inline-flex;font-weight:650;font-size:.82em;line-height:1.22;padding:.68em 1.12em;border-radius:2em;margin:0;text-decoration:none}
+.brief .trail .visit{background:none;border:1px solid var(--olive);color:var(--olive)}
+.brief .trail .visit:hover{background:#dee2cf}
+.brief .hint{font-size:.82em;color:#54442f;line-height:1.43;margin-top:.8em}
+.brief .hint .verb{color:var(--olive);text-underline-offset:3px}
+.brief .modes .trail .visit{color:white;border-color:#fff9}
+.brief .modes .trail .visit:hover{background:#fff2}
+.brief .modes .trail{order:4}
+.brief .modes .lead,.brief .modes .hint,.brief .modes .verb,.brief .modes small{color:#ffecd3}
+.brief .modes .lead{order:2;border-color:var(--peach)}
+.brief .modes .hint{order:3}
+.brief .modes p{margin:.55em 0}
+.brief .modes.map dl>div{padding:.55em 0}
+.brief .modes .note{margin:.35em 0 .75em}
+.brief .modes h1{font-size:1.8em}
+.brief .agreement figure{color:white}
+.brief .agreement figure strong{color:var(--peach)}
+.brief .agreement dd{font-weight:590}
+.brief .lead{font-size:.88em;margin-top:.85em}
+.brief .speech{font-size:1.1em;margin-top:.78em}
+.brief .copy+.copy,.brief .note{margin-top:.78em}
+.brief .hint,.brief .note{font-size:max(.81em,14px)}
+@media(min-aspect-ratio:11/10){
+ .brief section:not(.cover,.cinematic,.end,.modes) article{padding:1em 4.25vw;line-height:1.43}
+ .brief section:not(.cover,.cinematic,.end) h1{font-size:1.82em}
+ .brief .copy{margin-top:.78em}
+ .brief .bridge{margin-bottom:.85em}
+}
+@media(max-aspect-ratio:11/10){
+ .brief section:not(.cover,.cinematic,.end,.modes) article{padding:1em 6vw;line-height:1.43}
+ .brief section:not(.cover,.cinematic,.end) h1{font-size:1.64em}
+ .brief .trail{margin-top:.72em}
+ .brief .trail>*{font-size:.88em}
+ .brief .agreement figure{max-height:none;padding:1em 6vw}
+ .brief .agreement dl>div{padding:.4em .8em;margin:.35em 0}
+ .brief .copy,.brief .lead,.brief .note,.brief .speech,.brief .copy+.copy{margin-top:.65em}
+ .brief .modes.map dl>div{padding:.52em 0}
+ .brief .bridge{margin-bottom:.68em}
+ .brief .photo figure{min-height:19dvh}
+}
+@media(max-aspect-ratio:11/10) and (max-height:760px){
+ .brief section:not(.cover,.cinematic,.end,.modes) article{padding:.72em 5.8vw;line-height:1.35}
+ .brief section:not(.cover,.cinematic,.end) h1{font-size:1.52em}
+ .brief .trail>*{font-size:14px;padding-inline:.88em}
+ .brief .trail,.brief .copy,.brief .copy+.copy,.brief .lead,.brief .hint,.brief .speech,.brief .note{margin-top:.5em}
+ .brief .bridge{margin-bottom:.5em}
+ .brief .modes.map dl>div{padding:.35em 0}
+ .brief .photo figure{min-height:16dvh}
+ .brief .pair img{max-height:18dvh}
+}
+@media(max-width:350px) and (max-height:700px){
+ .brief section:not(.cover,.cinematic,.end){font-size:15px}
+ .brief .trail{gap:.35em}
+ .brief .trail>*{font-size:13px;padding-inline:.7em}
+}
+@media(min-aspect-ratio:11/10) and (max-height:540px){
+ .brief section:not(.cover,.cinematic,.end,.modes) article{padding:.52em 2.8vw;line-height:1.3;font-size:15px}
+ .brief section:not(.cover,.cinematic,.end) h1{font-size:1.5em}
+ .brief .copy,.brief .copy+.copy,.brief .lead,.brief .hint,.brief .note,.brief .trail,.brief .speech{margin-top:.4em}
+ .brief .trail>*{min-height:38px;font-size:13px}
+ .brief .modes.map dl>div{padding:.28em 0}
+ .brief .modes{font-size:14px;line-height:1.28;padding:.5em 4vw}
+ .brief .bridge{margin-bottom:.45em}
+}
+@media print{.brief .trail{display:none}}
+.brief .venues.map{padding-block:1.15em}
+.brief .venues.map dl>div{padding:.38em 0}
+@media(max-aspect-ratio:11/10) and (max-height:760px){
+ .brief .venues.map{padding:.68em 5vw;line-height:1.32}
+ .brief .venues.map dl>div{padding:.24em 0}
+ .brief .venues .note{margin:.16em 0 .45em}
+ .brief .venues .lead{margin-top:.5em}
+ .brief .venues p{margin:.4em 0}
+}
+@media(min-aspect-ratio:11/10) and (max-height:540px){
+ .brief .venues.map{padding-block:.32em}
+ .brief .venues.map dl>div{padding:.17em 0}
+ .brief .venues .note{margin:0}
+ .brief .venues p{margin:.15em 0}
+}
