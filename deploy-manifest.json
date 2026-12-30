@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-30T07:47:45.079Z",
-  "commit": "60bdd5f3c7f240534dc2f66737ee9776e999c7f3",
-  "fileCount": 2736,
+  "generatedAt": "2026-12-30T07:58:59.075Z",
+  "commit": "41fe854b27ac73d1307de147c253481761cd1a01",
+  "fileCount": 2746,
   "files": [
     {
       "path": ".githooks/pre-commit",
@@ -1118,6 +1118,46 @@
     {
       "path": "apps/luonel-simple/orange.webp",
       "size": 9914
+    },
+    {
+      "path": "apps/luonel-simple/pair-icon-1230/app.webmanifest",
+      "size": 725
+    },
+    {
+      "path": "apps/luonel-simple/pair-icon-1230/favicon.svg",
+      "size": 364
+    },
+    {
+      "path": "apps/luonel-simple/pair-icon-1230/icon-180.png",
+      "size": 4167
+    },
+    {
+      "path": "apps/luonel-simple/pair-icon-1230/icon-192.png",
+      "size": 4484
+    },
+    {
+      "path": "apps/luonel-simple/pair-icon-1230/icon-512.png",
+      "size": 13764
+    },
+    {
+      "path": "apps/luonel-simple/pair-icon-1230/index.html",
+      "size": 1710
+    },
+    {
+      "path": "apps/luonel-simple/pair-icon-1230/mark.png",
+      "size": 4484
+    },
+    {
+      "path": "apps/luonel-simple/pair-icon-1230/mark512.png",
+      "size": 13764
+    },
+    {
+      "path": "apps/luonel-simple/pair-icon-1230/style.css",
+      "size": 17133
+    },
+    {
+      "path": "apps/luonel-simple/pair-icon-1230/sw.js",
+      "size": 730
     },
     {
       "path": "apps/luonel-simple/pretendard.woff2",
