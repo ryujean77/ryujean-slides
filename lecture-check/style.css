@@ -124,4 +124,35 @@ header,footer,#notice,#inbox>.line,main>section:not(#inbox),.record:not(.printin
 main.wrap,.office main,#inbox,.record{width:100%;max-width:none;padding:0;margin:0;box-shadow:none;border:0}
 .printing:before{content:"강의 확인 내역 · 테스트용";display:block;text-align:center;font-size:23pt;margin:14mm 0}
 body:after{content:"강사사인 · 시연용 · 제출 불가";position:fixed;bottom:0;font-size:11pt}
+}@media screen {
+body.teacher,body.office{--ink:#191f28;--paper:#f2f5f9;--edge:#e6ebf2;--muted:#556476;--accent:#e8f3ff;--blue:#1769df;letter-spacing:-.03em}
+.teacher .wrap,.office .wrap{max-width:590px}
+.brand svg,.plain,.slot[open] summary,#step,#total{color:var(--blue)}
+.plain{text-decoration:none}.teacher .hero,.office main{background:transparent;box-shadow:none;margin:0;padding:12px 0}
+.teacher .hero p,.office .formal p,#editor p{color:var(--muted);font-size:15px}
+.teacher .hero button,.primary,.office .primary{background:var(--blue);color:white;border:none;border-radius:14px}
+.teacher .primary,.office .primary{min-height:55px;font-size:17px}
+.teacher .hero button{padding-inline:20px}
+.teacher .record,.office .record,#editor{border:none;padding:clamp(18px,5vw,30px);border-radius:23px}
+.editing #inbox,.editing .hero,.office #inbox>.line{display:none}
+#editor{margin-top:0}#editor h1,.office .formal h1{font:750 clamp(23px,5.8vw,29px)/1.4 -apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif;letter-spacing:-.055em}
+#editor p{margin:10px 0 20px}#editor>.line{justify-content:flex-start;height:36px}
+#closeForm{margin-left:auto}#prev,#closeForm{padding:0 6px}
+progress{display:block;width:100%;border:none;border-radius:8px;height:5px;overflow:hidden;margin:16px 0 30px;accent-color:var(--blue)}
+progress::-webkit-progress-bar{background:var(--paper)}progress::-webkit-progress-value{background:var(--blue)}
+.fields{grid-template-columns:1fr;gap:18px}
+label{color:#48576a}input:not([type=checkbox]),.office textarea{background:var(--paper);border:1px solid transparent;border-radius:13px;min-height:51px;padding:12px;color:var(--ink);margin-top:7px}
+.check input{accent-color:var(--blue)}
+#send{margin-top:16px}#summary{background:#f4f8fc;border-radius:16px;margin:18px 0 24px;padding:16px;font-size:14px}
+#summary div{margin:5px 0}
+.teacher .outline,.office .outline{border:none;background:#eaf3ff;color:#155cc5;border-radius:13px}
+.share .yellow{border-radius:14px;min-height:52px}
+.office .formal{border:0;text-align:left;padding-bottom:0}
+#inbox,.office #inbox{margin-top:15px}
+.office .decision summary{text-align:center;font-size:15px;color:var(--muted)}
+.office .sum{text-align:left}.office .check{margin:10px 0}
+.teacher .slot button:disabled{display:none}
+#notice.success,.record .signed{background:#deefff;color:#104c9a}
+#filter{border:0;border-radius:13px;font-size:14px}
+footer{font-size:13px;padding-top:12px;margin-top:16px}
 }

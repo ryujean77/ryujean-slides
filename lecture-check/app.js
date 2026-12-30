@@ -125,21 +125,39 @@ function sharing(r){
   box.append(tools);return box
 }
 
+let stage=0;
+const screens=['basics','schedule','review'];
+function displayStep(index){
+  stage=index;
+  screens.forEach((s,i)=>$('#'+s).hidden=i!==stage);
+  $('#prev').hidden=stage===0;
+  $('#step').textContent=(stage+1)+' / 3';
+  $('progress').value=stage+1;
+  $('#send').textContent=stage===2?(editing?'수정한 링크 만들기':'확인 요청 링크 만들기'):'다음';
+  if(stage===2){
+    const f=form.elements;
+    const summary=$('#summary');
+    summary.replaceChildren(el('h3',f.course.value),el('p',f.org.value+' · '+$('#total').textContent));
+    for(const row of readRows())summary.append(el('div',row.date+'　'+row.start+' – '+row.end+' · 휴게 '+row.pause+'분'))
+  }
+  window.scrollTo(0,0)
+}
 function openEditor(record=null){
   editing=record;requestKey=random();form.reset();
-  const data=record?.data||{org:'연습 교육원',course:'기록 실습 예시',teacher:'강사 A',place:'온라인 실습실',
-    rows:[22,15,8,1].map(offset=>({date:new Date(Date.parse(today)-offset*86400000).toISOString().slice(0,10),
-                                  start:'13:00',end:'14:30',pause:0}))};
+  const data=record?.data||{org:'연습 교육원',course:'기록 실습 예시',teacher:items[0]?.data.teacher||'강사 A',place:'',
+    rows:[{date:new Date(Date.parse(today)-86400000).toISOString().slice(0,10),start:'13:00',end:'14:30',pause:0}]};
   for(const input of form.querySelectorAll('.fields input')){input.setCustomValidity('');input.value=data[input.name]}
-  $('#editTitle').textContent=record?'요청 수정 · '+record.id+'번':'강의 확인 요청';
   $('#reason').hidden=!record;
-  $('#reason').textContent=record?'수정 사유　'+record.events.at(-1).note:'';
+  $('#reason').textContent=record?'수정 요청　'+record.events.at(-1).note:'';
   $('#rows').replaceChildren();data.rows.forEach(r=>appendRow(r));
-  $('#send').textContent=record?'수정한 요청 링크 만들기':'확인 요청 링크 만들기';
   $('#compose').hidden=true;form.hidden=false;$('#closeForm').hidden=!items.length;
-  refreshTotal();if(items.length)form.scrollIntoView({block:'start'})
+  document.body.classList.add('editing');
+  refreshTotal();displayStep(0)
 }
-function closeEditor(){editing=null;form.hidden=true;$('#compose').hidden=false}
+function closeEditor(){
+  editing=null;form.hidden=true;$('#compose').hidden=false;document.body.classList.remove('editing')
+}
+$('#prev').onclick=()=>displayStep(stage-1);
 $('#compose').onclick=()=>{announce();openEditor()};
 $('#closeForm').onclick=closeEditor;
 function appendRow(data){
@@ -162,7 +180,7 @@ function readRows(){
   })
 }
 function refreshTotal(){
-  $('#verified').checked=false;
+
   const rows=readRows();let total=0,valid=true;
   rows.forEach((r,i)=>{
     const block=$('#rows').children[i],fields=[...block.querySelectorAll('input')];
@@ -180,20 +198,29 @@ function refreshTotal(){
   $('#add').disabled=rows.length===4;
   $('#total').textContent=rows.length+'회 · '+(valid?duration(total):'일정 확인 필요')
 }
-form.addEventListener('input',e=>{if(e.target.id!=='verified'){e.target.setCustomValidity('');refreshTotal()}});
+form.addEventListener('input',e=>{{e.target.setCustomValidity('');refreshTotal()}});
 form.addEventListener('invalid',e=>{const block=e.target.closest('details');if(block)block.open=true},true);
+
 form.onsubmit=e=>{
   e.preventDefault();
-  const data={rows:readRows()};
-  for(const f of form.querySelectorAll('.fields input')){
-    if(!f.value.trim()){f.setCustomValidity('내용을 입력해 주세요.');f.reportValidity();return}
-    data[f.name]=f.value.trim()
+  const panel=$('#'+screens[stage]);
+  for(const field of panel.querySelectorAll('input')){
+    if(field.required&&!field.value.trim())field.setCustomValidity('내용을 입력해 주세요.');
+    if(!field.reportValidity())return
   }
-  submit({action:editing?'resend':'send',key:requestKey,confirmed:$('#verified').checked,
-    id:editing?.id,version:editing?.version,data},'링크가 준비됐습니다. 카카오톡으로 담당자에게 보내세요.',
-    ()=>{closeEditor();$('#filter').value=''})
+  if(stage===1){
+    const i=readRows().findIndex(s=>Date.parse(s.date+'T'+s.end+':00+09:00')>Date.now()+offset);
+    if(i>=0){
+      const input=$('#rows').children[i].querySelectorAll('input')[2];
+      input.setCustomValidity('이미 끝난 수업 시간을 입력해 주세요.');input.reportValidity();return
+    }
+  }
+  if(stage<2){displayStep(stage+1);return}
+  const data={rows:readRows()};
+  for(const f of form.querySelectorAll('.fields input'))data[f.name]=f.value.trim()||'미기재';
+  submit({action:editing?'resend':'send',key:requestKey,confirmed:true,id:editing?.id,version:editing?.version,data},
+    '링크가 준비됐어요. 카톡으로 담당자에게 보내세요.',()=>{closeEditor();$('#filter').value=''})
 };
-
 
 function decision(r){
   const node=$('#decision').content.firstElementChild.cloneNode(true);
@@ -201,7 +228,7 @@ function decision(r){
   const base={id:r.id,version:r.version};
   check.onchange=()=>approve.disabled=!check.checked;
   approve.onclick=()=>{
-    if(check.checked&&confirm(r.id+'번 '+r.data.course+' · '+duration(r.data.total)+'을 승인할까요? 승인 후 수정할 수 없습니다.'))
+    if(check.checked)
       submit({...base,action:'approve',confirmed:true},'승인 완료 · 강사와 관리자 화면에 반영됩니다.')
   };
   reason.oninput=()=>reason.setCustomValidity('');
@@ -237,6 +264,7 @@ function card(r){
   if(role==='office'&&r.status==='pending')item.append(decision(r));
   if(r.status==='approved'){
 
+    if(role==='teacher')item.append(el('p','이력에 추가됐어요. 30일 안에 본인 PC의 강사 화면을 열면 이력서와 계획서를 보낼 수 있어요.'));
     item.append(btn('승인 내역 인쇄 / PDF','outline',()=>{
       item.classList.add('printing');window.print()
     }))
