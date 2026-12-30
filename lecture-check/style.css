@@ -168,7 +168,13 @@ footer{font-size:13px;padding-top:12px;margin-top:16px}
 #shelf a{border:0;color:#1769df;background:transparent}
 .remember{font-size:13px;color:#546173;margin-top:16px}
 .reviewer,.issued,.fileTools,.lookup{margin:14px 0;padding:16px;border-radius:17px;background:#f3f7fc}
-.reviewer{display:grid;gap:10px}
+.reviewer{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.reviewer input:not([type=checkbox]){width:100%;min-width:0;min-height:50px;font-size:17px;background:white;border:1px solid #cbd9ed;padding:12px;border-radius:12px}
+.reviewer input[autocomplete=one-time-code]{font-variant-numeric:tabular-nums;font-size:19px}
+.reviewer [role=status]{color:#1456af;font-weight:650}
+.reviewer [role=status]:empty{display:none}
+.reviewer .plain{font-size:14px;min-height:36px}
+footer a{color:#26578d}
 .reviewer label:not(.check){display:flex;align-items:center;justify-content:space-between;gap:6px}
 .reviewer select{width:65%;border:0;border-radius:12px}
 .reviewer select,.reviewer option{font-size:15px}

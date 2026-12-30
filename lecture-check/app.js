@@ -50,7 +50,7 @@ function finish(title,detail){
   window.scrollTo(0,0)
 }
 async function call(payload,auth=ticket){
-  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),payload.action==='sendPin'?26000:12000);
   try{
     const response=await fetch(API,{method:'POST',headers:{Authorization:'Bearer '+auth,'Content-Type':'application/json'},
       body:JSON.stringify(payload),credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',signal:controller.signal});
@@ -120,7 +120,7 @@ async function refresh(force=false){
 function sharing(r){
   const box=el('section','','share');
   const link=publicURL()+'#'+r.ticket;
-  const message='[강사사인] 강의 내역 확인을 부탁드립니다. '+(r.mailRequired?'Chrome 또는 Safari에서 열고 Google 업무 이메일 확인 후 발급해 주세요.':'가입 없이 승인하거나 수정을 요청하실 수 있습니다.')+'\n'+expiry(r.expires)+'까지 (한국 시간)\n'+link;
+  const message='[강사사인] 강의 내역 확인을 부탁드립니다. '+(r.mailRequired?'업무 메일로 인증번호를 받아 확인 후 발급해 주세요. 가입은 필요 없어요.':'가입 없이 승인하거나 수정을 요청하실 수 있습니다.')+'\n'+expiry(r.expires)+'까지 (한국 시간)\n'+link;
   const info=el('p',expired(r)?'기한이 지났습니다. 링크를 재발급하세요.':expiry(r.expires)+'까지 · 이 요청 한 건만 열립니다. 담당자와의 1:1 채팅에 보내세요.');
   if(r.mailRequired)box.append(el('strong','담당자 이메일 확인 필요'));
   box.append(info);
@@ -481,14 +481,70 @@ function drivePanel(){
     box.append(el('small','선택 사항 · 이 앱에서 만든 파일의 접근 권한을 허용하세요. 카톡에서는 기본 브라우저로 열어 주세요.'))
   }else{
     box.append(el('strong','Drive 자동 저장 중 · '+drive.label),
-      el('p',count+'건 저장 완료'+(waiting?' · '+waiting+'건 저장 대기':'')+'  /  '+expiry(drive.expires).slice(0,10)+'까지 연결'))
+      el('p',count+'건 저장 완료'+(waiting?' · '+waiting+'건 저장 대기':'')));
+    if(drive.expires<Date.now()+8*86400000)box.append(el('p','현재 연결은 '+expiry(drive.expires).slice(0,10)+'까지예요. 기존 테스트 계정은 한 번 다시 연결하세요.'),btn('Google 다시 연결','outline',googleLogin))
   }
   const details=el('details');details.append(el('summary','자동 저장 안내'+(drive?' · 연결 해제':'')),
-    el('p','이 브라우저의 강의만 연결돼요. 테스트 연결은 최대 7일이에요. 만료 후 다시 로그인하세요. 저장된 PDF는 연결이 끝나도 내 Drive에 남아요. 다른 기기에서는 Drive에서 확인하세요.'));
+    el('p','이 브라우저의 확인서를 저장할 때 권한을 자동으로 갱신해요. 마지막 연결·저장 후 180일간 사용하지 않거나 Google 권한이 만료되면 다시 연결해 주세요. 연결이 끝나도 저장된 PDF는 내 Drive에 남아요.'));
   if(drive)details.append(btn('연결 해제','outline',()=>{
     if(confirm('앞으로 자동 저장하지 않습니다. 이미 저장된 PDF는 내 Drive에 남아요.'))submit({action:'disconnect'},'연결을 해제했어요.')
   }));
   box.append(details)
+}
+function emailStep(section){
+  let cooldown=0;
+  const address=el('input'),code=el('input'),result=el('small');
+  result.setAttribute('role','status');
+  address.type='email';address.required=true;address.autocomplete='email';address.inputMode='email';
+  address.maxLength=254;address.placeholder='name@company.co.kr';address.autocapitalize='none';address.spellcheck=false;
+  address.setAttribute('aria-label','기관 이메일 주소');
+  code.type='text';code.inputMode='numeric';code.autocomplete='one-time-code';code.maxLength=6;
+  code.placeholder='인증번호 6자리';code.setAttribute('aria-label','인증번호 6자리');
+  const hint=el('small','본인이 사용하는 업무 메일을 입력하세요. Google 계정이 없어도 돼요.');
+  const send=btn('인증번호 받기','primary',async()=>{
+    address.value=address.value.trim();
+    if(!address.reportValidity())return;
+    if(Date.now()<cooldown)return;
+    send.disabled=address.disabled=true;result.textContent='인증번호를 보내고 있어요.';
+    try{
+      const res=await call({action:'sendPin',email:address.value});
+      pinReady=true;code.value='';showCode();code.focus();
+      result.textContent='인증번호를 보냈어요. 메일이 없으면 스팸함도 확인해 주세요.';
+      cooldown=res.retryAt-offset;
+      function tick(){
+        if(!section.isConnected)return;
+        const n=Math.ceil((cooldown-Date.now())/1000);
+        send.textContent=n>0?'다시 받기 · '+n+'초':'인증번호 다시 받기';
+        send.disabled=n>0;
+        if(n>0)setTimeout(tick,1000)
+      }
+      tick()
+    }catch(e){result.textContent=e.message;send.disabled=false}
+    finally{address.disabled=false}
+  });
+  const confirmPin=btn('인증번호 확인','primary',async()=>{
+    if(!/^\d{6}$/.test(code.value)){result.textContent='숫자 6자리를 입력하세요.';code.focus();return}
+    confirmPin.disabled=true;send.disabled=true;result.textContent='번호를 확인하고 있어요.';
+    try{
+      verified=await call({action:'verifyPin',pin:code.value});pinReady=false;render();
+      setTimeout(()=>{if(!done){verified=null;refresh(true);announce('15분이 지나 다시 인증이 필요해요.',true)}},900000)
+    }catch(e){result.textContent=e.message;code.select();confirmPin.disabled=false;send.disabled=Date.now()<cooldown}
+  });
+  const edit=btn('주소 바꾸기','plain',()=>{showAddress();result.textContent='';address.focus()});
+  function showCode(){
+    hint.textContent=(address.value?address.value+' · ':'받은 메일 확인 · ')+'10분 이내에 입력하세요. 5회 오류 시 만료돼요.';
+    address.hidden=true;code.hidden=confirmPin.hidden=edit.hidden=false;
+    send.className='plain';send.hidden=!address.value
+  }
+  function showAddress(){
+    hint.textContent='본인이 사용하는 업무 메일을 입력하세요. Google 계정이 없어도 돼요.';
+    address.hidden=send.hidden=false;send.className='primary';
+    code.hidden=confirmPin.hidden=edit.hidden=true;
+    if(Date.now()>=cooldown)send.textContent='인증번호 받기'
+  }
+  for(const f of [address,code])f.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();(f===address?send:confirmPin).click()}};
+  section.append(hint,address,code,confirmPin,result,send,edit);
+  if(pinReady)showCode();else showAddress()
 }
 function decision(r){
   const node=$('#decision').content.firstElementChild.cloneNode(true);
@@ -497,26 +553,13 @@ function decision(r){
   const section=el('div','','reviewer');
   if(ticket.startsWith('g2')){
     section.append(el('h3',verified?'이메일 확인 완료':'담당자 이메일 확인'+(r.mailRequired?'':' · 선택')));
-    if(pinReady&&!verified){
-      const field=el('input'),label=el('label','메일 인증번호');
-      field.type='text';field.inputMode='numeric';field.autocomplete='one-time-code';field.maxLength=6;field.placeholder='숫자 6자리';
-      label.append(field);
-      const report=el('small');report.setAttribute('role','status');
-      const go=btn('인증번호 확인','primary',async()=>{
-        if(!/^\d{6}$/.test(field.value)){report.textContent='숫자 6자리를 입력하세요.';return}
-        go.disabled=true;
-        try{
-          verified=await call({action:'verifyPin',pin:field.value});render();
-          setTimeout(()=>{if(!done){verified=null;refresh(true);announce('다시 인증해 주세요.',true)}},900000)
-        }catch(e){report.textContent=e.message;go.disabled=false}
-      });
-      section.append(label,go,report,el('small','10분 이내 입력 · 5회 오류 시 만료돼요. Google 계정으로도 확인할 수 있어요.'))
-    }
     if(verified)section.append(el('strong',verified.mail));
-    else section.append(el('p','업무용 Google 계정을 선택하세요. 개인 Gmail은 소속 미확인으로 표시돼요. 강사사인 회원가입은 필요 없어요.'),
-      btn('Google로 이메일 확인','primary',googleLogin),el('small','카톡에서 열리지 않으면 링크를 복사해 Chrome이나 Safari에서 열어 주세요.'));
+    else{
+      emailStep(section);
+      section.append(btn('Google 계정으로 확인하기','outline',googleLogin))
+    }
   }
-  section.append(el('small','이메일 원문은 보관하지 않아요. 확인 방식·업무 도메인·시각은 발급 기록과 양쪽 PDF에 남아요. 서버 기록은 요청일로부터 30일, 각자 보관한 PDF는 삭제할 때까지 유지돼요. 기관 권한은 별도 확인이 필요해요.'));
+  section.append(el('small','발송에는 Google 메일 서비스를 사용해요. 확인서에는 이메일 전체 대신 확인 방식·도메인·시각이 남아요. 서버 기록은 요청 후 30일, PDF는 각자 삭제할 때까지 보관돼요. 기관 권한은 별도 확인이 필요해요.'));
   node.prepend(section);
   check.parentElement.replaceChildren(check,el('span','강의 내용과 시간이 맞으며 위 기록의 보관과 대조에 동의합니다.'));
   check.disabled=r.mailRequired&&!verified;

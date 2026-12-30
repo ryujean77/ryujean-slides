@@ -8,7 +8,7 @@
 <title>강사사인 · 강의 확인 요청</title>
 <meta property="og:title" content="강사사인 · 강의 확인 요청">
 <meta property="og:description" content="회원가입 없이 수업 내역을 검토하고 승인하거나 수정을 요청하세요.">
-<link rel="stylesheet" href="./style.css?v=login2"><script defer src="./app.js?v=login2"></script>
+<link rel="stylesheet" href="./style.css?v=office1"><script defer src="./app.js?v=office1"></script>
 </head>
 <body>
 <header><div class="wrap">
@@ -47,7 +47,7 @@
 <label>강의 장소 <small>선택</small><input name="place" placeholder="미기재" maxlength="36"></label>
 </div>
 <label class="check" id="mailChoice"><input type="checkbox" id="needMail" checked>담당자 이메일 확인 후 발급</label>
-<p id="mailHelp">Google Workspace 또는 Gmail로 확인해요. 다른 메일만 쓰는 담당자는 체크를 풀고 링크로 요청하세요.</p>
+<p id="mailHelp">담당자가 업무 이메일로 인증번호를 받아요. Google 계정이 없어도 돼요.</p>
 <p>담당자 한 분에게만 링크를 보내세요. 이 강의 한 건만 열려요.</p>
 </section>
 <button id="send" class="primary">다음</button></form>
@@ -59,7 +59,8 @@
 </section>
 </main>
 <footer class="wrap"><span id="indicator" role="status"></span>
-<p>강사사인 테스트 · 예시 정보만 사용하세요. 실제 개인정보를 적지 마세요. 승인 결과는 공식 증명서나 본인인증이 아닙니다.</p>
+<p>강의 정보에는 예시만 사용하세요. 이메일은 본인이 사용할 수 있는 주소만 입력하세요. 시연본은 공식 증명서가 아닙니다.</p>
+<p><a href="https://lecture-check-c972b2a6.ryujean77.workers.dev/privacy" target="_blank" rel="noreferrer">개인정보 처리방침</a> · <a href="https://lecture-check-c972b2a6.ryujean77.workers.dev/terms" target="_blank" rel="noreferrer">이용 안내</a></p>
 <p>요청 링크는 72시간 동안 유효하며 처리하면 닫힙니다. 강의 항목·처리 이력은 마지막 발급 또는 취소 후 30일간 보관합니다.</p></footer>
 <template id="session">
 <details class="slot"><summary></summary><div class="times">
