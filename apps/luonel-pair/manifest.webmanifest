@@ -1,0 +1,49 @@
+{
+  "name": "루오넬",
+  "short_name": "루오넬",
+  "id": "/",
+  "scope": "/",
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#f7f2e9",
+  "background_color": "#f7f2e9",
+  "lang": "ko",
+  "description": "나를 알고 대화를 시작하는 만남",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "두 사람",
+      "url": "/#pair"
+    },
+    {
+      "name": "내 소개",
+      "url": "/#me"
+    }
+  ]
+}
+
