@@ -1,5 +1,6 @@
 if(location.hostname==='ryujean77.github.io'){location.replace('https://v2e.luonel.com/')}else{
 const icons={
+ search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6',menu:'M3 6h18M3 12h18M3 18h18',
  home:'M3 10 12 3l9 7v10h-6v-7H9v7H3Z',
  pair:'M12 8a5 5 0 1 0 0 8 5 5 0 1 0 0-8 M12 8a5 5 0 1 1 0 8 5 5 0 1 1 0-8',
  club:'M3 20v-2a5 5 0 0 1 5-5h3a5 5 0 0 1 5 5v2M9 10a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M16 4q6 3 0 6m1 3q5 1 4 7',
@@ -41,6 +42,7 @@ const run=fn=>async ev=>{try{await fn(ev)}catch(e){toast(e.message||'다시 확�
 function btn(text,fn,cls='outline',name=''){
  const el=h('button',cls,text);el.type='button'
  if(name)el.setAttribute('aria-label',name)
+ if(typeof text==='string'&&/^(선택 취소|연결 끊기|삭제|제안 지우기|방 닫기|방 나가기|모임 닫기|참여 제한)/.test(text))el.classList.add('danger')
  el.onclick=run(fn);return el
 }
 const primary=(t,f)=>btn(t,f,'primary'),sub=(t,f)=>btn(t,f,'sub'),opt=(t,f)=>btn([t,icon('right')],f,'answer')
@@ -102,7 +104,7 @@ const refresh=()=>change('state',{},'새 소식을 확인했어요.')
 function render(){
  if(!S.me)return startPage()
  $('#state').textContent=dummy()?'가상 체험':S.practice?'연습 모임':'초대 모임'
- $('nav').replaceChildren(...[['home','발견'],['pair','내 짝'],['club','동네 모임'],['talk','이야기'],['me','나']].map(([name,t])=>{
+ $('nav').replaceChildren(...[['home','홈'],['pair','두 사람'],['club','모임'],['talk','게시판'],['me','내 정보']].map(([name,t])=>{
   const item=btn([icon(name),t],()=>go(name),tab===name?'selected':'')
   if(tab===name)item.setAttribute('aria-current','page')
   return item
@@ -120,7 +122,9 @@ function render(){
 function home(){
  const list=S.users.filter(x=>Object.entries(filter).every(([k,v])=>v==='전체'||x[k]===v))
  const x=list.find(y=>y.id===focusId)||list[0]
- main.append(line(title('오늘의 발견'),btn([icon('tune'),Object.values(filter).some(v=>v!=='전체')?'필터 적용':'필터'],filters,'filter')))
+ main.append(title('무엇을 해볼까요?'),begin(),compatibility(),
+ h('div','quick',btn([icon('play'),'사용법 따라 하기'],guide.list),btn('내 소개 수정',editMe),btn('모임 찾기',()=>go('club'))),
+ line(h('h2','browse','사람 둘러보기'),btn([icon('tune'),Object.values(filter).some(v=>v!=='전체')?'조건 변경':'조건 고르기'],filters,'filter')))
  if(!x){main.append(note(p(S.users.length?'조건에 맞는 사람이 없어요.':'상대가 소개를 공개하면 이곳에서 만날 수 있어요.'),bar(btn('필터 해제',()=>{filter={};render()}),btn('새로고침',refresh),btn('모임 관리',rooms),btn('내 소개',editMe))));return}
  focusId=x.id
  const at=list.indexOf(x),move=d=>{focusId=list[(at+d+list.length)%list.length].id;render()}
@@ -133,14 +137,14 @@ function home(){
  h('div','line top',h('span','',x.area+' · '+x.topic),box(pause,round('more','소개와 안전 메뉴',()=>more(x)))),
  h('div','caption',b(x.nick+'  ·  '+x.time+'  ·  '+x.pace),h('h2',x.line.length>34?'long':'',x.line),
  h('div','actions',primary(x.connected?'대화 열기':'첫 질문 보기',()=>x.connected?chat(x):question(x)),
- round('heart',x.saved?'저장 취소':'소개 저장',()=>change('save',{target:x.id},x.saved?'저장을 취소했어요.':'내 짝에 저장했어요.'),x.saved?'saved':''),
+ round('heart',x.saved?'저장 취소':'소개 저장',()=>change('save',{target:x.id},x.saved?'저장을 취소했어요.':'두 사람에 저장했어요.'),x.saved?'saved':''),
  list.length>1&&h('div','arrows',round('left','이전 소개',()=>move(-1)),round('right','다음 소개',()=>move(1))))))
  let start
  hero.ontouchstart=e=>start=e.touches[0]
  hero.ontouchend=e=>{if(!start)return;const dx=e.changedTouches[0].clientX-start.clientX;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(e.changedTouches[0].clientY-start.clientY))move(dx<0?1:-1)}
  hero.onkeydown=e=>{if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1)}
- main.append(rings,hero,btn(['우리 둘은 어떤 점이 잘 맞을까?',icon('right')],()=>explain(x),'why'),
- line(sub('나와 맞는 사람 찾기',suggest),sub(dummy()?'둘이서 체험하기':'모임 관리',rooms)),small(S.demo?'가상 인물과 연출 영상입니다. 실제 개인정보는 쓰지 마세요.':'영상은 관심사를 표현한 연출 장면입니다.'))
+ main.append(rings,hero,btn([x.nick+' 님과 궁합 보기',icon('right')],()=>(dummy()||x.connected)&&S.me.ready&&x.ready?pairReport(x):explain(x),'why'),
+ small(S.demo?'가상 인물과 연출 영상입니다. 실제 개인정보는 쓰지 마세요.':'영상은 관심사를 표현한 연출 장면입니다.'))
  const active=rings.querySelector('.active')
  if(active)rings.scrollLeft=Math.max(0,active.offsetLeft-rings.offsetLeft-rings.clientWidth+active.offsetWidth+8)
  if(!paused&&!dlg.open)video.play().catch(()=>{if(video.isConnected&&!dlg.open){paused=true;update()}})
@@ -152,9 +156,11 @@ function filters(){
 async function suggest(mode='생활'){
  if(typeof mode!=='string')mode='생활'
  const {choices}=await call('suggest',{mode})
- modal('나와 맞는 사람',chips(['생활','이끌림','둘 다','밀침','중립','채움'],mode,suggest),
+ const labels={'생활':'취향과 생활','채움':'궁합 점수','이끌림':'끌림만','둘 다':'끌림과 마찰','밀침':'마찰만','중립':'둘 다 없음'}
+ modal('나와 맞는 사람',p('기준을 고르고 이름을 누르면 공통점과 첫 질문을 볼 수 있어요.'),
+ chips(Object.values(labels),labels[mode],label=>suggest(Object.keys(labels).find(k=>labels[k]===label))),
  p(mode==='생활'?'같은 목적을 선택한 사람 중 관심사와 생활 방식이 겹치는 순서로 세 명까지 보여 드려요.':mode==='채움'?'같은 목적을 선택하고 분석에 동의한 사람 중 서로의 부족한 부분을 많이 채우는 순서로 봅니다.':'첫 느낌에서 '+({이끌림:'이끌림만',밀침:'밀침만','둘 다':'이끌림과 밀침이 함께',중립:'두 신호 모두 없이'})[mode]+(mode==='중립'?' 나타나는 경우예요.':' 나타난 경우예요.')+' 같은 목적의 동의자 중 등록 순으로 세 명까지 보여요.'),
- small('생활 외에는 두 사람이 분석에 동의해야 해요. 첫 느낌과 채움은 따로 보세요.'),choices.length?choices.map(x=>row(person(x.id),x.why.join(' · ')||'같은 목적',()=>explain(person(x.id)))):note('이 조건에 해당하는 사람이 아직 없어요.'),btn('내 소개 변경',editMe))
+ small('취향과 생활 외의 기준은 두 사람이 분석에 동의한 경우에만 쓸 수 있어요.'),choices.length?choices.map(x=>row(person(x.id),x.why.join(' · ')||'같은 목적',()=>explain(person(x.id)))):note('이 조건에 해당하는 사람이 아직 없어요.'),btn('내 소개 변경',editMe))
 }
 
 
@@ -166,8 +172,8 @@ function more(x){
  ['부적절한 내용','개인정보 요청','불편한 대화','기타'].map(reason=>opt(reason,()=>change('report',{...target(x),reason},'신고하고 숨겼어요.'))))))
 }
 function question(x){
- modal(x.nick+'의 첫 질문',h('blockquote','',x.question),form([field('text','나만 보는 답변',x.answer,80)],'답변 기록',d=>change('answer',{...target(x),...d},'내 짝에 기록했어요.',()=>explain(person(x.id)))),
- p('내 답은 저장해 두었다가 연결되면 직접 보낼 수 있어요.'),bar(pickBtn(x),btn('둘의 이야기',()=>explain(x))))
+ modal(x.nick+'의 첫 질문',h('blockquote','',x.question),form([field('text','나만 보는 답변',x.answer,80)],'답변 기록',d=>change('answer',{...target(x),...d},'두 사람에 기록했어요.',()=>explain(person(x.id)))),
+ p('내 답은 저장해 두었다가 연결되면 직접 보낼 수 있어요.'),bar(pickBtn(x),btn('공통점 보기',()=>explain(x))))
 }
 function pickBtn(x){
  if(x.connected)return primary('대화하기',()=>chat(x))
@@ -197,12 +203,12 @@ function review(x){
 }
 function pair(){
  const ok=x=>scope==='모두'||(scope==='저장'?x.saved:scope==='선택'?x.chosen:scope==='연결'?x.connected:!!x.answer)
- main.append(line(title('내 짝'),btn('새로고침',refresh)),chips(['모두','저장','내 답','선택','연결'],scope,v=>{scope=v;render()}),
- bar(primary('맞는 사람 찾기',suggest),btn('초대와 모임',rooms)),p('세 명까지 선택할 수 있어요. 서로 고르고 둘 다 동의하면 대화가 열려요.'))
+ main.append(line(title('두 사람'),btn('새로고침',refresh)),chips(['모두','저장','내 답','선택','연결'],scope,v=>{scope=v;render()}),
+ compatibility(),bar(btn('나와 맞는 사람 찾기',suggest),btn(dummy()?'둘이서 체험하기':'모임 관리',rooms)),p('세 명까지 선택할 수 있어요. 서로 고르고 둘 다 동의하면 대화가 열려요.'))
  const users=S.users.filter(ok)
- if(!users.length)main.append(note('아직 이곳에 소개가 없어요.',opt('발견으로 가기',()=>go('home'))))
+ if(!users.length)main.append(note('아직 이곳에 소개가 없어요.',opt('홈으로 가기',()=>go('home'))))
  for(const x of users)main.append(h('article','',photo(x.pic),h('div','grow',line(b(x.nick),sub('더 보기',()=>more(x))),small(label(x)),p(x.answer?'내 답 · '+x.answer:x.question),
- bar(pickBtn(x),btn('둘의 이야기',()=>explain(x)),x.connected&&sub('세 문항',()=>review(x)),x.mutual&&sub('선택 취소',()=>cancel(x))))))
+ bar(pickBtn(x),btn('공통점 보기',()=>explain(x)),x.connected&&sub('대화 후 기록',()=>review(x)),x.mutual&&sub('선택 취소',()=>cancel(x))))))
 }
 function explain(x){
  const common=['topic','area','time','pace','aim'].filter(k=>S.me[k]===x[k]).map(k=>x[k])
@@ -210,7 +216,7 @@ function explain(x){
  modal('나와 '+x.nick, h('div','portraits',monogram(S.me),photo(x.pic)),hd('함께 시작할 이야기'),
  p(common.length?'두 사람 모두 '+common.join(' · ')+'을 선택했어요.':'다른 취향을 발견했어요. 각자 좋아하는 것부터 물어보세요.'),
  note(x.question),
- ok?primary('관계 해설 읽기',()=>pairReport(x)):p(!dummy()&&!x.connected?'서로 선택하고 연결에 동의하면 둘의 해설을 열 수 있어요.':'두 분 모두 내 정보 준비와 해설 공유를 마쳐야 해요.'),
+ ok?primary('궁합 점수 보기',()=>pairReport(x)):p(!dummy()&&!x.connected?'서로 선택하고 연결에 동의하면 둘의 해설을 열 수 있어요.':'두 분 모두 내 정보 준비와 해설 공유를 마쳐야 해요.'),
  bar(pickBtn(x),btn('내 소개 설정',editMe),x.connected&&btn('먼저 세 문항 기록',()=>review(x))),dummy()&&small('가상 인물의 해설은 연결 전에 미리 볼 수 있어요.'))
 }
 const glossary=()=>note('전통적인 해석을 토대로 만든 대화 자료예요. 실제 성격이나 호감, 관계의 결과를 예측할 수 없어요. 경험과 다르면 그 차이를 이야기해 보세요.')
@@ -240,14 +246,14 @@ const names=a=>a.join(' · ')||'해당 없음'
 async function pairReport(x){
  const {result:r}=await call('compare',target(x))
  const table=h('table','',h('thead','',h('tr','',...['기준','나',x.nick].map(t=>h('th','',t)))))
- if(!r.unknown)table.append(h('tbody','',...[['인력',r.pull],['척력',r.push]].map(([t,v])=>h('tr','',h('th','',t),v.map(i=>h('td','',number(i)))))))
- modal('두 사람의 관계 해설',small(S.me.nick+' × '+x.nick),hd(r.title),p(r.story),note(b('서로에게 물어보세요'),p(r.question)),hd('첫 느낌을 읽는 두 방향'),
- p('이끌림 · '+names(r.draw)),p('밀침 · '+names(r.friction)),
- r.unknown?note('시각이 없어 확인 가능한 조합만 표시해요. 강도와 보완, 성향은 보류했어요.'):
+ if(!r.unknown)table.append(h('tbody','',...[['끌림',r.pull],['마찰',r.push]].map(([t,v])=>h('tr','',h('th','',t),v.map(i=>h('td','',number(i)))))))
+ modal('두 사람의 궁합',small(S.me.nick+' × '+x.nick),scoreCard(r),bar(btn('다른 사람과 비교',chooser),btn('첫 질문 보기',()=>question(x))),
+ note(b('서로에게 물어보세요'),p(r.question)),hd(r.title),p(r.story),h('details','',h('summary','','서로 끌리는 점과 부딪히는 점'),
+ p('이끌림 · '+names(r.draw)),p('마찰이 생길 수 있는 부분 · '+names(r.friction)),
+ r.unknown?note('출생 시각이 없어 일부 정보만 표시해요.'):
  box(table,small('두 사람 각자의 강도를 표시한 값입니다. 백분율이 아니며 서로 빼거나 합치지 않아요.'),
- h('div','report',b('두 사람의 채움지수'),h('div','',h('strong','',number(r.mutual))),p('내가 받는 쪽 '+number(r.receive)+' · 상대가 받는 쪽 '+number(r.give))),
- small('100점 기준으로 한쪽에 넉넉한 기운이 다른 사람에게 부족한 부분을 얼마나 채우는지 양쪽에서 봅니다. 실제 호감이나 관계의 성공 확률은 알 수 없어요.'),
- hd('나에게 오는 채움'),p(names(r.toward)),hd('상대에게 가는 채움'),p(names(r.away)),note('목은 나무, 화는 불, 토는 흙, 금은 쇠, 수는 물을 뜻해요. 서로 다른 점을 생활에서 찾아보세요. 한 사람이 여행지를 제안할 때 다른 사람은 시간을 정하는 편인가요?'),hd('둘의 방향이 같은 부분'),p(names(r.shared)),traits(r.traits)),
+ p('내가 받는 채움 '+number(r.receive)+'점 · 상대가 받는 채움 '+number(r.give)+'점'),
+ hd('나에게 오는 채움'),p(names(r.toward)),hd('상대에게 가는 채움'),p(names(r.away)),note('목은 나무, 화는 불, 토는 흙, 금은 쇠, 수는 물을 뜻해요. 서로 다른 점을 생활에서 찾아보세요. 한 사람이 여행지를 제안할 때 다른 사람은 시간을 정하는 편인가요?'),hd('둘의 방향이 같은 부분'),p(names(r.shared)),traits(r.traits))),
  glossary(),bar(printBtn(),btn('첫 질문',()=>question(x)),pickBtn(x)))
 }
 
@@ -274,7 +280,7 @@ function propose(x){
  modal(x.nick+' 님에게 제안',p('함께 나눌 재능 · '+x.skill),form([field('text','어떤 일을 같이 해 볼까요?','',130)],'제안하기',d=>change('propose',{...target(x),...d},'제안을 남겼어요.')))
 }
 function talk(){
- main.append(line(title('이야기'),btn('새로고침',refresh)),chips(['소식','재능','제안함'],board,v=>{board=v;render()}))
+ main.append(line(title('게시판'),btn('새로고침',refresh)),chips(['소식','재능','제안함'],board,v=>{board=v;render()}))
  if(board==='재능'){
   main.append(p('함께할 일을 찾는 사람이 직접 공개한 재능입니다.'),btn('내 재능 설정',editMe))
   const users=S.users.filter(x=>x.skill)
@@ -295,7 +301,7 @@ function talk(){
  for(const t of S.posts){
   const x=person(t.by)
   main.append(h('article','',photo(x.pic),h('div','grow',line(b(x.nick),x===S.me?ownerTools(t):sub('소개 보기',()=>more(x))),p(t.text),
-   bar(btn([icon('heart'),String(t.hearts)],()=>change('heart',{post:t.id}),t.liked?'liked':'sub','공감 '+t.hearts+'개'),sub('답글 '+t.replies.length,()=>write(t))),
+   bar(btn([icon('heart'),String(t.hearts)],()=>change('heart',{post:t.id}),t.liked?'liked':'sub','공감 '+t.hearts+'개'),btn('답글 '+t.replies.length,()=>write(t),'sub replyBtn')),
    t.replies.map(r=>h('div','reply',b(person(r.by).nick),p(r.text),r.by===S.me.id&&ownerTools(t,r))))))
  }
 }
@@ -336,7 +342,7 @@ function plan(){
 }
 function profile(){
  const a=S.me
- main.append(line(title('나의 이야기'),btn('소개 수정',editMe)),h('div','my',monogram(a),box(b(a.nick||'내 소개를 만들어 주세요.'),p(label(a)))),note(a.line||'오늘은 어떤 만남을 원하세요?',p(a.question)),
+ main.append(line(title('내 정보'),btn('소개 수정',editMe)),h('div','my',monogram(a),box(b(a.nick||'내 소개를 만들어 주세요.'),p(label(a)))),note(a.line||'오늘은 어떤 만남을 원하세요?',p(a.question)),
  small('소개 '+(a.shown?'공개':'비공개')+' · 해설 공유 '+(a.share?'켜짐':'꺼짐')),
  opt('나를 이해하는 질문',selfReport),opt(S.demo?'가상 사례 바꾸기':'내 출생 정보 관리',birth),opt('나의 4주 계획',plan),opt('장면으로 체험하기',scenes),opt('연령대별 첫 모임',programs),opt('서비스 살펴보기',products),opt('초대와 모임 관리',rooms),opt('휴대폰에 설치',install),
  hd('숨긴 사람'),S.hidden.length?box(S.hidden.map(x=>line(b(x.nick),sub('숨김 해제',()=>change('restore',target(x),'숨김을 해제했어요.'))))):p('숨긴 사람이 없어요.'),hr(),small('이 방은 '+niceDate(S.expires)+'에 끝납니다.'),btn(S.host?'방 닫기 · 전체 삭제':'방 나가기 · 내 정보 삭제',exitRoom))
@@ -349,7 +355,7 @@ function exitRoom(){
 function rooms(){
  if(!S.me)return startPage()
  const reports=S.reports.map(r=>line(box(b(r.nick),small(r.reason)),sub('참여 제한',()=>ask('이 사람을 내보낼까요?','이 방에서 해당 사람의 기록과 접근이 삭제됩니다.','내보내기',()=>change('moderate',target(r),'처리했어요.')))))
- modal(dummy()?'둘이서 체험하기':S.host?'모임 관리':'초대 모임',p(dummy()?'연습 방을 만든 뒤 초대 링크를 다른 기기에서 여세요. 각자 가상 사례를 고르고 소개를 공개한 뒤 서로를 선택하세요.':'이 방은 '+niceDate(S.expires)+'까지 열려 있어요. 최대 40명이 함께합니다.'),
+ modal(dummy()?'둘이서 체험하기':S.host?'모임 관리':'초대 모임',p(dummy()?'친구와 각자 휴대폰 한 대씩 준비하세요. ① 한 명이 연습 방을 만드세요. ② 한 명 초대하기를 눌러 주소를 친구에게 보내세요. ③ 각자 가상 사례와 소개를 공개한 뒤 두 사람 메뉴에서 서로를 선택하세요.':'이 방은 '+niceDate(S.expires)+'까지 열려 있어요. 최대 40명이 함께합니다.'),
  S.demo&&note('연습은 만 19세 이상만 참여해 주세요. 가상 별칭과 예시만 사용하고 개인정보를 쓰지 마세요.'),
  dummy()?bar(primary('연습 방 만들기',()=>ask('새 연습 방을 만들까요?','이전 체험은 이어서 볼 수 없어요. 만 19세 이상이며 가상 사례만 쓰는 데 동의해 주세요.','동의하고 만들기',()=>change('practice',{accept:true},'',rooms))),S.live&&btn('초대 방 개설',host)):
  box(S.host&&primary('한 명 초대하기',invite),opt('소개 공개와 해설 공유 설정',editMe),opt('내 해설 준비',birth),opt('선택과 연결 확인',()=>go('pair')),btn('새로고침',refresh)),
@@ -380,12 +386,128 @@ async function install(){
  modal('휴대폰에 설치',hd('아이폰 · 아이패드'),p('Safari에서 열고 공유 메뉴에서 ‘홈 화면에 추가’를 선택하세요. ‘웹 앱으로 열기’가 보이면 켜세요.'),hd('안드로이드'),p('Chrome 메뉴에서 ‘앱 설치’ 또는 ‘홈 화면에 추가’를 선택하세요.'),hd('컴퓨터'),p('Chrome이나 Edge 주소창에서 설치 아이콘을 누르세요.'),note('초대 수락 전에 설치하는 것을 권합니다. 앱과 브라우저는 참여 기록이 따로 관리될 수 있어요. 해설과 대화에는 인터넷이 필요합니다.'))
 }
 function help(){
- modal('루오넬',p('나에서 소개와 개인 해설을 확인한 다음 발견에서 첫 질문을 골라 보세요. 내 짝에서 서로 선택하고 동의한 뒤 대화를 나눌 수 있어요.'),glossary(),hd('기록과 안전'),p('한 방은 최대 24시간 열려요. 실제 연락처와 주소, 민감한 내용은 적지 마세요. 불편하면 소개의 더 보기에서 숨기거나 신고하세요. 방장이 신고를 확인할 수 있습니다.'),p('공용 기기에서는 나에서 방을 나가세요. 기기에 저장한 문서와 초대 주소는 직접 관리해 주세요.'),
+ modal('루오넬',p('내 정보에서 소개와 개인 해설을 확인한 다음 홈에서 첫 질문을 골라 보세요. 두 사람에서 서로 선택하고 동의한 뒤 대화를 나눌 수 있어요.'),glossary(),hd('기록과 안전'),p('한 방은 최대 24시간 열려요. 실제 연락처와 주소, 민감한 내용은 적지 마세요. 불편하면 소개의 더 보기에서 숨기거나 신고하세요. 방장이 신고를 확인할 수 있습니다.'),p('공용 기기에서는 내 정보에서 방을 나가세요. 기기에 저장한 문서와 초대 주소는 직접 관리해 주세요.'),
  S.me&&opt('모임 관리',rooms),S.me&&opt('장면으로 체험하기',scenes),opt('서비스 살펴보기',products),opt('설치 방법',install),small('연출 영상 Mixkit · 서체 Pretendard'))
 }
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e})
 window.addEventListener('appinstalled',()=>{installPrompt=null;toast('설치했어요.')})
-$('#install').onclick=run(install);$('#help').onclick=help;$('#brand').onclick=run(()=>S.me?go('home'):init())
+
+// A tour opens the ordinary screen and marks the next real control.
+function serviceGuide({open,home,show,live}){
+ const root=document.querySelector('main'),dialog=document.querySelector('dialog'),panel=document.querySelector('#sheet')
+ const lessons={
+  score:['궁합 점수 보기','나와 상대가 서로 부족한 부분을 얼마나 채우는지 100점 만점으로 봐요.','홈 → 우리 궁합은 몇 점일까?','궁합을 볼 사람의 이름을 누르세요.','맨 위의 궁합 점수가 채움지수예요. 아래에서 점수의 뜻과 두 사람이 나눌 질문을 확인하세요.'],
+  find:['나와 맞는 사람 찾기','처음 만날 사람을 고를 때 관심사와 생활 방식이 어떻게 맞는지 볼 수 있어요.','홈 → 나와 맞는 사람 찾기','추천 이유를 읽고 궁금한 사람의 이름을 누르세요.','두 사람의 공통점과 첫 질문을 확인하세요. 대화를 시작하기 전에 꺼낼 이야기예요.'],
+  together:['둘이서 체험하기','친구와 각자의 휴대폰으로 같은 연습 방에 들어가 서로를 선택해 보는 기능이에요.','홈 → 둘이서 체험하기',live?'‘연습 방 만들기’를 누르면 확인 창이 열려요. 새 방을 만들면 이전 체험은 끝나요.':'한 화면으로 연습하려면 ‘함께 질문 고르기’를 누르세요. 각자의 휴대폰을 쓰려면 ‘두 기기로 체험하기’를 선택하세요.',live?'여기서 돌아가도 괜찮아요. 만들기에 동의하면 방장이 ‘한 명 초대하기’로 주소를 보냅니다. 두 사람이 소개를 공개하고 서로 선택한 뒤 동의하면 대화가 열려요.':'한 사람씩 질문에 답하고 이번 주에 지킬 약속 하나를 정해 보세요.'],
+  club:['동네 모임 찾기','같은 관심사를 가진 사람과 만날 장소와 시간을 찾아요.','모임 → 모임 사진','참여하고 싶은 모임의 사진을 누르세요.','지역, 시간과 남은 자리를 확인하세요. 참여를 원할 때만 아래 참여 버튼을 누르세요.'],
+  work:['재능으로 협업하기','필요한 도움을 줄 수 있는 사람의 공개 기술을 살펴봐요.',live?'게시판 → 재능':'모임 → 재능 교환',live?'함께 일해 보고 싶은 사람을 눌러 제안 화면을 여세요.':'기범의 영사기 정비처럼 필요한 기술을 찾고 ‘협업 제안 연습’을 누르세요.',live?'무엇을 함께하고 싶은지 적어 보세요. 보내기 전에 상대와 내용을 확인하세요.':'제안 버튼이 취소 버튼으로 바뀝니다. 실제로 상대에게 전송되지는 않아요.'],
+  talk:['게시판에서 답하기','관심 있는 주제에 짧은 답글을 달며 대화를 시작해요.','게시판 → 답글','답하고 싶은 글 아래 답글 버튼을 누르세요.',live?'답글은 같은 방에 보입니다. 공개해도 괜찮은 내용인지 확인하고 등록하세요.':'답을 고르면 글 아래에 내 답이 보여요. 수정하거나 삭제할 수 있어요.'],
+  me:['내 소개 만들기','편한 시간과 분위기를 골라 나를 소개할 문장을 준비해요.',live?'내 정보 → 소개 수정':'내 정보 → 편한 분위기',live?'소개 수정을 눌러 내용을 확인하세요.':'원하는 분위기를 눌러 보세요.','어떤 사람을 만나고 싶은지, 언제 만날 수 있는지 들어갔는지 확인하세요.']
+ }
+ let key='',step=0
+ function button(label,fn,cls=''){
+  const el=document.createElement('button');el.type='button';el.textContent=label;el.className=cls
+  el.addEventListener('click',e=>{e.stopPropagation();fn()});return el
+ }
+ function clean(){
+  document.querySelectorAll('.learn').forEach(el=>el.remove())
+  document.querySelectorAll('.point').forEach(el=>el.classList.remove('point'))
+ }
+ function stop(){clean();key='';step=0}
+ function list(){
+  stop()
+  open('사용법 따라 하기','원하는 일을 고르세요. 실제 화면에서 누를 버튼을 표시해 드려요.',Object.entries(lessons).map(([k,v])=>[v[0],v[2],()=>intro(k)]))
+ }
+ function intro(k){
+  stop();const v=lessons[k];if(!v)return list()
+  open(v[0],v[1],[[v[2],'화면에서 따라 하기',()=>{key=k;step=1;home(k);draw()}],['다른 사용법 보기','',list]])
+ }
+ function draw(){
+  clean();if(!key)return
+  const target=dialog.open?panel:root
+  const [name,purpose,path,tip,done]=lessons[key]
+  const hint=document.createElement('div');hint.className='learn';hint.setAttribute('role','status')
+  const top=document.createElement('div'),title=document.createElement('b'),text=document.createElement('p')
+  const controls=show(key,step,target).filter(Boolean)
+  const single=step===1&&!['score','find','together'].includes(key)
+  const finished=step===3
+  title.textContent=(finished?'확인':'따라 하기')+' · '+name
+  top.append(title,button('안내 닫기',stop,'quiet'));hint.append(top,text)
+  text.textContent=finished?done:step===1&&!single?path+' 버튼을 누르세요.':controls.length?tip:'지금은 선택할 항목이 없어요. 아래 안내를 확인해 주세요.'
+  if(!controls.length&&!finished&&key==='together')text.textContent='이미 참여한 방에서는 소개와 초대 상태를 확인하세요. 두 사람이 소개를 공개하고 서로 선택한 뒤 동의하면 대화가 열려요.'
+  if(!finished)controls.forEach(c=>c.classList.add('point'))
+  if(finished||!controls.length){
+   const foot=document.createElement('div');foot.className='end';foot.append(button('다른 사용법 보기',list));hint.append(foot)
+  }
+  if(dialog.open)target.firstElementChild.after(hint);else target.prepend(hint)
+  if(dialog.open)dialog.scrollTop=0;else window.scrollTo(0,0)
+  const first=controls[0];if(first&&!finished)first.focus({preventScroll:true})
+ }
+ document.addEventListener('click',ev=>{
+  if(!key||ev.target.closest('.learn'))return
+  const b=ev.target.closest('button,a');if(!b)return
+  if(!b.classList.contains('point')&&!(step===2&&key==='find'&&b.closest('.chips'))){stop();return}
+  const lesson=key,was=step,old=b.parentElement
+  const changed=b.closest('.chips')&&step===2&&lesson==='find'
+  const advance=()=>{
+   if(!key||key!==lesson||step!==was)return
+   if(b.isConnected&&old===b.parentElement&&!dialog.open&&['work','me'].includes(lesson)===false)return
+   step=changed?2:was===1&&['score','find','together'].includes(key)?2:3
+   if(key==='score'&&step===3&&!panel.querySelector('.scorebox'))return stop()
+   draw()
+  }
+  const monitor=new MutationObserver(()=>{if(!b.isConnected||dialog.open&&panel.querySelector('.learn')===null||!old.isConnected){monitor.disconnect();advance()}})
+  monitor.observe(document.querySelector('body'),{subtree:true,childList:true})
+  setTimeout(()=>monitor.disconnect(),7000)
+ },true)
+ dialog.addEventListener('close',()=>{if(!dialog.open&&panel.querySelector('.learn'))stop()})
+ return {list,intro}
+}
+
+
+const menuItem=(symbol,name,info,fn)=>btn([icon(symbol),h('span','',b(name),info&&small(info)),icon('right')],fn,'answer menurow')
+function chooser(){
+ const users=S.users.filter(u=>u.ready&&S.me.ready&&(dummy()||u.connected))
+ modal('우리 궁합은 몇 점일까?',p('궁합을 보고 싶은 사람을 한 명 고르세요. 점수와 그 이유를 바로 보여 드려요.'),
+ users.length?users.map(x=>row(x,label(x),()=>pairReport(x))):note('아직 궁합을 볼 수 있는 상대가 없어요. 두 사람이 서로 선택하고 연결에 동의한 뒤, 각자 내 소개에서 해설 공유를 켜 주세요.',bar(btn('내 소개 설정',editMe),btn('서로 선택하기',()=>go('pair')))),
+ btn('채움지수란?',()=>modal('채움지수란?',p(scoreMeaning),p('예를 들어 한쪽이 먼저 계획을 세우고 다른 쪽이 놓친 세부 사항을 챙겨 주는 모습처럼, 서로 보완하는 부분을 살펴보는 거예요.'),primary('상대 고르기',chooser)),'outline'))
+}
+const scoreMeaning='루오넬은 두 사람의 궁합 점수를 채움지수라고 불러요. 태어날 때의 다섯 기운 중 내게 부족한 것을 상대가, 상대에게 부족한 것을 내가 얼마나 채워 주는지 양쪽에서 살펴봐요.'
+function scoreCard(r){
+ const known=!r.unknown&&Number.isFinite(r.mutual)
+ const whole=known?Math.round(r.mutual):null
+ const display=known&&whole>0&&whole<100?whole:r.mutual
+ return h('div','scorebox',b('두 사람의 궁합 · 채움지수'),h('strong','',known?'궁합 '+number(display)+'점 / 100점':'아직 점수를 낼 수 없어요'),known&&display!==r.mutual&&small('반올림 전 '+number(r.mutual)+'점'),p(known?scoreMeaning:'비교할 정보가 부족해요. 0점으로 계산된 건 아니에요.'),known&&h('p','limit',(r.mutual===0?'한쪽에서 채워지는 부분이 없다는 뜻이에요. ':'')+'호감의 크기나 만남의 성공 확률은 알 수 없어요.'))
+}
+const begin=()=>h('div','entry',
+ btn([b([icon('search'),'나와 맞는 사람 찾기']),small('취향이 비슷한 사람')],()=>suggest(),'findStart'),
+ btn([b([icon('club'),dummy()?'둘이서 체험하기':'모임 관리']),small(dummy()?'친구와 함께 시작':'내 방과 초대 확인')],rooms,'duoStart'))
+const compatibility=()=>btn([icon('pair'),h('span','','우리 궁합은 몇 점일까?'),small('채움지수 보기'),icon('right')],chooser,'scorelink')
+function menu(){
+ if(!S.me)return help()
+ modal('전체 메뉴',menuItem('play','사용법 따라 하기','실제 화면에서 한 단계씩',guide.list),
+ hd('사람을 만나고 싶어요'),menuItem('search','나와 맞는 사람 찾기','관심사와 생활 방식 비교',()=>suggest()),
+ menuItem('pair','우리 궁합은 몇 점일까?','상대를 골라 궁합 점수 보기',chooser),
+ menuItem('club',dummy()?'둘이서 체험하기':'모임 관리','연습 방과 초대 확인',rooms),
+ menuItem('heart','두 사람 · 선택과 대화','저장한 사람과 연결 상태 확인',()=>go('pair')),
+ hd('함께하고 싶어요'),menuItem('club','동네 모임','모임 찾기와 참여',()=>go('club')),
+ menuItem('talk','게시판','짧은 글과 답글',()=>{board='소식';go('talk')}),
+ menuItem('plus','재능 교환','협업 제안과 받은 답변',()=>{board='재능';go('talk')}),
+ hd('내 정보와 도움말'),menuItem('me','내 정보','내 소개, 해설, 공개 범위',()=>go('me')),
+ opt('장면으로 체험하기',scenes),opt('서비스와 요금',products),opt('앱 설치',install),opt('이용 안내와 안전',help))
+}
+const guide=serviceGuide({live:true,open:(name,description,items)=>modal(name,p(description),items.map(([label,desc,fn],i)=>items.length===2&&i===0?btn([b(label),small(desc)],fn,'guideStart'):menuItem('right',label,desc,fn))),
+ home:k=>{if(k==='work'||k==='talk')board=k==='work'?'재능':'소식';go(({me:'me',club:'club',talk:'talk',work:'talk'})[k]||'home')},
+ show:(k,s,el)=>{
+  if(s===3)return []
+  if(s===2)return k==='together'?[...el.querySelectorAll('.bar .primary')].slice(0,1):[...el.querySelectorAll('button.row')]
+  const sel={score:'.scorelink',find:'.findStart',together:'.duoStart',club:'.event',work:'button.row',me:'.line .outline',talk:'.replyBtn'}[k]
+  return [...el.querySelectorAll(sel)]
+ }})
+
+
+$('#help').replaceChildren(icon('menu'),'전체 메뉴');$('#help').setAttribute('aria-label','전체 메뉴')
+$('#install').onclick=run(install);$('#help').onclick=menu;$('#brand').onclick=run(()=>S.me?go('home'):init())
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{})
 async function init(){
  const hash=location.hash.slice(1);history.replaceState(null,'',location.pathname)
@@ -396,6 +518,10 @@ async function init(){
   if(!S.me)throw Error('세션을 시작할 수 없어요.')
   tab=['pair','me'].includes(hash)?hash:'home'
   render()
+  if(hash==='guide')guide.list()
+  if(hash==='score')chooser()
+  if(hash==='find')await suggest()
+  if(hash==='together')rooms()
  }catch(e){main.replaceChildren(title('잠시 멈췄어요'),p(e.message),btn('다시 열기',init))}
 }
 window.addEventListener('hashchange',init)
