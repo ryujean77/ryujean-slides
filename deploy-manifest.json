@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-30T19:40:49.348Z",
-  "commit": "63cccb06483141ad5b89fd58012411aee212c333",
-  "fileCount": 2817,
+  "generatedAt": "2026-12-30T19:44:51.866Z",
+  "commit": "9bbe3d54d733e14015bc4b00230a96ccfee75477",
+  "fileCount": 2818,
   "files": [
     {
       "path": ".githooks/pre-commit",
@@ -1390,6 +1390,10 @@
     {
       "path": "apps/luonel-simple/reading-1231/app.js",
       "size": 127047
+    },
+    {
+      "path": "apps/luonel-simple/reading-1231/index.html",
+      "size": 1736
     },
     {
       "path": "apps/luonel-simple/reading-1231/style.css",
