@@ -294,7 +294,7 @@ function traitSection(i,topic,summaryText,mode,names){
   const score=mode==='solo'?value(x.a):mode==='pair'?'일치 '+fmt(x.score):''
   return h('section','traitEntry',h('div','line',b(name+' · '+meaning),score&&small(score)),
    mode==='pair'&&small(names[0]+' '+value(x.a)+' · '+names[1]+' '+value(x.b)),
-   p(definition),small(b('예시　'),example),mode==='pair'&&x.advice&&small('대화 제안　'+x.advice))
+   p(definition),h('small','',b('예시　'),example),mode==='pair'&&x.advice&&small('대화 제안　'+x.advice))
  })
  return h('details','traitGroup',h('summary','',title,summaryText&&h('span','',summaryText)),
   mode==='pair'&&p(topic.advice),items)
@@ -322,6 +322,7 @@ function traitBrowser(mode,topics,caption,names){
  return h('div','traitBrowser',search,bar(btn('모두 펼치기',()=>toggle(true)),btn('모두 접기',()=>toggle(false))),count,stack)
 }
 function glossary(){
+ page='self';tabs()
  show(h('div','compact',bar(btn('← 나의 성향',()=>go('self'))),title('91가지 성향 사전'),
   p('주제를 누르면 각 성향의 뜻과 일상 예시가 나와요. 같은 이름이 여러 번 등장하면 상황에 따라 어떻게 드러나는지 비교해 보세요.'),
   small('루오넬에서 쓰는 말의 뜻을 정리했어요. 예시는 나를 돌아보기 위한 참고 자료예요.'),
