@@ -1,0 +1,160 @@
+.reading{margin-top:.9em;font-size:.88em;color:#ffdcac;font-weight:580;max-width:34em}
+.cover .pathways{margin-top:.9em}
+.lead{margin-top:1.1em;padding:.1em 0 .1em .8em;border-left:3px solid #b2784d;color:#46502e;font-size:.93em;font-weight:580;line-height:1.43}
+.solution .lead{margin:.65em 0 .8em}
+.solution .primary{background:var(--olive)}
+.solution .primary:hover{background:#243419}
+.solution figure{gap:1em}
+.preview .actions{margin-top:1em}
+.preview .actions>*{padding-inline:1em}
+.zoom-help{color:#ffdda9;font-size:max(14px,.77em);flex:none}
+.preview .expand img{max-height:73dvh}
+.interlude{padding:.45em 2vw;gap:.65em;line-height:1.35}
+.interlude button{flex:none;border-radius:2em;padding-inline:.85em}
+.interlude button:hover,.interlude .synopsis{background:#fff1;border:1px solid #ffddbc52}
+.movie-title{color:var(--peach);margin-right:.8em}
+#next{color:var(--paper);background:var(--olive);border-radius:2em;gap:.15em;padding:0 .7em 0 1em;white-space:nowrap;min-width:7em}
+#next:hover{background:#25351d}
+#list{gap:.25em}
+#next svg{width:1.2em}
+.end span{font-size:1em}
+.venues>.forward{order:3}
+.fault{position:static;color:#ffdaa1;margin-top:.7em;padding:0;background:none}
+@media(max-width:1000px){
+ .menu-label{display:none}
+ .brand{margin-right:auto;font-size:0}
+ .brand img{width:32px}
+ nav{padding-inline:1vw;gap:0}
+ .chapters{gap:0}
+}
+@media(max-aspect-ratio:11/10){
+ .reading{font-size:.92em}
+ .interlude{display:grid;grid-template-columns:1fr 1fr;padding:1em;gap:.7em}
+ .interlude span{grid-column:1/-1;font-size:1.1em}
+ .movie-title{display:block;margin-bottom:.35em}
+ .solution figure{gap:.6em;padding:.8em 6vw}
+ .solution .lead{font-size:.9em}
+ .preview .lead{margin-top:.7em}
+ .preview figure{padding:.6em;gap:.55em}
+ .preview .expand img{max-height:39dvh}
+ .preview .toggle~.expand img{max-height:33dvh}
+ .preview .actions{margin-top:.8em}
+ .preview:has(.lead) .runtime{margin-bottom:.38em}
+ .preview:has(.lead) p{margin-top:.55em}
+ .preview h1{font-size:1.65em}
+ .end figure{order:1;padding-top:0}
+ .end img{width:min(51vw,26dvh)}
+ .end article{padding-bottom:1em}
+}
+@media(max-width:520px){
+ #next{min-width:6.55em;padding-inline:.6em;gap:0}
+ #chapter{padding:0 .2em}
+ .brand{display:none}
+ #list{margin-right:auto}
+ #full{margin-left:auto}
+ nav{justify-content:space-between}
+}
+@media(max-width:365px){
+ #chapter{display:none}
+ .cover .pathways{font-size:.82em;gap:.35em}
+ .cover .pathways button{padding-inline:.78em}
+}
+@media(max-aspect-ratio:11/10) and (max-height:740px){
+ .solution .expand{width:23dvh}
+ .solution figure{padding-block:.6em}
+ .solution .bridge{display:none}
+ .preview article{padding-block:.6em}
+ .preview .actions{margin-top:.6em}
+ .preview h1{font-size:1.46em}
+ .preview .expand img{max-height:34dvh}
+ .preview .toggle~.expand img{max-height:28dvh}
+ .preview .toggle button{min-height:36px}
+ .preview figure{max-height:none;gap:.38em}
+ .preview .zoom-help{font-size:13px}
+ .venues>.forward{margin-top:.45em}
+ .end img{width:23dvh}
+}
+@media(min-aspect-ratio:11/10) and (max-height:540px){
+ .interlude{height:auto;font-size:14px;padding:.2em 1em}
+ .interlude button{min-height:36px}
+ .solution figure{padding:.4em 3vw;gap:.4em}
+ .solution .expand{width:39dvh}
+ .preview .actions,.preview .lead,.reading{margin-top:.5em}
+ .preview .runtime{margin:0}
+ .preview .actions>*{padding-inline:.66em}
+ .preview:has(.lead) article{padding:.5em 2vw;line-height:1.32}
+ .preview:has(.lead) h1{font-size:1.45em}
+ .preview:has(.lead) p{margin-top:.5em}
+ .preview figure{gap:.5em;padding:.55em}
+ .preview .toggle~.expand img{max-height:54dvh}
+ .chapters{display:none}
+}
+@media(max-aspect-ratio:11/10) and (max-height:770px){
+ .solution article{padding-block:.6em}
+ .solution .lead{margin-block:.45em}
+ .solution .expand{width:23dvh}
+ .solution dl{margin:.4em 0}
+ .solution figure{gap:.35em}
+}
+@media(max-width:345px) and (max-height:690px){
+ .preview article,.venues,.solution article{font-size:15px;line-height:1.35}
+ .preview .toggle~.expand img{max-height:25dvh}
+ .preview .expand img{max-height:31dvh}
+ .preview .actions>*{padding-inline:.7em}
+ .venues.map dl>div{padding:.35em 0}
+}
+@media(min-aspect-ratio:11/10) and (max-height:520px){
+ .venues.map dl>div{padding:.28em 0}
+ .venues.map .primary{margin-top:.4em}
+ .solution .lead{margin-block:.38em}
+ .solution dl>div{padding:.25em 0}
+}
+@media(min-aspect-ratio:11/10) and (min-height:521px){
+ .solution article{line-height:1.38;padding-block:1em}
+ .solution .bridge{margin-bottom:.65em}
+ .solution p{margin-top:.65em}
+ .solution dl{margin:.55em 0}
+ .solution dl>div{padding:.4em 0}
+ .solution .expand{width:min(100%,63dvh)}
+}
+@media(max-aspect-ratio:11/10){
+ .solution .expand{width:min(85vw,36dvh)}
+ .solution figure{flex:1}
+}
+@media(max-aspect-ratio:11/10) and (max-height:740px){
+ .solution .expand{width:24dvh}
+}
+.task{margin-top:.9em;color:#4a5133;font-size:.9em;line-height:1.4}
+.verb{font-weight:740;text-decoration:underline;text-underline-offset:3px}
+.rewrite{font-size:1.02em;margin-top:.75em}
+.fault{padding:.45em .8em;background:#421f17ed;border-radius:.5em;color:white}
+@media(max-aspect-ratio:11/10){
+ .preview article{padding-block:.75em}
+ .preview .runtime{margin-bottom:.5em}
+ .preview .task,.preview .lead,.preview p,.rewrite{margin-top:.52em}
+ .preview .actions{margin-top:.6em}
+ .preview .actions>*{padding-inline:.75em}
+ .preview:has(.lead) .expand img{max-height:32dvh}
+ .preview:has(.lead) .toggle~.expand img{max-height:27dvh}
+}
+@media(max-aspect-ratio:11/10) and (max-height:755px){
+ .preview article{font-size:15px;line-height:1.32}
+ .preview .actions{font-size:.96em}
+ .preview .expand img{max-height:29dvh}
+ .preview .toggle~.expand img,.preview:has(.lead) .expand img{max-height:25dvh}
+ .preview:has(.lead) .toggle~.expand img{max-height:21dvh}
+}
+@media(min-aspect-ratio:11/10) and (max-height:540px){
+ .preview article{font-size:15px;line-height:1.28}
+ .preview .runtime,.preview .lead,.preview .task,.preview .actions,.preview p{margin-block:.36em}
+ .preview .actions>*{padding-inline:.7em;min-height:40px}
+}
+@media(max-width:345px) and (max-height:690px){
+ .preview article{padding:.5em 4.6vw}
+ .preview .task,.preview .lead,.preview p,.preview .actions{margin-top:.42em}
+ .preview .expand img{max-height:26dvh}
+ .preview:has(.lead) .expand img{max-height:22dvh}
+ .preview:has(.lead) .toggle~.expand img{max-height:20dvh}
+ .preview .actions>*{padding-inline:.65em;font-size:13px}
+ .preview .zoom-help{font-size:12px}
+}
