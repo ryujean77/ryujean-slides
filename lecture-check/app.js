@@ -22,7 +22,7 @@ function mobileKey(){
   }catch{return ''}
 }
 const authKey='lecture-check:oauth';
-let pendingLogin=null,verified=null,drive=null;
+let pendingLogin=null,verified=null,drive=null,pinReady=false;
 const receipt=location.hash.match(/^#google-([a-f0-9]{64}|expired)$/)?.[1];
 if(receipt){
   try{pendingLogin=JSON.parse(sessionStorage.getItem(authKey));sessionStorage.removeItem(authKey)}catch{}
@@ -98,6 +98,7 @@ async function refresh(force=false){
     const old=items;
     const changed=JSON.stringify(old)!==JSON.stringify(data.items)||JSON.stringify(drive)!==JSON.stringify(data.drive||null);
     drive=data.drive||null;
+    pinReady=data.pinReady===true;
     items=data.items;
     $('#gate').hidden=true;$('main').hidden=false;$('#'+role).hidden=false;
     if(role==='teacher'){
@@ -483,7 +484,7 @@ function drivePanel(){
       el('p',count+'건 저장 완료'+(waiting?' · '+waiting+'건 저장 대기':'')+'  /  '+expiry(drive.expires).slice(0,10)+'까지 연결'))
   }
   const details=el('details');details.append(el('summary','자동 저장 안내'+(drive?' · 연결 해제':'')),
-    el('p','이 브라우저의 강의만 연결돼요. 연결은 최대 30일이며 Google 테스트 권한이 먼저 만료될 수 있어요. 저장된 PDF는 직접 지울 때까지 내 Drive에 남아요. 다른 기기에서는 Drive에서 확인하세요.'));
+    el('p','이 브라우저의 강의만 연결돼요. 테스트 연결은 최대 7일이에요. 만료 후 다시 로그인하세요. 저장된 PDF는 연결이 끝나도 내 Drive에 남아요. 다른 기기에서는 Drive에서 확인하세요.'));
   if(drive)details.append(btn('연결 해제','outline',()=>{
     if(confirm('앞으로 자동 저장하지 않습니다. 이미 저장된 PDF는 내 Drive에 남아요.'))submit({action:'disconnect'},'연결을 해제했어요.')
   }));
@@ -496,6 +497,21 @@ function decision(r){
   const section=el('div','','reviewer');
   if(ticket.startsWith('g2')){
     section.append(el('h3',verified?'이메일 확인 완료':'담당자 이메일 확인'+(r.mailRequired?'':' · 선택')));
+    if(pinReady&&!verified){
+      const field=el('input'),label=el('label','메일 인증번호');
+      field.type='text';field.inputMode='numeric';field.autocomplete='one-time-code';field.maxLength=6;field.placeholder='숫자 6자리';
+      label.append(field);
+      const report=el('small');report.setAttribute('role','status');
+      const go=btn('인증번호 확인','primary',async()=>{
+        if(!/^\d{6}$/.test(field.value)){report.textContent='숫자 6자리를 입력하세요.';return}
+        go.disabled=true;
+        try{
+          verified=await call({action:'verifyPin',pin:field.value});render();
+          setTimeout(()=>{if(!done){verified=null;refresh(true);announce('다시 인증해 주세요.',true)}},900000)
+        }catch(e){report.textContent=e.message;go.disabled=false}
+      });
+      section.append(label,go,report,el('small','10분 이내 입력 · 5회 오류 시 만료돼요. Google 계정으로도 확인할 수 있어요.'))
+    }
     if(verified)section.append(el('strong',verified.mail));
     else section.append(el('p','업무용 Google 계정을 선택하세요. 개인 Gmail은 소속 미확인으로 표시돼요. 강사사인 회원가입은 필요 없어요.'),
       btn('Google로 이메일 확인','primary',googleLogin),el('small','카톡에서 열리지 않으면 링크를 복사해 Chrome이나 Safari에서 열어 주세요.'));
