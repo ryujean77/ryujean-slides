@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-31T00:02:58.233Z",
-  "commit": "5e3df6ffc4c734ec8ae8962c30f2da4ea7bfcf5d",
-  "fileCount": 2903,
+  "generatedAt": "2026-12-31T00:16:59.262Z",
+  "commit": "1ca5b114ed7c1280aaa482583d67ac637371158f",
+  "fileCount": 2906,
   "files": [
     {
       "path": ".githooks/pre-commit",
@@ -1254,6 +1254,18 @@
     {
       "path": "apps/luonel-simple/cinema-1231/voice.jpg",
       "size": 216491
+    },
+    {
+      "path": "apps/luonel-simple/closed-1231/app.js",
+      "size": 160465
+    },
+    {
+      "path": "apps/luonel-simple/closed-1231/index.html",
+      "size": 1736
+    },
+    {
+      "path": "apps/luonel-simple/closed-1231/style.css",
+      "size": 42833
     },
     {
       "path": "apps/luonel-simple/compact-1231/compact.css",
