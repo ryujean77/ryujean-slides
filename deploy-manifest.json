@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-31T10:26:35.464Z",
-  "commit": "ff71041c70ad615542c9b0b5a55a32986a03b4dc",
-  "fileCount": 2940,
+  "generatedAt": "2026-12-31T12:06:19.178Z",
+  "commit": "a9db03cb31237cc32514fb67a872bedc289b4863",
+  "fileCount": 2942,
   "files": [
     {
       "path": ".githooks/pre-commit",
@@ -1774,6 +1774,14 @@
     {
       "path": "apps/luonel-simple/reading-1231/style.css",
       "size": 34698
+    },
+    {
+      "path": "apps/luonel-simple/recovery-1231/app.js",
+      "size": 227634
+    },
+    {
+      "path": "apps/luonel-simple/recovery-1231/index.html",
+      "size": 1736
     },
     {
       "path": "apps/luonel-simple/rooms-1231/app.js",
