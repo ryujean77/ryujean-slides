@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-31T00:38:53.206Z",
-  "commit": "d77e835a9d6285648e9a81cb5205a00d8bf4baf2",
-  "fileCount": 2909,
+  "generatedAt": "2026-12-31T00:57:29.313Z",
+  "commit": "e798043370615876f191edbcae16339501ebfa4a",
+  "fileCount": 2912,
   "files": [
     {
       "path": ".githooks/pre-commit",
@@ -10982,6 +10982,18 @@
     {
       "path": "sns-studio/index.html",
       "size": 18303
+    },
+    {
+      "path": "speaker-page/app.js",
+      "size": 21424
+    },
+    {
+      "path": "speaker-page/index.html",
+      "size": 1009
+    },
+    {
+      "path": "speaker-page/style.css",
+      "size": 9789
     },
     {
       "path": "thesis-portal/index.html",
