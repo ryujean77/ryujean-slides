@@ -76,7 +76,7 @@ async function submit(payload,message,after){
         '요청 '+result.id+'번의 처리 결과가 강사 화면에 반영됩니다. 이 링크는 닫혔습니다.');
       if(result.issued){
         $('#gate').replaceChildren(el('h1','확인서를 발급했어요'),el('p','강사에게도 같은 기록이 보입니다. 창을 닫기 전에 PDF를 보관하세요.'));
-        $('#gate').append(issuedPanel(result.issued,false))
+        $('#gate').append(issuedPanel(result.issued,false,result.document))
       }
       return
     }
@@ -298,6 +298,15 @@ async function readSeal(file){
     if(!await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},key,sig,bytes))throw Error();
     const value=JSON.parse(new TextDecoder().decode(bytes));
     if(value.type!=='EduSeal.trial.v1'||value.method!=='link')throw Error();
+    if(value.wholeFile===1){
+      const blob=new Uint8Array(await file.arrayBuffer());
+      const suffix=new TextDecoder().decode(blob.slice(-144));
+      const marker=suffix.match(/%EduSeal-File-v1 ([A-Za-z0-9+/]{86}==)\n%%EOF\n$/);
+      if(!marker||!suffix.endsWith(marker[0]))throw Error();
+      const body=blob.slice(0,blob.length-marker[0].length+6);
+      body.set(new TextEncoder().encode('%%EOF\n'),body.length-6);
+      if(!await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},key,unpack(marker[1]),body))throw Error()
+    }
     return value
   }catch{throw Error('기록 서명이 일치하지 않아요. 발급 당시 저장한 파일을 다시 선택하세요.')}
 }
@@ -308,13 +317,13 @@ function archiveView(gate){
   const label=element('label','보관한 확인서 PDF 선택');label.htmlFor=input.id;
   const report=element('article','');report.setAttribute('aria-live','polite');
   gate.replaceChildren(element('h1','보관한 확인서 대조'),element('p','30일이 지나도 발급 당시의 기록을 읽을 수 있어요. 파일은 이 기기에서만 열어요.'),label,input,report,
-    element('p','발급 당시 기록만 대조합니다. PDF 전체의 변경 여부, 확인자의 신원·기관 권한, 현재 취소 여부는 확인하지 않습니다.'));
+    element('p','새 양식은 PDF 전체를, 이전 양식은 발급 기록을 대조합니다. 신원·기관 권한과 현재 취소 여부는 별도 확인하세요.'));
   input.onchange=async()=>{
     const file=input.files[0];if(!file)return;
     report.replaceChildren(element('p','기록을 확인하고 있어요.'));input.disabled=true;
     try{
       const r=await readSeal(file),d=r.data;
-      report.replaceChildren(element('h2','발급 기록의 서명이 일치해요'),
+      report.replaceChildren(element('h2',r.wholeFile===1?'PDF 원본과 발급 기록의 서명이 일치해요':'이전 양식 · 발급 기록의 서명만 일치해요'),
         element('strong','시연용 · '+(r.mail||'링크 확인 · 이메일 미인증')+' · 기관 권한 미인증'),
         element('p','아래 항목을 PDF에 보이는 내용과 직접 비교해 주세요.'),
         element('h3',d.course),element('p',d.org+' · '+d.teacher+' · '+d.place));
@@ -567,7 +576,7 @@ function decision(r){
   approve.textContent='확인서 무료 발급';
   approve.onclick=()=>{
     if(approve.disabled)return;
-    submit({...base,action:'approve',confirmed:check.checked,proof:verified?.proof,witness:{unit:'미기재',duty:'담당자',alias:'이름 미기재',consent:check.checked,archive:true}},'발급 완료')
+    submit({...base,action:'approve',confirmed:check.checked,proof:verified?.proof,witness:{unit:'미기재',duty:'담당자',alias:'이름 미기재',consent:check.checked,archive:true,wholeFile:1}},'발급 완료')
   };
   reason.oninput=()=>reason.setCustomValidity('');
   node.querySelector('.return').onclick=()=>{
@@ -653,7 +662,7 @@ function fileTools(files,archive=false){
   }));
   box.append(manual);return box
 }
-function issuedPanel(r,teacher){
+function issuedPanel(r,teacher,receiptPDF){
   const box=el('section','','issued');
   if(r.witness){
     const w=r.witness;
@@ -665,14 +674,18 @@ function issuedPanel(r,teacher){
     }else if(saved)box.append(el('p',drive.error?'Drive 재연결이 필요해요.':saved.tries?'자동 저장 재시도 중':'Drive에 저장 중…'))
   }else box.append(el('p','이전 확인 내역 · 확인자 정보 없음'));
   const actionsArea=el('div');
-  const make=btn('강의확인서 PDF 받기','primary',()=>{
+  const make=btn('강의확인서 PDF 받기','primary',async()=>{
+    make.disabled=true;
     try{
-      const file=mobilePDF(proofName,r,[],{},'');
+      const pdf=r.wholeFile===1?(receiptPDF||(await call({action:'document',id:r.id,version:r.version})).document):null;
+      if(r.wholeFile===1&&!pdf)throw Error();
+      const file=pdf?new File([unpack(pdf)],'강의확인서_'+r.data.rows[0].date+'_'+r.id+'-'+r.version+'_시연용.pdf',{type:'application/pdf'}):mobilePDF(proofName,r,[],{},'');
       actionsArea.replaceChildren(fileTools([file],true));make.hidden=true
-    }catch{actionsArea.textContent='PDF 생성에 실패했어요. 기본 브라우저에서 다시 시도해 주세요.'}
+    }catch{actionsArea.textContent='PDF를 가져오지 못했어요. 연결을 확인하고 다시 시도하세요.'}
+    finally{make.disabled=false}
   });
   box.append(make,actionsArea);
-  box.append(el('p',r.seal?'30일 후에도 PDF 속 발급 기록을 대조할 수 있어요. 지금 원본을 저장해 주세요.':'기존 양식 · 장기 대조용 기록은 포함되지 않아요.','remember'));
+  box.append(el('p',r.wholeFile?'원본 PDF 전체와 발급 기록을 대조할 수 있어요. 기관 발급 권한과 제3자 승인 여부는 확인되지 않았어요.':r.seal?'이전 양식 · PDF 속 발급 기록만 대조할 수 있어요.':'기존 양식 · 장기 대조용 기록은 포함되지 않아요.','remember'));
   if(r.seal)box.append(anchor('보관한 확인서 대조',verifyURL('archive'),'archiveLink'));
   if(r.lookup){
     const details=el('details');details.append(el('summary','확인번호로 기록 대조'),el('p',r.lookup),el('small',expiry(r.purge)+'까지 · 대조 링크는 제출처에만 보내세요.'));
