@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-31T13:37:55.510Z",
-  "commit": "4b5aa0844e9307c64119a7679abe9005c42011ed",
-  "fileCount": 2949,
+  "generatedAt": "2027-01-01T03:39:41.483Z",
+  "commit": "567970026f92f6ec9f1561ff9644d3e1ce17c9e8",
+  "fileCount": 2952,
   "files": [
     {
       "path": ".githooks/pre-commit",
@@ -10229,15 +10229,27 @@
     },
     {
       "path": "lecture-check/app.js",
-      "size": 48688
+      "size": 105779
     },
     {
       "path": "lecture-check/index.html",
-      "size": 5769
+      "size": 5679
     },
     {
       "path": "lecture-check/style.css",
       "size": 14267
+    },
+    {
+      "path": "lecture-check/verify/check.js",
+      "size": 6255
+    },
+    {
+      "path": "lecture-check/verify/index.html",
+      "size": 3366
+    },
+    {
+      "path": "lecture-check/verify/screen.css",
+      "size": 2773
     },
     {
       "path": "library-lecture/appsscript.json",
@@ -11133,7 +11145,7 @@
     },
     {
       "path": "speaker-page/app.js",
-      "size": 21424
+      "size": 21407
     },
     {
       "path": "speaker-page/index.html",
