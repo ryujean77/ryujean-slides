@@ -1,5 +1,5 @@
 'use strict';
-const service='https://gangsa-page-846e1.ryujean77.workers.dev';
+const service='https://profile.gangsasign.com';
 if(location.hostname==='ryujean77.github.io'){location.replace(service+'/')}
 const $=s=>document.querySelector(s);
 const root=$('#root'),modal=$('#dialog');
