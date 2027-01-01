@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2027-01-01T23:17:18.342Z",
-  "commit": "e813458e8ecd0841e01fca23b3376aaa2e231ca2",
-  "fileCount": 2977,
+  "generatedAt": "2027-01-01T23:19:12.588Z",
+  "commit": "c74dbef7fb4c727507143bb9fe862d5252eb76d8",
+  "fileCount": 2969,
   "files": [
     {
       "path": ".githooks/pre-commit",
@@ -10669,7 +10669,7 @@
     },
     {
       "path": "redress-book/index.html",
-      "size": 24245
+      "size": 23830
     },
     {
       "path": "redress-book/review.html",
@@ -10680,44 +10680,12 @@
       "size": 862535
     },
     {
-      "path": "redress-book/v/e1_first.jpg",
-      "size": 50209
-    },
-    {
-      "path": "redress-book/v/e1_first.mp4",
-      "size": 5384519
-    },
-    {
       "path": "redress-book/v/e1_jk.jpg",
       "size": 51281
     },
     {
       "path": "redress-book/v/e1_jk.mp4",
       "size": 4750540
-    },
-    {
-      "path": "redress-book/v/e1_qwen.jpg",
-      "size": 51992
-    },
-    {
-      "path": "redress-book/v/e1_qwen.mp4",
-      "size": 5414801
-    },
-    {
-      "path": "redress-book/v/e1_v2.jpg",
-      "size": 50362
-    },
-    {
-      "path": "redress-book/v/e1_v2.mp4",
-      "size": 4747631
-    },
-    {
-      "path": "redress-book/v/e1_v3.jpg",
-      "size": 50711
-    },
-    {
-      "path": "redress-book/v/e1_v3.mp4",
-      "size": 5546623
     },
     {
       "path": "redress-book/v/e2_jk.jpg",
@@ -10741,7 +10709,7 @@
     },
     {
       "path": "redress-book/voice.html",
-      "size": 30508
+      "size": 25250
     },
     {
       "path": "report-2nd-meeting/00_INDEX.md",
