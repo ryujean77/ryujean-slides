@@ -116,7 +116,7 @@
   function change(i){
    mode=i
    draw()
-   nav.scrollIntoView({block:'start'})
+   el.scrollIntoView({block:'start',behavior:'instant'})
   }
   function reading(){
    const {d,m,lead}=stories.story(born,date,R)
@@ -151,7 +151,7 @@
   }
   function annual(){
    const min=+born.slice(0,4)+1
-   const switchYear=y=>{focusYear=y;draw()}
+   const switchYear=y=>{focusYear=y;change(1)}
    const prev=btn('이전 해',()=>switchYear(focusYear-1)),next=btn('다음 해',()=>switchYear(focusYear+1))
    prev.disabled=focusYear<=min;next.disabled=focusYear>=2099
    const months=stories.year(born,focusYear,R),key=R.year(born,focusYear)
@@ -168,7 +168,7 @@
    panel.append(btn('10년 계획으로 이어 보기',()=>{start=Math.min(2090,focusYear);selected=focusYear;change(2)},'vrOn'))
   }
   function decade(){
-   const shift=n=>{start=n?start+n:startYear();selected=start;draw()}
+   const shift=n=>{start=n?start+n:startYear();selected=start;change(2)}
    const prev=btn('이전 10년',()=>shift(-10)),next=btn('다음 10년',()=>shift(10))
    prev.disabled=start-10<=+born.slice(0,4);next.disabled=start+19>2099
    const years=stories.decade(born,start,R)
