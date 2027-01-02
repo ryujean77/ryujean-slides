@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2027-01-02T14:18:12.063Z",
-  "commit": "c510b36170836fa4f63f0a43f84d0ce1d822dd23",
-  "fileCount": 3117,
+  "generatedAt": "2027-01-02T15:26:48.560Z",
+  "commit": "8bcbc07bc2c0dcebfba4e0f6ead9d974f7022737",
+  "fileCount": 3132,
   "files": [
     {
       "path": ".githooks/pre-commit",
@@ -10838,6 +10838,66 @@
     {
       "path": "library-lecture/질문서.docx",
       "size": 37457
+    },
+    {
+      "path": "life/assets/aroma.webp",
+      "size": 282046
+    },
+    {
+      "path": "life/assets/goods.webp",
+      "size": 565246
+    },
+    {
+      "path": "life/assets/lake.webp",
+      "size": 402126
+    },
+    {
+      "path": "life/assets/lifestyle.webp",
+      "size": 541858
+    },
+    {
+      "path": "life/assets/mark.svg",
+      "size": 446
+    },
+    {
+      "path": "life/assets/sans.txt",
+      "size": 4816
+    },
+    {
+      "path": "life/assets/sans.woff2",
+      "size": 2057688
+    },
+    {
+      "path": "life/assets/seasons.webp",
+      "size": 488498
+    },
+    {
+      "path": "life/assets/serif.txt",
+      "size": 4350
+    },
+    {
+      "path": "life/assets/studies.webp",
+      "size": 380984
+    },
+    {
+      "path": "life/assets/title.woff2",
+      "size": 103944
+    },
+    {
+      "path": "life/assets/workshop.webp",
+      "size": 375658
+    },
+    {
+      "path": "life/home.css",
+      "size": 20104
+    },
+    {
+      "path": "life/home.js",
+      "size": 4486
+    },
+    {
+      "path": "life/index.html",
+      "size": 45736
     },
     {
       "path": "lumining-photo-1211/index.html",
