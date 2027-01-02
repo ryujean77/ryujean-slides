@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2027-01-02T08:48:30.493Z",
-  "commit": "cb50c42087b474bceb006d5d7390e0f74e3d984e",
+  "generatedAt": "2027-01-02T09:10:23.176Z",
+  "commit": "b55cb952a72216c76b2152e71f198d1d93e7aa69",
   "fileCount": 3089,
   "files": [
     {
@@ -2145,15 +2145,15 @@
     },
     {
       "path": "chejilhub/ar/people/dr-yim.html",
-      "size": 21984
+      "size": 25466
     },
     {
       "path": "chejilhub/ar/people/institute.html",
-      "size": 13859
+      "size": 14139
     },
     {
       "path": "chejilhub/ar/people/ryu-jeongkun.html",
-      "size": 18845
+      "size": 21009
     },
     {
       "path": "chejilhub/assets/app.js",
@@ -2404,12 +2404,12 @@
       "size": 266430
     },
     {
-      "path": "chejilhub/assets/originals/sasang-opera-2019-original.jpg",
-      "size": 341982
+      "path": "chejilhub/assets/originals/sasang-opera-2019-v2.jpg",
+      "size": 441958
     },
     {
       "path": "chejilhub/assets/people.css",
-      "size": 12886
+      "size": 13553
     },
     {
       "path": "chejilhub/assets/people/book-eight-genes.webp",
@@ -2553,7 +2553,7 @@
     },
     {
       "path": "chejilhub/domestic.html",
-      "size": 23556
+      "size": 23550
     },
     {
       "path": "chejilhub/en/domestic.html",
@@ -2573,15 +2573,15 @@
     },
     {
       "path": "chejilhub/en/people/dr-yim.html",
-      "size": 19857
+      "size": 22902
     },
     {
       "path": "chejilhub/en/people/institute.html",
-      "size": 12691
+      "size": 12904
     },
     {
       "path": "chejilhub/en/people/ryu-jeongkun.html",
-      "size": 17102
+      "size": 18739
     },
     {
       "path": "chejilhub/en/portfolio.html",
@@ -2757,15 +2757,15 @@
     },
     {
       "path": "chejilhub/hi/people/dr-yim.html",
-      "size": 26302
+      "size": 30363
     },
     {
       "path": "chejilhub/hi/people/institute.html",
-      "size": 16183
+      "size": 16549
     },
     {
       "path": "chejilhub/hi/people/ryu-jeongkun.html",
-      "size": 22172
+      "size": 25145
     },
     {
       "path": "chejilhub/index.html",
@@ -2777,15 +2777,15 @@
     },
     {
       "path": "chejilhub/it/people/dr-yim.html",
-      "size": 20341
+      "size": 23525
     },
     {
       "path": "chejilhub/it/people/institute.html",
-      "size": 12732
+      "size": 12951
     },
     {
       "path": "chejilhub/it/people/ryu-jeongkun.html",
-      "size": 17320
+      "size": 19149
     },
     {
       "path": "chejilhub/items/gm-00071.html",
@@ -3125,7 +3125,7 @@
     },
     {
       "path": "chejilhub/items/kb-00435.html",
-      "size": 9171
+      "size": 9185
     },
     {
       "path": "chejilhub/items/kb-00436.html",
@@ -3153,15 +3153,15 @@
     },
     {
       "path": "chejilhub/items/kb-00523.html",
-      "size": 9108
+      "size": 9122
     },
     {
       "path": "chejilhub/items/kb-00524.html",
-      "size": 9134
+      "size": 9148
     },
     {
       "path": "chejilhub/items/kb-00525.html",
-      "size": 8787
+      "size": 8802
     },
     {
       "path": "chejilhub/items/kb-00526.html",
@@ -3173,11 +3173,11 @@
     },
     {
       "path": "chejilhub/items/kb-00528.html",
-      "size": 9134
+      "size": 9148
     },
     {
       "path": "chejilhub/items/kb-00529.html",
-      "size": 9136
+      "size": 9150
     },
     {
       "path": "chejilhub/items/kb-00532.html",
@@ -3781,7 +3781,7 @@
     },
     {
       "path": "chejilhub/items/kb-00853.html",
-      "size": 8916
+      "size": 8931
     },
     {
       "path": "chejilhub/items/kb-00867.html",
@@ -3937,7 +3937,7 @@
     },
     {
       "path": "chejilhub/items/kb-00950.html",
-      "size": 9129
+      "size": 9143
     },
     {
       "path": "chejilhub/items/kb-00965.html",
@@ -4249,7 +4249,7 @@
     },
     {
       "path": "chejilhub/items/kb-01333.html",
-      "size": 9258
+      "size": 9265
     },
     {
       "path": "chejilhub/items/kb-01334.html",
@@ -4289,11 +4289,11 @@
     },
     {
       "path": "chejilhub/items/kb-01392.html",
-      "size": 9446
+      "size": 9453
     },
     {
       "path": "chejilhub/items/kb-01393.html",
-      "size": 9273
+      "size": 9280
     },
     {
       "path": "chejilhub/items/kb-01395.html",
@@ -4325,59 +4325,59 @@
     },
     {
       "path": "chejilhub/items/kb-01541.html",
-      "size": 9456
+      "size": 9452
     },
     {
       "path": "chejilhub/items/kb-01542.html",
-      "size": 9196
+      "size": 9192
     },
     {
       "path": "chejilhub/items/kb-01543.html",
-      "size": 9432
+      "size": 9444
     },
     {
       "path": "chejilhub/items/kb-01544.html",
-      "size": 9416
+      "size": 9428
     },
     {
       "path": "chejilhub/items/kb-01545.html",
-      "size": 9254
+      "size": 9250
     },
     {
       "path": "chejilhub/items/kb-01546.html",
-      "size": 9318
+      "size": 9330
     },
     {
       "path": "chejilhub/items/kb-01547.html",
-      "size": 9339
+      "size": 9335
     },
     {
       "path": "chejilhub/items/kb-01548.html",
-      "size": 9465
+      "size": 9477
     },
     {
       "path": "chejilhub/items/kb-01549.html",
-      "size": 9210
+      "size": 9206
     },
     {
       "path": "chejilhub/items/kb-01551.html",
-      "size": 9392
+      "size": 9404
     },
     {
       "path": "chejilhub/items/kb-01552.html",
-      "size": 9331
+      "size": 9327
     },
     {
       "path": "chejilhub/items/kb-01553.html",
-      "size": 9548
+      "size": 9560
     },
     {
       "path": "chejilhub/items/kb-01554.html",
-      "size": 9392
+      "size": 9404
     },
     {
       "path": "chejilhub/items/kb-01555.html",
-      "size": 9318
+      "size": 9330
     },
     {
       "path": "chejilhub/items/kb-01557.html",
@@ -4437,11 +4437,11 @@
     },
     {
       "path": "chejilhub/items/kb-01585.html",
-      "size": 9446
+      "size": 9453
     },
     {
       "path": "chejilhub/items/kb-01586.html",
-      "size": 9286
+      "size": 9293
     },
     {
       "path": "chejilhub/items/kb-01599.html",
@@ -4457,7 +4457,7 @@
     },
     {
       "path": "chejilhub/items/kb-01610.html",
-      "size": 9059
+      "size": 9075
     },
     {
       "path": "chejilhub/items/kb-01611.html",
@@ -4465,15 +4465,15 @@
     },
     {
       "path": "chejilhub/items/kb-01623.html",
-      "size": 9230
+      "size": 9246
     },
     {
       "path": "chejilhub/items/kb-01636.html",
-      "size": 9460
+      "size": 9467
     },
     {
       "path": "chejilhub/items/kb-01648.html",
-      "size": 9324
+      "size": 9340
     },
     {
       "path": "chejilhub/items/kb-01661.html",
@@ -5081,7 +5081,7 @@
     },
     {
       "path": "chejilhub/items/kb-02095.html",
-      "size": 9204
+      "size": 9200
     },
     {
       "path": "chejilhub/items/kb-02131.html",
@@ -6401,7 +6401,7 @@
     },
     {
       "path": "chejilhub/items/kb-02954.html",
-      "size": 9021
+      "size": 9049
     },
     {
       "path": "chejilhub/items/kb-02955.html",
@@ -6409,7 +6409,7 @@
     },
     {
       "path": "chejilhub/items/kb-02956.html",
-      "size": 9021
+      "size": 9049
     },
     {
       "path": "chejilhub/items/kb-02968.html",
@@ -7737,7 +7737,7 @@
     },
     {
       "path": "chejilhub/lectures/booking.js",
-      "size": 10006
+      "size": 10136
     },
     {
       "path": "chejilhub/lectures/index.html",
@@ -7757,19 +7757,19 @@
     },
     {
       "path": "chejilhub/people/dr-yim.html",
-      "size": 22957
+      "size": 26468
     },
     {
       "path": "chejilhub/people/institute.html",
-      "size": 16118
+      "size": 16322
     },
     {
       "path": "chejilhub/people/ryu-jeongkun.html",
-      "size": 19822
+      "size": 21683
     },
     {
       "path": "chejilhub/portfolio.html",
-      "size": 1202211
+      "size": 1202539
     },
     {
       "path": "chejilhub/programs/01-원형지식-체질설명.html",
@@ -7777,11 +7777,11 @@
     },
     {
       "path": "chejilhub/programs/02-체질진단-분석도구.html",
-      "size": 142129
+      "size": 142181
     },
     {
       "path": "chejilhub/programs/03-genecode-진로-적성.html",
-      "size": 223426
+      "size": 223602
     },
     {
       "path": "chejilhub/programs/04-청소년-학습-독서법.html",
@@ -7789,15 +7789,15 @@
     },
     {
       "path": "chejilhub/programs/05-ceo-리더십-조직.html",
-      "size": 147898
+      "size": 147996
     },
     {
       "path": "chejilhub/programs/06-라이프-코칭.html",
-      "size": 370255
+      "size": 370298
     },
     {
       "path": "chejilhub/programs/07-가족-부부-관계.html",
-      "size": 124914
+      "size": 124998
     },
     {
       "path": "chejilhub/programs/08-시니어-은퇴설계.html",
@@ -7805,19 +7805,19 @@
     },
     {
       "path": "chejilhub/programs/09-체질오페라.html",
-      "size": 31137
+      "size": 31193
     },
     {
       "path": "chejilhub/programs/10-기업-공공기관-강의.html",
-      "size": 115048
+      "size": 115060
     },
     {
       "path": "chejilhub/programs/11-체질-큐레이터-강사과정.html",
-      "size": 47182
+      "size": 47250
     },
     {
       "path": "chejilhub/programs/12-건강-영양-대사.html",
-      "size": 385851
+      "size": 385958
     },
     {
       "path": "chejilhub/programs/13-체질-푸드-레시피.html",
@@ -7829,11 +7829,11 @@
     },
     {
       "path": "chejilhub/programs/15-뷰티-맞춤화장품.html",
-      "size": 161301
+      "size": 161392
     },
     {
       "path": "chejilhub/programs/16-아로마-향기.html",
-      "size": 149637
+      "size": 149713
     },
     {
       "path": "chejilhub/programs/17-패션-컬러-주얼리.html",
@@ -7841,11 +7841,11 @@
     },
     {
       "path": "chejilhub/programs/18-체질스파.html",
-      "size": 35992
+      "size": 36048
     },
     {
       "path": "chejilhub/programs/19-통합체질테라피.html",
-      "size": 168506
+      "size": 168582
     },
     {
       "path": "chejilhub/programs/20-힐링페어-체험관.html",
@@ -7873,19 +7873,19 @@
     },
     {
       "path": "chejilhub/programs/26-연구-논문-학회.html",
-      "size": 501677
+      "size": 501719
     },
     {
       "path": "chejilhub/programs/27-ai-머신러닝-분석.html",
-      "size": 306368
+      "size": 306396
     },
     {
       "path": "chejilhub/programs/28-초개인화-데이터-플랫폼.html",
-      "size": 23592
+      "size": 23677
     },
     {
       "path": "chejilhub/programs/29-유전자-유전체-융합.html",
-      "size": 681241
+      "size": 681472
     },
     {
       "path": "chejilhub/programs/30-마이크로바이옴-장뇌축.html",
@@ -7897,7 +7897,7 @@
     },
     {
       "path": "chejilhub/programs/32-뇌파-심리-행동.html",
-      "size": 845571
+      "size": 845779
     },
     {
       "path": "chejilhub/programs/33-온열-근적외선-미토콘드리아.html",
@@ -7909,7 +7909,7 @@
     },
     {
       "path": "chejilhub/programs/35-조직-협동조합-파트너십.html",
-      "size": 368987
+      "size": 369089
     },
     {
       "path": "chejilhub/programs/36-수상-선정-실적.html",
@@ -7929,15 +7929,15 @@
     },
     {
       "path": "chejilhub/ru/people/dr-yim.html",
-      "size": 23907
+      "size": 27690
     },
     {
       "path": "chejilhub/ru/people/institute.html",
-      "size": 14596
+      "size": 14926
     },
     {
       "path": "chejilhub/ru/people/ryu-jeongkun.html",
-      "size": 20108
+      "size": 22752
     },
     {
       "path": "chejilhub/sasang.html",
@@ -7945,7 +7945,7 @@
     },
     {
       "path": "chejilhub/science.html",
-      "size": 26159
+      "size": 26282
     },
     {
       "path": "chejilhub/sitemap.xml",
@@ -7957,15 +7957,15 @@
     },
     {
       "path": "chejilhub/tr/people/dr-yim.html",
-      "size": 19800
+      "size": 22879
     },
     {
       "path": "chejilhub/tr/people/institute.html",
-      "size": 12544
+      "size": 12751
     },
     {
       "path": "chejilhub/tr/people/ryu-jeongkun.html",
-      "size": 16909
+      "size": 18593
     },
     {
       "path": "chejilhub/zh/index.html",
@@ -7973,15 +7973,15 @@
     },
     {
       "path": "chejilhub/zh/people/dr-yim.html",
-      "size": 19043
+      "size": 21919
     },
     {
       "path": "chejilhub/zh/people/institute.html",
-      "size": 12062
+      "size": 12255
     },
     {
       "path": "chejilhub/zh/people/ryu-jeongkun.html",
-      "size": 16145
+      "size": 17664
     },
     {
       "path": "choi-tommy-care/client.html",
