@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2027-01-02T05:48:40.104Z",
-  "commit": "f8502ffe6d966a3d83e2549b3eb00d18f1408bfe",
+  "generatedAt": "2027-01-02T05:53:23.222Z",
+  "commit": "d5a1b3cbd9ece645d4501781a7caa20e0b9295fd",
   "fileCount": 3087,
   "files": [
     {
@@ -2137,15 +2137,15 @@
     },
     {
       "path": "chejilhub/ar/people/dr-yim.html",
-      "size": 21917
+      "size": 21984
     },
     {
       "path": "chejilhub/ar/people/institute.html",
-      "size": 13661
+      "size": 13859
     },
     {
       "path": "chejilhub/ar/people/ryu-jeongkun.html",
-      "size": 17555
+      "size": 18845
     },
     {
       "path": "chejilhub/assets/app.js",
@@ -2401,7 +2401,7 @@
     },
     {
       "path": "chejilhub/assets/people.css",
-      "size": 11697
+      "size": 12886
     },
     {
       "path": "chejilhub/assets/people/book-eight-genes.webp",
@@ -2428,8 +2428,8 @@
       "size": 50536
     },
     {
-      "path": "chejilhub/assets/people/inst-tourism-2018.webp",
-      "size": 45528
+      "path": "chejilhub/assets/people/inst-tourism-2018b.webp",
+      "size": 51370
     },
     {
       "path": "chejilhub/assets/people/inst-yoga-2019.webp",
@@ -2565,15 +2565,15 @@
     },
     {
       "path": "chejilhub/en/people/dr-yim.html",
-      "size": 19810
+      "size": 19857
     },
     {
       "path": "chejilhub/en/people/institute.html",
-      "size": 12527
+      "size": 12691
     },
     {
       "path": "chejilhub/en/people/ryu-jeongkun.html",
-      "size": 15942
+      "size": 17102
     },
     {
       "path": "chejilhub/en/portfolio.html",
@@ -2749,15 +2749,15 @@
     },
     {
       "path": "chejilhub/hi/people/dr-yim.html",
-      "size": 26200
+      "size": 26302
     },
     {
       "path": "chejilhub/hi/people/institute.html",
-      "size": 15957
+      "size": 16183
     },
     {
       "path": "chejilhub/hi/people/ryu-jeongkun.html",
-      "size": 20557
+      "size": 22172
     },
     {
       "path": "chejilhub/index.html",
@@ -2769,15 +2769,15 @@
     },
     {
       "path": "chejilhub/it/people/dr-yim.html",
-      "size": 20308
+      "size": 20341
     },
     {
       "path": "chejilhub/it/people/institute.html",
-      "size": 12569
+      "size": 12732
     },
     {
       "path": "chejilhub/it/people/ryu-jeongkun.html",
-      "size": 16121
+      "size": 17320
     },
     {
       "path": "chejilhub/items/gm-00071.html",
@@ -7729,7 +7729,7 @@
     },
     {
       "path": "chejilhub/lectures/booking.js",
-      "size": 9956
+      "size": 10006
     },
     {
       "path": "chejilhub/lectures/index.html",
@@ -7749,15 +7749,15 @@
     },
     {
       "path": "chejilhub/people/dr-yim.html",
-      "size": 22903
+      "size": 22957
     },
     {
       "path": "chejilhub/people/institute.html",
-      "size": 15939
+      "size": 16118
     },
     {
       "path": "chejilhub/people/ryu-jeongkun.html",
-      "size": 18624
+      "size": 19822
     },
     {
       "path": "chejilhub/portfolio.html",
@@ -7921,15 +7921,15 @@
     },
     {
       "path": "chejilhub/ru/people/dr-yim.html",
-      "size": 23842
+      "size": 23907
     },
     {
       "path": "chejilhub/ru/people/institute.html",
-      "size": 14413
+      "size": 14596
     },
     {
       "path": "chejilhub/ru/people/ryu-jeongkun.html",
-      "size": 18622
+      "size": 20108
     },
     {
       "path": "chejilhub/sasang.html",
@@ -7949,15 +7949,15 @@
     },
     {
       "path": "chejilhub/tr/people/dr-yim.html",
-      "size": 19754
+      "size": 19800
     },
     {
       "path": "chejilhub/tr/people/institute.html",
-      "size": 12374
+      "size": 12544
     },
     {
       "path": "chejilhub/tr/people/ryu-jeongkun.html",
-      "size": 15744
+      "size": 16909
     },
     {
       "path": "chejilhub/zh/index.html",
@@ -7965,15 +7965,15 @@
     },
     {
       "path": "chejilhub/zh/people/dr-yim.html",
-      "size": 19001
+      "size": 19043
     },
     {
       "path": "chejilhub/zh/people/institute.html",
-      "size": 11879
+      "size": 12062
     },
     {
       "path": "chejilhub/zh/people/ryu-jeongkun.html",
-      "size": 15025
+      "size": 16145
     },
     {
       "path": "choi-tommy-care/client.html",
