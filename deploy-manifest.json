@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2027-01-02T09:10:23.176Z",
-  "commit": "b55cb952a72216c76b2152e71f198d1d93e7aa69",
-  "fileCount": 3089,
+  "generatedAt": "2027-01-02T10:56:17.687Z",
+  "commit": "282ede2e20e7bc20a0cb9c59881c02d9098c53bc",
+  "fileCount": 3091,
   "files": [
     {
       "path": ".githooks/pre-commit",
@@ -2168,6 +2168,14 @@
       "size": 6529954
     },
     {
+      "path": "chejilhub/assets/fields/sasang-fields-tall.webp",
+      "size": 350856
+    },
+    {
+      "path": "chejilhub/assets/fields/sasang-fields.webp",
+      "size": 341500
+    },
+    {
       "path": "chejilhub/assets/hero/lec-coach.webp",
       "size": 16010
     },
@@ -2769,7 +2777,7 @@
     },
     {
       "path": "chejilhub/index.html",
-      "size": 38211
+      "size": 38896
     },
     {
       "path": "chejilhub/it/index.html",
