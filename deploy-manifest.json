@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2027-01-02T00:51:25.892Z",
-  "commit": "26adab3692b968a2cb6bce956d2cfea7ee8dd6c0",
-  "fileCount": 2984,
+  "generatedAt": "2027-01-02T00:55:51.617Z",
+  "commit": "e2a7a152918af1b92e93b205c8acec698d7578e9",
+  "fileCount": 2986,
   "files": [
     {
       "path": ".githooks/pre-commit",
@@ -10669,7 +10669,7 @@
     },
     {
       "path": "redress-book/gift.html",
-      "size": 33759
+      "size": 33912
     },
     {
       "path": "redress-book/index.html",
@@ -10730,6 +10730,14 @@
     {
       "path": "redress-book/v/e3_jk.mp4",
       "size": 5099637
+    },
+    {
+      "path": "redress-book/v/G02.jpg",
+      "size": 81780
+    },
+    {
+      "path": "redress-book/v/G02.mp4",
+      "size": 3505477
     },
     {
       "path": "redress-book/v/M01.jpg",
