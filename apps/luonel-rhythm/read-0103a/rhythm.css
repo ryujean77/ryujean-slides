@@ -1,0 +1,78 @@
+.dayLink,.alphaInfo{width:100%;max-width:455px;display:flex;gap:10px;align-items:center;justify-content:space-between;text-align:left}
+.dayLink{padding:17px 18px;border-radius:17px;border-color:#efc19566;background:radial-gradient(circle at 90% 130%,#cf90584d,transparent 52%),#362622;margin:0 0 12px;color:#ffdfba;font-weight:700}
+.dayLink small{font-size:14px;color:#f4dbbf}.alphaInfo{margin:9px auto 0 0;font-size:13px}
+main:has(.dayApp){max-width:840px;width:100%;padding:22px 18px 72px;margin:auto}
+.dayApp{--peach:#ffce9e;display:grid;gap:18px;min-width:0;word-break:keep-all;overflow-wrap:anywhere;text-align:left}
+.dayApp *{min-width:0;box-sizing:border-box}
+.dayApp h1,.dayApp h2,.dayApp p{margin:0;line-height:1.4}
+.dayApp h1{font-size:clamp(34px,6vw,52px);font-weight:540}.dayApp h2{font-size:23px;letter-spacing:-.045em;color:#fff4e7}
+.dayApp p{font-size:16px;line-height:1.65;color:#eadccb}.dayApp small,.vrSetup label{color:#d6c7b9;line-height:1.6;font-size:14px}
+.dayApp button{margin:0;min-height:46px;padding:10px 14px;border-radius:14px;line-height:1.35;letter-spacing:-.03em;background:#fff1df09;font-size:15px}
+.dayApp .vrOn,.dayApp [aria-pressed=true]{background:#dde8bc;color:#21271e;border-color:transparent}
+.dayApp [aria-pressed=true] small{color:#424d32}
+.dayApp input{display:block;margin:8px 0 0;width:100%;font-size:16px;min-height:48px}
+.vrNav,.vrValues{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.vrValues{text-align:center}.vrValues strong{display:block;font:500 29px Georgia,serif;margin-top:5px;color:#efb583}
+.vrValues>div:nth-child(2) strong{color:#a7ddc5}.vrValues>div:nth-child(3) strong{color:#c5b6ff}
+.vrIntro,.vrBody,.vrBottom{display:grid;gap:13px}.vrIntro{gap:6px}.vrIntro small{color:var(--peach);letter-spacing:.18em;font:13px Georgia,serif}
+.vrSetup,.vrBox,.vrHero,.vrTarot{background:#26211eee;border:1px solid #fff2dc21;border-radius:23px;padding:21px}
+.vrSetup{padding:15px 18px}.vrSetup summary{cursor:pointer;font-weight:650;color:#f3d3ae}
+.vrSetup[open]>*:not(summary){display:block;margin-top:13px}.vrSetup[open]>.vrRow{display:flex}
+.dayApp .vrWarn{color:#ffb199;font-size:14px}.vrWarn:empty{display:none!important}
+.vrRow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:space-between}
+.vrRow button{flex:1}.vrRow span{font-size:15px}.vrBody{gap:16px}
+.vrBox,.vrHero{display:grid;gap:13px;align-content:start}
+.vrGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vrPlot svg{width:100%;max-height:228px;display:block}.vrPlot small{font-size:12px}
+.vrHero{position:relative;isolation:isolate;overflow:hidden;min-height:236px;padding:28px 24px;gap:18px;background:radial-gradient(ellipse at 94% 5%,#aa6740aa,transparent 52%),linear-gradient(135deg,#332938,#33211d)}
+.vrHero:before,.vrHero:after{position:absolute;content:'';z-index:-1;right:-4%;top:-20px;width:138px;height:138px;border:1px solid #f9d3ab55;border-radius:100%;box-shadow:0 0 0 18px #fce3c10c,0 0 0 40px #fce3c10b,0 0 0 68px #fce3c10a}
+.vrHero:after{width:56px;height:56px;right:15px;top:5px;background:radial-gradient(circle at 35% 29%,#ffe1bb,#d98143 50%,#a95e41 73%);opacity:.83;box-shadow:0 0 46px #ffc28786}
+.vrHero h2{font-size:clamp(25px,4vw,33px);line-height:1.32;max-width:18em}
+.vrHero small,.vrTags{color:#ffd7af;font-size:14px;white-space:pre-wrap}.vrHero small{max-width:78%}.vrHero button{justify-self:start}
+.vrTarot{display:flex;gap:22px;align-items:center;background:linear-gradient(115deg,#373044,#28222d)}
+.vrCard{display:grid;align-content:center;justify-items:center;gap:8px;min-width:74px;aspect-ratio:.66;color:#f5d1a4;border:1px solid;border-radius:9px;outline:1px inset #dbb584;outline-offset:-6px;background:radial-gradient(ellipse,#564062,#241e32)}
+.vrCard span{font:46px Georgia,serif}.vrTarot h2{margin:6px 0}
+.vrYears{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.dayApp .vrYears button{display:grid;gap:5px;padding:13px 2px}.vrYears strong{font-size:19px}
+.dayApp .vrNext{background:#293c35;color:#cde6c4}.vrBottom{border-top:1px solid #ffffff20;padding-top:18px}
+@media(max-width:560px){
+.dayApp button{padding:10px 7px;font-size:14px}.dayApp small{font-size:13px}.dayApp .vrSetup button{flex:auto}.vrRow{gap:5px}.vrHero{padding:21px 17px}.vrBox,.vrTarot{padding:17px}.vrGrid{grid-template-columns:1fr}.vrYears{grid-template-columns:repeat(2,1fr)}.vrYears button{grid-template-columns:1fr 1fr;align-items:center}.vrYears small:last-child{grid-column:1/-1}.vrSetup{padding:14px}.vrTags{font-size:13px}.vrNav{gap:4px}
+.dayLink{margin:0 auto 10px;padding:14px}.dayLink small{font-size:13px}
+}
+@media(prefers-reduced-motion:no-preference){.vrHero:after{animation:vrRise .8s ease-out both}@keyframes vrRise{from{opacity:0;transform:translateY(12px)}}}
+
+
+.dayApp{scroll-margin-top:148px}
+@media(max-width:720px){
+header nav{display:flex;flex-wrap:nowrap;justify-content:space-between;gap:1px}
+header nav button[data-short]{font-size:0;padding:3px;min-width:0;min-height:41px;white-space:nowrap;flex:1 0 auto}
+header nav button[data-short]::before{content:attr(data-short);font-size:14px;font-weight:650}
+.dayApp{scroll-margin-top:135px}.vrIntro p{font-size:15px}
+}
+
+.vrNav,.vrPeriod,.vrPeriods{scroll-margin-top:155px}
+.vrLetter,.vrPeriod{background:linear-gradient(125deg,#2f2822,#231f1c);border:1px solid #f7dabc29;border-radius:22px}
+.dayApp .vrLetter,.vrInside{display:grid;gap:14px;padding:clamp(17px,4vw,28px)}
+.vrLetter small,.vrInside small{color:#f3c28e;font-weight:600;letter-spacing:.025em}
+.vrLetter p,.vrInside p{font-size:16px;line-height:1.82;color:#f4e9dc}
+.vrLine{border-top:1px solid #fff1dd21;padding-top:14px;display:grid;gap:6px}
+.vrNight{background:#b4d1b411;border-left:2px solid #aec796;padding:14px 16px;border-radius:0 14px 14px 0;display:grid;gap:5px}
+.vrNight small{color:#d4e7bd}.vrPeriods{display:grid;gap:12px}
+.vrPeriod summary{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:11px;padding:20px 18px;list-style:none;cursor:pointer}
+.vrPeriod summary::-webkit-details-marker{display:none}
+.vrPeriod summary:after{content:'+';grid-column:3;grid-row:1;color:var(--peach);font-size:23px;line-height:1}
+.vrPeriod[open] summary:after{content:'−'}
+.vrPeriod[open]{border-color:#ecd1a479;background:linear-gradient(155deg,#41322a,#24231e 72%)}
+.vrPeriod summary small{grid-column:1/-1;font-size:15px;color:#e2d6c7;line-height:1.65}
+.vrPeriod summary b{font-size:18px;line-height:1.4;letter-spacing:-.045em;color:#fff5e5}
+.vrKicker{color:#1d291d;background:#dee7c0;padding:5px 10px;border-radius:10px;font-size:14px;font-weight:720}
+.vrInside{border-top:1px solid #fff1dd20;padding-top:17px}
+.vrManage[hidden]{display:none}
+.dayApp .vrNav button[aria-pressed=false]{background:#2b2623;color:#f6e4d3;opacity:1}
+.dayApp .vrNav button[aria-pressed=true]{background:#e1eaba;color:#20281e}
+.dayApp summary:focus-visible{outline:2px solid #e6d1a9;outline-offset:2px}
+@media(max-width:420px){.vrPeriod summary{padding:16px 14px;gap:9px}.vrPeriod summary b{font-size:16px}.vrKicker{padding:5px 7px;font-size:13px}.vrLetter p,.vrInside p{font-size:16px}.vrHero h2{max-width:90%}.vrHero:after{top:-7px}}
+
+.dayApp .vrNav button{transition:none}
+.vrNav{position:sticky;top:8px;z-index:4;background:#211d18e8;box-shadow:0 0 0 5px #211d18e8;border-radius:14px;backdrop-filter:blur(15px)}
+.dayApp .vrNav{scroll-margin-top:16px}
+.dayApp .vrNight p{font-size:16px}
