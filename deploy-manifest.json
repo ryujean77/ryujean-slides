@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2027-01-02T13:32:44.486Z",
-  "commit": "42e56c12fab7455ef22c690cc0a835e8f60ea246",
+  "generatedAt": "2027-01-02T14:18:12.063Z",
+  "commit": "c510b36170836fa4f63f0a43f84d0ce1d822dd23",
   "fileCount": 3117,
   "files": [
     {
@@ -2257,7 +2257,7 @@
     },
     {
       "path": "chejilhub/ar/people/ryu-jeongkun.html",
-      "size": 21009
+      "size": 21302
     },
     {
       "path": "chejilhub/assets/app.js",
@@ -2693,7 +2693,7 @@
     },
     {
       "path": "chejilhub/en/people/ryu-jeongkun.html",
-      "size": 18739
+      "size": 18960
     },
     {
       "path": "chejilhub/en/portfolio.html",
@@ -2877,7 +2877,7 @@
     },
     {
       "path": "chejilhub/hi/people/ryu-jeongkun.html",
-      "size": 25145
+      "size": 25496
     },
     {
       "path": "chejilhub/index.html",
@@ -2897,7 +2897,7 @@
     },
     {
       "path": "chejilhub/it/people/ryu-jeongkun.html",
-      "size": 19149
+      "size": 19379
     },
     {
       "path": "chejilhub/items/gm-00071.html",
@@ -7849,7 +7849,7 @@
     },
     {
       "path": "chejilhub/lectures/booking.js",
-      "size": 10136
+      "size": 10230
     },
     {
       "path": "chejilhub/lectures/index.html",
@@ -7877,7 +7877,7 @@
     },
     {
       "path": "chejilhub/people/ryu-jeongkun.html",
-      "size": 21683
+      "size": 21909
     },
     {
       "path": "chejilhub/portfolio.html",
@@ -8049,7 +8049,7 @@
     },
     {
       "path": "chejilhub/ru/people/ryu-jeongkun.html",
-      "size": 22752
+      "size": 23052
     },
     {
       "path": "chejilhub/sasang.html",
@@ -8077,7 +8077,7 @@
     },
     {
       "path": "chejilhub/tr/people/ryu-jeongkun.html",
-      "size": 18593
+      "size": 18819
     },
     {
       "path": "chejilhub/zh/index.html",
@@ -8093,7 +8093,7 @@
     },
     {
       "path": "chejilhub/zh/people/ryu-jeongkun.html",
-      "size": 17664
+      "size": 17891
     },
     {
       "path": "choi-tommy-care/client.html",
