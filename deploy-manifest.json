@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2027-01-02T00:22:35.316Z",
-  "commit": "96a84e319959436e1d8641e9eee52da7ba019710",
+  "generatedAt": "2027-01-02T00:26:43.130Z",
+  "commit": "a639e29cb0a954bfea315600958015cf1a579b57",
   "fileCount": 2982,
   "files": [
     {
@@ -10665,11 +10665,11 @@
     },
     {
       "path": "redress-book/compare.html",
-      "size": 187368
+      "size": 187341
     },
     {
       "path": "redress-book/gift.html",
-      "size": 33906
+      "size": 33759
     },
     {
       "path": "redress-book/index.html",
@@ -10757,7 +10757,7 @@
     },
     {
       "path": "redress-book/videos.html",
-      "size": 28848
+      "size": 28649
     },
     {
       "path": "redress-book/voice.html",
