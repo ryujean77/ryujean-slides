@@ -2,9 +2,11 @@
 
 const SPEAKERS = [
   { id: "lim", name: "임동구 박사", role: "식품공학박사 · Dr.Yim’s 체질라이프스타일 연구소 소장",
-    focus: "사상체질과 자기이해, 리더십·소통, 체질 라이프스타일", group: "lead" },
+    focus: "사상체질과 자기이해, 리더십·소통, 체질 라이프스타일", group: "lead", profile: "../people/dr-yim.html", photo: "../assets/hero/yim-v2.jpg",
+    career: ["브라질 UNICAMP 식품공학박사 · 성균관대학교 대학원 미생물 석사", "『에이트 진』 저자 · 미다스북스 2020", "강의 1,000회 이상 (2020년 저자 소개 기준)", "2012–2022 삼성전자 반도체사업부 힐링·소통 강의", "체질오페라 해설 · 세종문화회관 2016, 예술의전당 2021", "(사)힐링산업협회 고문"] },
   { id: "ryu", name: "유정근", role: "EGLS LAB 웰니스 총괄 디렉터 · Ryu JeongKun",
-    focus: "생성형 AI 실무, 체질 라이프코칭, 웰니스", group: "lead" },
+    focus: "생성형 AI 실무, 체질 라이프코칭, 웰니스", group: "lead", profile: "../people/ryu-jeongkun.html", photo: "../assets/hero/ryu.jpg",
+    career: ["EGLSLAB 소장 · 한국체질라이프진흥원 이사장", "2011년 첫 출강 · 80여 기관 · 700회 이상 · 누적 35,000명 이상", "사상체질 설문 기계학습 국제 논문 공저 · IJERPH 2022", "가천대학교 대학원 식품영양학 석사수료", "제이제이에듀케이션 대표강사 · EDS인재개발협동조합 교육이사", "정보처리기사 · ESG전문가 1급"] },
 ];
 
 const SOURCES = {
@@ -113,7 +115,20 @@ for (const speaker of SPEAKERS) {
   choose.href = "#request";
   choose.dataset.speaker = speaker.id;
   choose.textContent = `${speaker.name} 강의 요청`;
-  card.append(name, role, focus, choose);
+  const career = document.createElement("ul");
+  career.className = "speaker-career";
+  for (const line of speaker.career || []) {
+    const item = document.createElement("li");
+    item.textContent = line;
+    career.append(item);
+  }
+  const profile = document.createElement("a");
+  profile.className = "speaker-profile";
+  profile.href = speaker.profile;
+  profile.textContent = "이력과 자료 자세히 보기";
+  const photo = document.createElement("img");
+  photo.src = speaker.photo; photo.alt = speaker.name; photo.width = 240; photo.height = 300; photo.loading = "lazy";
+  card.append(photo, name, role, focus, career, profile, choose);
   list.append(card);
   form.elements.speaker.append(new Option(speaker.name, speaker.id));
 }

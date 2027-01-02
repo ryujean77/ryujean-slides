@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sasang.eglslab.com/hub/sitemap.xml
