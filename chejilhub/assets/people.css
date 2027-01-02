@@ -111,3 +111,9 @@ html[lang=en] .nav__in{gap:clamp(.9rem,1.5vw,1.8rem)}html[lang=en] .brand{min-wi
 @media(max-width:620px){html[lang=en] .brand{min-width:0;flex:0 1 auto}}
 @media(max-width:620px){.evidence-table td,.evidence-table th{overflow-wrap:anywhere}}
 @media(min-width:1321px) and (max-width:1420px){html[lang=ko] .nav__in{gap:1rem}html[lang=ko] .nav__menu{gap:.95rem!important}html[lang=ko] .nav__menu a:not(.brand){font-size:.98rem!important}}
+.mg-cover--inst .mg-pair{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;align-self:center;padding:2.4rem 0}.mg-cover--inst .mg-pair figure{padding:0}.mg-cover--inst .mg-pair img{aspect-ratio:4/5;border-width:.5rem}.mg-cover--inst .mg-pair figure:last-child{margin-top:2.2rem}.mg-pair figcaption{margin-top:.6rem;color:#e9dfc8;font-weight:650;font-size:1rem}
+.mg-cover--inst:has(.mg-pair) .mg-in{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}
+.mg-opera{display:grid;grid-template-columns:minmax(0,2.05fr) minmax(0,1fr);gap:1.4rem;align-items:start}.mg-opera figure{margin:0}.mg-opera img{width:100%;height:auto;display:block}.mg-opera figcaption{margin-top:.6rem;font-size:.95rem}
+@media(min-width:901px){.mg-grid>.flat .mg-pic img{aspect-ratio:auto;height:clamp(300px,27.5vw,400px);width:100%;object-fit:cover}}
+@media(max-width:900px){.mg-cover--inst:has(.mg-pair) .mg-in{grid-template-columns:1fr}.mg-cover--inst .mg-pair{padding:0 0 2.4rem}.mg-grid>.w8.flat .mg-pic img{aspect-ratio:816/372}.mg-opera{grid-template-columns:1fr}.mg-opera figure:last-child{max-width:420px}}
+@media(min-width:901px){html[lang=ko] .mg-cover--inst h1{font-size:clamp(2.1rem,3.85vw,3.7rem)}}
