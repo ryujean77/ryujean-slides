@@ -62,3 +62,17 @@ document.addEventListener('DOMContentLoaded',()=>{
     });
   });
 });
+/* cobrand:start */
+document.addEventListener('DOMContentLoaded',()=>{
+  const box=document.querySelector('[data-hero-slides]');if(!box)return;
+  const slides=[...box.children],dots=[...document.querySelectorAll('[data-hero-dot]')],pause=document.querySelector('[data-hero-pause]');
+  const words=document.documentElement.lang==='en'?['Pause','Play']:['멈춤','재생'];
+  let at=0,timer=null;
+  const show=i=>{at=(i+slides.length)%slides.length;slides.forEach((s,k)=>s.classList.toggle('is-on',k===at));dots.forEach((d,k)=>k===at?d.setAttribute('aria-current','true'):d.removeAttribute('aria-current'))};
+  const stop=()=>{clearInterval(timer);timer=null;pause.textContent=words[1];pause.setAttribute('aria-pressed','true')};
+  const play=()=>{clearInterval(timer);timer=setInterval(()=>{if(!box.querySelector('.is-on a:hover,.is-on a:focus-visible'))show(at+1)},6000);pause.textContent=words[0];pause.setAttribute('aria-pressed','false')};
+  dots.forEach((d,k)=>d.addEventListener('click',()=>{show(k);if(timer)play()}));
+  pause.addEventListener('click',()=>timer?stop():play());
+  matchMedia('(prefers-reduced-motion: reduce)').matches?stop():play();
+});
+/* cobrand:end */
